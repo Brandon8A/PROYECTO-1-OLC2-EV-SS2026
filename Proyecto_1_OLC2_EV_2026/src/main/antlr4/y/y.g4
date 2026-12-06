@@ -7,17 +7,22 @@ defEstructuras:     PORCENTAJE ESTRUCTURAS SALTO_LINEA+ estructura+;
 
 estructura:         ESTRUCTURA ID DOS_PUNTOS SALTO_LINEA atributo+ SALTO_LINEA*;
 
-atributo:           atributoPrimitivo
-        |           atributoArreglo
+atributo:           atributoPrimitivo TAB?
+        |           atributoArreglo TAB?
+        |           atributoEstructura TAB?
         ;
 
-atributoPrimitivo:  TAB defDatoPrimitivo SALTO_LINEA?;
+atributoPrimitivo:  SALTO_LINEA* TAB defDatoPrimitivo SALTO_LINEA?;
 
-atributoArreglo:    TAB defDatoArreglo SALTO_LINEA?;
+atributoArreglo:    SALTO_LINEA* TAB defDatoArreglo SALTO_LINEA?;
+
+atributoEstructura: SALTO_LINEA* TAB defDatoEstructura SALTO_LINEA?;
 
 defDatoPrimitivo:   tipoDatoId;
 
 defDatoArreglo:     tipoDatoId '[' VALOR_ENTERO ']';
+
+defDatoEstructura:  tipoEstructura ID;
 
 tipoDatoId:         tipoDato ID;
 
@@ -26,7 +31,6 @@ tipoDato:           ENTERO
         |           FLOTANTE
         |           CARACTER
         |           BOOL
-        |           tipoEstructura
         ;
 
 tipoEstructura:     ID;
@@ -105,7 +109,7 @@ ID:                 [a-zA-Z_] [a-zA-Z_0-9]*;
 
 //COMENTARIOS
 COMENTARIO_LINEA:           '//' ~[\r\n]* -> skip;
-COMENTARIO_MULTILINEA:      '##' .*? '##' -> skip;
+COMENTARIO_MULTILINEA:      '/*' .*? '*/' -> skip;
 
 //ESPACIOS
 TAB:            ('\t' | '    ');
