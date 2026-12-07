@@ -12,9 +12,9 @@ defEstructuras:         PORCENTAJE ESTRUCTURAS SALTO_LINEA+ estructura+;
 
 estructura:             ESTRUCTURA ID DOS_PUNTOS SALTO_LINEA+ (SALTO_LINEA+ | atributo)+ SALTO_LINEA*;
 
-atributo:               TAB definirDatoPrimitivo SALTO_LINEA*
-        |               TAB definirDatoArreglo SALTO_LINEA*
-        |               TAB definirDatoEstructura SALTO_LINEA*
+atributo:               TAB+ definirDatoPrimitivo SALTO_LINEA*
+        |               TAB+ definirDatoArreglo SALTO_LINEA*
+        |               TAB+ definirDatoEstructura SALTO_LINEA*
         ;
 
 definirDatoPrimitivo:   defDatoPrimitivo;
@@ -48,7 +48,9 @@ dimensionArreglo:    '[' expresion ']'('[' expresion ']')*;
 //FUNCIONES
 defFunciones:       PORCENTAJE FUNCIONES SALTO_LINEA+ (SALTO_LINEA | COMENTARIO_MULTILINEA)* tipoFuncion+;
 
-tipoFuncion:        funcionSinRetorno;
+tipoFuncion:        funcionSinRetorno
+           |        funcionConRetorno
+           ;
 
 funcionSinRetorno:  definirFuncion DOS_PUNTOS SALTO_LINEA+ instrucciones;
 
@@ -69,11 +71,19 @@ parametroArreglo:       '['']' tipoArreglo ID;
 
 tipoArreglo:            ID;
 
+funcionConRetorno:      definirFuncion FLECHA tipoRetorno DOS_PUNTOS SALTO_LINEA+ instrucciones SALTO_LINEA+ TAB retornarValor;
+
+tipoRetorno:        tipoDato
+           |        tipoArreglo
+           |        tipoEstructura
+           ;
+
 instrucciones:      instruccion*;
 
 instruccion:        TAB crearVariable SALTO_LINEA*
            |        TAB asignarVariable SALTO_LINEA*
            |        TAB crearAsignarVariable SALTO_LINEA*
+           |        TAB retorno SALTO_LINEA*
            ;
 
 crearVariable:      declVariable;
@@ -84,16 +94,25 @@ crearAsignarVariable:   crearAsignVariable;
 
 declVariable:       defDatoPrimitivo
             |       defDatoArreglo
+            |       estructura
             |       defDatoEstructura
             ;
 
 asignVariable:      ID ASIGNACION expresion
-             |      asignarValorIndiceArreglo ASIGNACION expresion
+             |      asignValIndiceArreglo
+             |      asignValEstructura
+             |      asignValAtributoEstructura
              ;
 
-asignarValorIndiceArreglo:  ID indiceArreglo;
+asignValIndiceArreglo:      ID indiceArreglo ASIGNACION expresion;
 
 indiceArreglo:          '[' expresion ']'('[' expresion ']')*;
+
+asignValEstructura:     tipoEstructura ID ASIGNACION valoresEstructura;
+
+valoresEstructura:      '{' expresion (',' expresion)* '}' (',' '{' expresion (',' expresion)* '}')*;
+
+asignValAtributoEstructura: accesoAtributoEstructura ASIGNACION expresion;
 
 crearAsignVariable: crearAsignDatoPrimitivo
                   | crearAsignDatoArreglo
@@ -104,6 +123,14 @@ crearAsignDatoPrimitivo:    defDatoPrimitivo ASIGNACION expresion;
 crearAsignDatoArreglo:      defDatoArreglo ASIGNACION inicializacionArreglo;
 
 inicializacionArreglo:      '{' expresion (',' expresion)* '}' (',' '{' expresion (',' expresion)* '}')*;
+
+retorno:                retornarFuncion
+       |                retornarValor
+       ;
+
+retornarFuncion:    RETORNAR;
+
+retornarValor:      RETORNAR expresion;
 
 expresion:      exprLogica;
 
@@ -149,7 +176,7 @@ valorPrimitivo:     VALOR_ENTERO
               ;
 
 valorEstructura:    tipoEstructura
-               |    accesoAtributo
+               |    accesoAtributoEstructura
                ;
 
 valorArreglo:   accesoIndiceArreglo;
@@ -158,7 +185,7 @@ accesoIndiceArreglo:    tipoArreglo posicionArreglo;
 
 posicionArreglo:    '[' expresion ']'('[' expresion ']')*;
 
-accesoAtributo:     tipoEstructura ('.' atributoEstructura)+;
+accesoAtributoEstructura:     tipoEstructura ('.' atributoEstructura)+;
 
 atributoEstructura: ID;
 
