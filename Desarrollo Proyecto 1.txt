@@ -1,0 +1,47 @@
+1. Creacion de repositorio
+	1er commit
+	
+2. Creacion de proyecto en netbeans
+	crear proyecto en carpeta del repositorio
+	realizar commit de creacion
+	
+3. Creacion de gramaticas
+	Reglas lexicas para lenguaje Y
+	Reglas de parser para lenguaje Y
+	Reglas lexicas para lenguaje Zetariano
+	Reglas de parser para lenguaje Zetariano
+	Reglas lexicas para lenguaje PigLatin
+	Reglas de parser para lenguaje PigLatin
+	
+4. Manejo de errores
+	manejo de errores lexicos, sintacticos y semanticos para lenguaje Y
+	manejo de errores lexicos, sintacticos y semanticos para lenguaje Zetariano
+	manejo de errores lexicos, sintacticos y semanticos para lenguaje Piglatin
+	
+5. Creacion de AST para cada lenguaje 
+	Implementacion de visitor para crear AST de Y
+	Implementacion de visitor para crear AST de Zetariano
+	Implementacion de visitor para crear AST de PigLatin
+	
+6. Creacion de tablas
+	Creacion de tabla de tipos para Y
+	Creacion de tabla de tipos para Zetariano
+	Creacion de tabla de tipos para Piglaitn
+	Creacion de tabla de simbolos para lenguaje Y
+	Creacion de tabla de simbolos para lenguaje Zetariano
+	Creacion de tabla de simbolos para lenguaje Piglatin
+	Manejo de stack y heap
+	
+7. Construir GDA
+	Implementar metodo numero de valor para construir GDAs
+	
+8. Generar C3D
+
+9. Implementar Cuartetas
+	Generar codigo funcional para el lenguaje de programacion C
+
+10. Implementacion de interfaz grafica utilizando Java Swing
+	Apartado para el arbol de trabajo
+	Creacion de una terminal
+	Apartado para generar AST
+	Apartado de errores lexicos, sintacticos y semanticos

@@ -1,30 +1,35 @@
 grammar y;
 
 //Parser
-programa:           (SALTO_LINEA | TAB)* defEstructuras? EOF;
+programa:           (SALTO_LINEA | TAB)* defEstructuras? defFunciones EOF;
 
-defEstructuras:     PORCENTAJE ESTRUCTURAS SALTO_LINEA+ estructura+;
 
-estructura:         ESTRUCTURA ID DOS_PUNTOS SALTO_LINEA atributo+ SALTO_LINEA*;
 
-atributo:           atributoPrimitivo TAB?
-        |           atributoArreglo TAB?
-        |           atributoEstructura TAB?
+
+
+//ESTRUCTURAS
+defEstructuras:         PORCENTAJE ESTRUCTURAS SALTO_LINEA+ estructura+;
+
+estructura:             ESTRUCTURA ID DOS_PUNTOS SALTO_LINEA+ (SALTO_LINEA+ | atributo)+ SALTO_LINEA*;
+
+atributo:               TAB definirDatoPrimitivo SALTO_LINEA*
+        |               TAB definirDatoArreglo SALTO_LINEA*
+        |               TAB definirDatoEstructura SALTO_LINEA*
         ;
 
-atributoPrimitivo:  SALTO_LINEA* TAB defDatoPrimitivo SALTO_LINEA?;
+definirDatoPrimitivo:   defDatoPrimitivo;
 
-atributoArreglo:    SALTO_LINEA* TAB defDatoArreglo SALTO_LINEA?;
+definirDatoArreglo:     defDatoArreglo;
 
-atributoEstructura: SALTO_LINEA* TAB defDatoEstructura SALTO_LINEA?;
+definirDatoEstructura:  defDatoEstructura;
 
-defDatoPrimitivo:   tipoDatoId;
+defDatoPrimitivo:       tipoDatoId;
 
-defDatoArreglo:     tipoDatoId '[' VALOR_ENTERO ']';
+defDatoArreglo:         tipoDatoId dimensionArreglo;
 
-defDatoEstructura:  tipoEstructura ID;
+defDatoEstructura:      tipoEstructura ID;
 
-tipoDatoId:         tipoDato ID;
+tipoDatoId:             tipoDato ID;
 
 tipoDato:           ENTERO
         |           CADENA
@@ -35,6 +40,127 @@ tipoDato:           ENTERO
 
 tipoEstructura:     ID;
 
+dimensionArreglo:    '[' expresion ']'('[' expresion ']')*;
+
+
+
+
+//FUNCIONES
+defFunciones:       PORCENTAJE FUNCIONES SALTO_LINEA+ (SALTO_LINEA | COMENTARIO_MULTILINEA)* tipoFuncion+;
+
+tipoFuncion:        funcionSinRetorno;
+
+funcionSinRetorno:  definirFuncion DOS_PUNTOS SALTO_LINEA+ instrucciones;
+
+definirFuncion:     DEFINIR ID '(' parametro* ')';
+
+parametro:          tipoParametro (',' tipoParametro)*;
+
+tipoParametro:      parametroDatoPrimitivo
+             |      parametroEstructura
+             |      parametroArreglo
+             ;
+
+parametroDatoPrimitivo: tipoDatoId;
+
+parametroEstructura:    '{''}' tipoEstructura ID;
+
+parametroArreglo:       '['']' tipoArreglo ID;
+
+tipoArreglo:            ID;
+
+instrucciones:      instruccion*;
+
+instruccion:        TAB crearVariable SALTO_LINEA*
+           |        TAB asignarVariable SALTO_LINEA*
+           |        TAB crearAsignarVariable SALTO_LINEA*
+           ;
+
+crearVariable:      declVariable;
+
+asignarVariable:    asignVariable;
+
+crearAsignarVariable:   crearAsignVariable;
+
+declVariable:       defDatoPrimitivo
+            |       defDatoArreglo
+            |       defDatoEstructura
+            ;
+
+asignVariable:      ID ASIGNACION expresion
+             |      asignarValorIndiceArreglo ASIGNACION expresion
+             ;
+
+asignarValorIndiceArreglo:  ID indiceArreglo;
+
+indiceArreglo:          '[' expresion ']'('[' expresion ']')*;
+
+crearAsignVariable: crearAsignDatoPrimitivo
+                  | crearAsignDatoArreglo
+                  ;
+
+crearAsignDatoPrimitivo:    defDatoPrimitivo ASIGNACION expresion;
+
+crearAsignDatoArreglo:      defDatoArreglo ASIGNACION inicializacionArreglo;
+
+inicializacionArreglo:      '{' expresion (',' expresion)* '}' (',' '{' expresion (',' expresion)* '}')*;
+
+expresion:      exprLogica;
+
+exprLogica:     exprLogica OR exprLogica
+          |     exprLogica AND exprLogica
+          |     exprRelacional
+          ;
+
+exprRelacional:     exprRelacional IGUALDAD exprAritmetica
+              |     exprRelacional DESIGUALDAD exprAritmetica
+              |     exprRelacional MAYOR exprAritmetica
+              |     exprRelacional MENOR exprAritmetica
+              |     exprRelacional MAYOR_IGUAL exprAritmetica
+              |     exprRelacional MENOR_IGUAL exprAritmetica
+              |     exprAritmetica
+              ;
+
+exprAritmetica:     exprAritmetica (SUMA | RESTA) termino
+              |     termino
+              ;
+
+termino:     termino (MULTIPLICACION | DIVISION) factor
+       |     factor
+       ;
+
+factor:     NEGACION factor         # factorNegacion
+      |     RESTA factor            # factorNegativo
+      |     '(' expresion ')'       # factorParentesis
+      |     valor                   # factorVariable
+      ;
+
+valor:  valorPrimitivo
+     |  valorEstructura
+     |  valorArreglo
+     ;
+
+valorPrimitivo:     VALOR_ENTERO
+              |     VALOR_CADENA
+              |     VALOR_DECIMAL
+              |     VALOR_CARACTER
+              |     VALOR_VERDADERO
+              |     VALOR_FALSO
+              ;
+
+valorEstructura:    tipoEstructura
+               |    accesoAtributo
+               ;
+
+valorArreglo:   accesoIndiceArreglo;
+
+accesoIndiceArreglo:    tipoArreglo posicionArreglo;
+
+posicionArreglo:    '[' expresion ']'('[' expresion ']')*;
+
+accesoAtributo:     tipoEstructura ('.' atributoEstructura)+;
+
+atributoEstructura: ID;
 
 //Lexer
 PORCENTAJE:     '%';
@@ -80,6 +206,7 @@ MENOR:          '<';
 MAYOR:          '>';
 MENOR_IGUAL:    '<=';
 MAYOR_IGUAL:    '>=';
+ASIGNACION:     '=';
 
 //OPERADORES LOGICOS
 AND:            '&&';
@@ -108,8 +235,8 @@ VALOR_FALSO:    'falso';
 ID:                 [a-zA-Z_] [a-zA-Z_0-9]*;
 
 //COMENTARIOS
-COMENTARIO_LINEA:           '//' ~[\r\n]* -> skip;
-COMENTARIO_MULTILINEA:      '/*' .*? '*/' -> skip;
+COMENTARIO_LINEA:       ('\t' | '    ')* '//' ~[\r\n]* -> skip;
+COMENTARIO_MULTILINEA:  ('\t' | '    ')* '/*' .*? '*/' -> skip;
 
 //ESPACIOS
 TAB:            ('\t' | '    ');
