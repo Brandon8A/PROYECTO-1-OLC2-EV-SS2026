@@ -1,20 +1,22 @@
 grammar y;
 
+//Tokens para indentacion
+tokens {
+    INDENT,
+    DEDENT
+}
+
 //Parser
-programa:           (SALTO_LINEA | TAB)* defEstructuras? defFunciones EOF;
-
-
-
-
+programa:           SALTO_LINEA* defEstructuras? defFunciones EOF;
 
 //ESTRUCTURAS
 defEstructuras:         PORCENTAJE ESTRUCTURAS SALTO_LINEA+ estructura+;
 
-estructura:             ESTRUCTURA ID DOS_PUNTOS SALTO_LINEA+ (SALTO_LINEA+ | atributo)+ SALTO_LINEA*;
+estructura:             ESTRUCTURA ID DOS_PUNTOS SALTO_LINEA+ INDENT (SALTO_LINEA* atributo)+ SALTO_LINEA* DEDENT;
 
-atributo:               TAB+ definirDatoPrimitivo SALTO_LINEA*
-        |               TAB+ definirDatoArreglo SALTO_LINEA*
-        |               TAB+ definirDatoEstructura SALTO_LINEA*
+atributo:               definirDatoPrimitivo
+        |               definirDatoArreglo
+        |               definirDatoEstructura
         ;
 
 definirDatoPrimitivo:   defDatoPrimitivo;
@@ -46,13 +48,13 @@ dimensionArreglo:    '[' expresion ']'('[' expresion ']')*;
 
 
 //FUNCIONES
-defFunciones:       PORCENTAJE FUNCIONES SALTO_LINEA+ (SALTO_LINEA | COMENTARIO_MULTILINEA)* tipoFuncion+;
+defFunciones:       PORCENTAJE FUNCIONES SALTO_LINEA+ tipoFuncion+;
 
 tipoFuncion:        funcionSinRetorno
            |        funcionConRetorno
            ;
 
-funcionSinRetorno:  definirFuncion DOS_PUNTOS SALTO_LINEA+ instrucciones;
+funcionSinRetorno:  definirFuncion DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDENT;
 
 definirFuncion:     DEFINIR ID '(' parametro* ')';
 
@@ -71,20 +73,24 @@ parametroArreglo:       '['']' tipoArreglo ID;
 
 tipoArreglo:            ID;
 
-funcionConRetorno:      definirFuncion FLECHA tipoRetorno DOS_PUNTOS SALTO_LINEA+ instrucciones SALTO_LINEA+ TAB retornarValor;
+funcionConRetorno:      definirFuncion FLECHA tipoRetorno DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDENT;
 
 tipoRetorno:        tipoDato
            |        tipoArreglo
            |        tipoEstructura
            ;
 
-instrucciones:      instruccion*;
+instrucciones:      (SALTO_LINEA* instruccion)* SALTO_LINEA*;
 
-instruccion:        TAB crearVariable SALTO_LINEA*
-           |        TAB asignarVariable SALTO_LINEA*
-           |        TAB crearAsignarVariable SALTO_LINEA*
-           |        TAB retorno SALTO_LINEA*
-           ;
+instruccion:        contenidoInstruccion;
+
+contenidoInstruccion:   crearVariable
+                    |   asignarVariable
+                    |   crearAsignarVariable
+                    |   retorno
+                    |   sentencia
+                    |   llamadaFuncion
+                    ;
 
 crearVariable:      declVariable;
 
@@ -132,6 +138,16 @@ retornarFuncion:    RETORNAR;
 
 retornarValor:      RETORNAR expresion;
 
+sentencia:          sentenciaSi;
+
+sentenciaSi:        SI condicional ENTONCES SALTO_LINEA+ INDENT instrucciones DEDENT sentenciaSino* sentenciaContrario?;
+
+sentenciaSino:      SINO condicional ENTONCES SALTO_LINEA+ INDENT instrucciones DEDENT;
+
+sentenciaContrario: CONTRARIO SALTO_LINEA+ INDENT instrucciones DEDENT;
+
+condicional:        '(' expresion ')';
+
 expresion:      exprLogica;
 
 exprLogica:     exprLogica OR exprLogica
@@ -156,10 +172,10 @@ termino:     termino (MULTIPLICACION | DIVISION) factor
        |     factor
        ;
 
-factor:     NEGACION factor         # factorNegacion
-      |     RESTA factor            # factorNegativo
-      |     '(' expresion ')'       # factorParentesis
-      |     valor                   # factorVariable
+factor:     NEGACION factor
+      |     RESTA factor
+      |     '(' expresion ')'
+      |     valor
       ;
 
 valor:  valorPrimitivo
@@ -188,6 +204,10 @@ posicionArreglo:    '[' expresion ']'('[' expresion ']')*;
 accesoAtributoEstructura:     tipoEstructura ('.' atributoEstructura)+;
 
 atributoEstructura: ID;
+
+llamadaFuncion:     ID '(' listaArgumentos? ')';
+
+listaArgumentos:    expresion (',' expresion)*;
 
 //Lexer
 PORCENTAJE:     '%';
@@ -262,10 +282,9 @@ VALOR_FALSO:    'falso';
 ID:                 [a-zA-Z_] [a-zA-Z_0-9]*;
 
 //COMENTARIOS
-COMENTARIO_LINEA:       ('\t' | '    ')* '//' ~[\r\n]* -> skip;
-COMENTARIO_MULTILINEA:  ('\t' | '    ')* '/*' .*? '*/' -> skip;
+COMENTARIO_LINEA:       '//' ~[\r\n]* -> skip;
+COMENTARIO_MULTILINEA:  '/*' .*? '*/' -> skip;
 
 //ESPACIOS
-TAB:            ('\t' | '    ');
 SALTO_LINEA:    '\r'? '\n';
-ESPACIO:        ' ' -> skip;
+ESPACIO:        ' \t' -> skip;
