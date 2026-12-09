@@ -38,11 +38,12 @@ tipoDato:           ENTERO
         |           FLOTANTE
         |           CARACTER
         |           BOOL
+        |           tipoEstructura
         ;
 
 tipoEstructura:     ID;
 
-dimensionArreglo:    '[' expresion ']'('[' expresion ']')*;
+dimensionArreglo:    ('[' expresion ']')+;
 
 
 
@@ -90,6 +91,10 @@ contenidoInstruccion:   crearVariable
                     |   retorno
                     |   sentencia
                     |   llamadaFuncion
+                    |   funcionEspecial
+                    |   romper
+                    |   continuar
+                    |   asignacionAbreviada
                     ;
 
 crearVariable:      declVariable;
@@ -138,7 +143,12 @@ retornarFuncion:    RETORNAR;
 
 retornarValor:      RETORNAR expresion;
 
-sentencia:          sentenciaSi;
+sentencia:          sentenciaSi
+         |          sentenciaElegir
+         |          sentenciaPara
+         |          sentenciaMientrasHacer
+         |          sentenciaHacerMientras
+         ;
 
 sentenciaSi:        SI condicional ENTONCES SALTO_LINEA+ INDENT instrucciones DEDENT sentenciaSino* sentenciaContrario?;
 
@@ -147,6 +157,33 @@ sentenciaSino:      SINO condicional ENTONCES SALTO_LINEA+ INDENT instrucciones 
 sentenciaContrario: CONTRARIO SALTO_LINEA+ INDENT instrucciones DEDENT;
 
 condicional:        '(' expresion ')';
+
+sentenciaElegir:    ELEGIR '(' expresion ')' DOS_PUNTOS SALTO_LINEA+ INDENT bloqueCaso+ bloqueSiempre? DEDENT;
+
+bloqueCaso:         CASO expresion DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDENT;
+
+bloqueSiempre:      SIEMPRE DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDENT;
+
+sentenciaPara:      PARA '(' inicializacionPara ';' condicionPara ';' actualizacionPara ')' DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDENT;
+
+inicializacionPara: crearAsignarVariable | asignarVariable;
+
+condicionPara:      expresion;
+
+actualizacionPara:  asignacionAbreviada
+                 |  asignacionIncremento
+                 |  asignacionDecremento
+                 ;
+
+asignacionAbreviada:    ID (SUMA_ABREVIADA | RESTA_ABREVIADA);
+
+asignacionIncremento:   ID ASIGNACION expresion SUMA;
+
+asignacionDecremento:   ID ASIGNACION expresion RESTA;
+
+sentenciaMientrasHacer: MIENTRAS '(' expresion ')' HACER SALTO_LINEA+ INDENT instrucciones DEDENT;
+
+sentenciaHacerMientras: HACER DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDENT MIENTRAS '(' expresion ')';
 
 expresion:      exprLogica;
 
@@ -178,21 +215,37 @@ factor:     NEGACION factor
       |     valor
       ;
 
-valor:  valorPrimitivo
-     |  valorEstructura
-     |  valorArreglo
+valor:      valorPrimitivo
+     |      valorVariable
+     |      valorEstructura
+     |      valorArreglo
      ;
 
-valorPrimitivo:     VALOR_ENTERO
-              |     VALOR_CADENA
-              |     VALOR_DECIMAL
-              |     VALOR_CARACTER
-              |     VALOR_VERDADERO
-              |     VALOR_FALSO
-              ;
+valorPrimitivo:     tipoPrimitivo;
 
-valorEstructura:    tipoEstructura
-               |    accesoAtributoEstructura
+tipoPrimitivo:      entero
+             |      cadena
+             |      decimal
+             |      caracter
+             |      verdadero
+             |      falso
+             ;
+
+entero:     VALOR_ENTERO;
+
+cadena:     VALOR_CADENA;
+
+decimal:    VALOR_DECIMAL;
+
+caracter:   VALOR_CARACTER;
+
+verdadero:  VALOR_VERDADERO;
+
+falso:      VALOR_FALSO;
+
+valorVariable:      ID;
+
+valorEstructura:    accesoAtributoEstructura
                ;
 
 valorArreglo:   accesoIndiceArreglo;
@@ -208,6 +261,18 @@ atributoEstructura: ID;
 llamadaFuncion:     ID '(' listaArgumentos? ')';
 
 listaArgumentos:    expresion (',' expresion)*;
+
+funcionEspecial:    funcionImprimir
+               |    funcionLeer
+               ;
+
+funcionImprimir:    IMPRIMIR'(' expresion ')';
+
+funcionLeer:        LEER'('')';
+
+romper:         ROMPER;
+
+continuar:      CONTINUAR;
 
 //Lexer
 PORCENTAJE:     '%';
@@ -286,5 +351,5 @@ COMENTARIO_LINEA:       '//' ~[\r\n]* -> skip;
 COMENTARIO_MULTILINEA:  '/*' .*? '*/' -> skip;
 
 //ESPACIOS
-SALTO_LINEA:    '\r'? '\n';
-ESPACIO:        ' \t' -> skip;
+SALTO_LINEA:        '\r'? '\n';
+ESPACIO:            [ \t]+ -> skip;

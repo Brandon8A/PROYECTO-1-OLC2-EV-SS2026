@@ -317,6 +317,78 @@ public interface yVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitCondicional(yParser.CondicionalContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link yParser#sentenciaElegir}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSentenciaElegir(yParser.SentenciaElegirContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#bloqueCaso}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBloqueCaso(yParser.BloqueCasoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#bloqueSiempre}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBloqueSiempre(yParser.BloqueSiempreContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#sentenciaPara}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSentenciaPara(yParser.SentenciaParaContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#inicializacionPara}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitInicializacionPara(yParser.InicializacionParaContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#condicionPara}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCondicionPara(yParser.CondicionParaContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#actualizacionPara}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitActualizacionPara(yParser.ActualizacionParaContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#asignacionAbreviada}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAsignacionAbreviada(yParser.AsignacionAbreviadaContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#asignacionIncremento}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAsignacionIncremento(yParser.AsignacionIncrementoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#asignacionDecremento}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAsignacionDecremento(yParser.AsignacionDecrementoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#sentenciaMientrasHacer}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSentenciaMientrasHacer(yParser.SentenciaMientrasHacerContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#sentenciaHacerMientras}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSentenciaHacerMientras(yParser.SentenciaHacerMientrasContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link yParser#expresion}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -365,6 +437,54 @@ public interface yVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitValorPrimitivo(yParser.ValorPrimitivoContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link yParser#tipoPrimitivo}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitTipoPrimitivo(yParser.TipoPrimitivoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#entero}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitEntero(yParser.EnteroContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#cadena}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCadena(yParser.CadenaContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#decimal}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDecimal(yParser.DecimalContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#caracter}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCaracter(yParser.CaracterContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#verdadero}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitVerdadero(yParser.VerdaderoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#falso}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFalso(yParser.FalsoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#valorVariable}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitValorVariable(yParser.ValorVariableContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link yParser#valorEstructura}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -412,4 +532,34 @@ public interface yVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitListaArgumentos(yParser.ListaArgumentosContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#funcionEspecial}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFuncionEspecial(yParser.FuncionEspecialContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#funcionImprimir}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFuncionImprimir(yParser.FuncionImprimirContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#funcionLeer}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFuncionLeer(yParser.FuncionLeerContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#romper}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRomper(yParser.RomperContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link yParser#continuar}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitContinuar(yParser.ContinuarContext ctx);
 }

@@ -518,6 +518,126 @@ public interface yListener extends ParseTreeListener {
 	 */
 	void exitCondicional(yParser.CondicionalContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link yParser#sentenciaElegir}.
+	 * @param ctx the parse tree
+	 */
+	void enterSentenciaElegir(yParser.SentenciaElegirContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#sentenciaElegir}.
+	 * @param ctx the parse tree
+	 */
+	void exitSentenciaElegir(yParser.SentenciaElegirContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#bloqueCaso}.
+	 * @param ctx the parse tree
+	 */
+	void enterBloqueCaso(yParser.BloqueCasoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#bloqueCaso}.
+	 * @param ctx the parse tree
+	 */
+	void exitBloqueCaso(yParser.BloqueCasoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#bloqueSiempre}.
+	 * @param ctx the parse tree
+	 */
+	void enterBloqueSiempre(yParser.BloqueSiempreContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#bloqueSiempre}.
+	 * @param ctx the parse tree
+	 */
+	void exitBloqueSiempre(yParser.BloqueSiempreContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#sentenciaPara}.
+	 * @param ctx the parse tree
+	 */
+	void enterSentenciaPara(yParser.SentenciaParaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#sentenciaPara}.
+	 * @param ctx the parse tree
+	 */
+	void exitSentenciaPara(yParser.SentenciaParaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#inicializacionPara}.
+	 * @param ctx the parse tree
+	 */
+	void enterInicializacionPara(yParser.InicializacionParaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#inicializacionPara}.
+	 * @param ctx the parse tree
+	 */
+	void exitInicializacionPara(yParser.InicializacionParaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#condicionPara}.
+	 * @param ctx the parse tree
+	 */
+	void enterCondicionPara(yParser.CondicionParaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#condicionPara}.
+	 * @param ctx the parse tree
+	 */
+	void exitCondicionPara(yParser.CondicionParaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#actualizacionPara}.
+	 * @param ctx the parse tree
+	 */
+	void enterActualizacionPara(yParser.ActualizacionParaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#actualizacionPara}.
+	 * @param ctx the parse tree
+	 */
+	void exitActualizacionPara(yParser.ActualizacionParaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#asignacionAbreviada}.
+	 * @param ctx the parse tree
+	 */
+	void enterAsignacionAbreviada(yParser.AsignacionAbreviadaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#asignacionAbreviada}.
+	 * @param ctx the parse tree
+	 */
+	void exitAsignacionAbreviada(yParser.AsignacionAbreviadaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#asignacionIncremento}.
+	 * @param ctx the parse tree
+	 */
+	void enterAsignacionIncremento(yParser.AsignacionIncrementoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#asignacionIncremento}.
+	 * @param ctx the parse tree
+	 */
+	void exitAsignacionIncremento(yParser.AsignacionIncrementoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#asignacionDecremento}.
+	 * @param ctx the parse tree
+	 */
+	void enterAsignacionDecremento(yParser.AsignacionDecrementoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#asignacionDecremento}.
+	 * @param ctx the parse tree
+	 */
+	void exitAsignacionDecremento(yParser.AsignacionDecrementoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#sentenciaMientrasHacer}.
+	 * @param ctx the parse tree
+	 */
+	void enterSentenciaMientrasHacer(yParser.SentenciaMientrasHacerContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#sentenciaMientrasHacer}.
+	 * @param ctx the parse tree
+	 */
+	void exitSentenciaMientrasHacer(yParser.SentenciaMientrasHacerContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#sentenciaHacerMientras}.
+	 * @param ctx the parse tree
+	 */
+	void enterSentenciaHacerMientras(yParser.SentenciaHacerMientrasContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#sentenciaHacerMientras}.
+	 * @param ctx the parse tree
+	 */
+	void exitSentenciaHacerMientras(yParser.SentenciaHacerMientrasContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link yParser#expresion}.
 	 * @param ctx the parse tree
 	 */
@@ -598,6 +718,86 @@ public interface yListener extends ParseTreeListener {
 	 */
 	void exitValorPrimitivo(yParser.ValorPrimitivoContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link yParser#tipoPrimitivo}.
+	 * @param ctx the parse tree
+	 */
+	void enterTipoPrimitivo(yParser.TipoPrimitivoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#tipoPrimitivo}.
+	 * @param ctx the parse tree
+	 */
+	void exitTipoPrimitivo(yParser.TipoPrimitivoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#entero}.
+	 * @param ctx the parse tree
+	 */
+	void enterEntero(yParser.EnteroContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#entero}.
+	 * @param ctx the parse tree
+	 */
+	void exitEntero(yParser.EnteroContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#cadena}.
+	 * @param ctx the parse tree
+	 */
+	void enterCadena(yParser.CadenaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#cadena}.
+	 * @param ctx the parse tree
+	 */
+	void exitCadena(yParser.CadenaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#decimal}.
+	 * @param ctx the parse tree
+	 */
+	void enterDecimal(yParser.DecimalContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#decimal}.
+	 * @param ctx the parse tree
+	 */
+	void exitDecimal(yParser.DecimalContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#caracter}.
+	 * @param ctx the parse tree
+	 */
+	void enterCaracter(yParser.CaracterContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#caracter}.
+	 * @param ctx the parse tree
+	 */
+	void exitCaracter(yParser.CaracterContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#verdadero}.
+	 * @param ctx the parse tree
+	 */
+	void enterVerdadero(yParser.VerdaderoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#verdadero}.
+	 * @param ctx the parse tree
+	 */
+	void exitVerdadero(yParser.VerdaderoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#falso}.
+	 * @param ctx the parse tree
+	 */
+	void enterFalso(yParser.FalsoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#falso}.
+	 * @param ctx the parse tree
+	 */
+	void exitFalso(yParser.FalsoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#valorVariable}.
+	 * @param ctx the parse tree
+	 */
+	void enterValorVariable(yParser.ValorVariableContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#valorVariable}.
+	 * @param ctx the parse tree
+	 */
+	void exitValorVariable(yParser.ValorVariableContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link yParser#valorEstructura}.
 	 * @param ctx the parse tree
 	 */
@@ -677,4 +877,54 @@ public interface yListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitListaArgumentos(yParser.ListaArgumentosContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#funcionEspecial}.
+	 * @param ctx the parse tree
+	 */
+	void enterFuncionEspecial(yParser.FuncionEspecialContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#funcionEspecial}.
+	 * @param ctx the parse tree
+	 */
+	void exitFuncionEspecial(yParser.FuncionEspecialContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#funcionImprimir}.
+	 * @param ctx the parse tree
+	 */
+	void enterFuncionImprimir(yParser.FuncionImprimirContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#funcionImprimir}.
+	 * @param ctx the parse tree
+	 */
+	void exitFuncionImprimir(yParser.FuncionImprimirContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#funcionLeer}.
+	 * @param ctx the parse tree
+	 */
+	void enterFuncionLeer(yParser.FuncionLeerContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#funcionLeer}.
+	 * @param ctx the parse tree
+	 */
+	void exitFuncionLeer(yParser.FuncionLeerContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#romper}.
+	 * @param ctx the parse tree
+	 */
+	void enterRomper(yParser.RomperContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#romper}.
+	 * @param ctx the parse tree
+	 */
+	void exitRomper(yParser.RomperContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link yParser#continuar}.
+	 * @param ctx the parse tree
+	 */
+	void enterContinuar(yParser.ContinuarContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link yParser#continuar}.
+	 * @param ctx the parse tree
+	 */
+	void exitContinuar(yParser.ContinuarContext ctx);
 }
