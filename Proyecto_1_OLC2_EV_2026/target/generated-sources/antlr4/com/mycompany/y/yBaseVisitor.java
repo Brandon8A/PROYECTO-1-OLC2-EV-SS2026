@@ -431,20 +431,6 @@ public class yBaseVisitor<T> extends AbstractParseTreeVisitor<T> implements yVis
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitAsignacionIncremento(yParser.AsignacionIncrementoContext ctx) { return visitChildren(ctx); }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation returns the result of calling
-	 * {@link #visitChildren} on {@code ctx}.</p>
-	 */
-	@Override public T visitAsignacionDecremento(yParser.AsignacionDecrementoContext ctx) { return visitChildren(ctx); }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation returns the result of calling
-	 * {@link #visitChildren} on {@code ctx}.</p>
-	 */
 	@Override public T visitSentenciaMientrasHacer(yParser.SentenciaMientrasHacerContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}

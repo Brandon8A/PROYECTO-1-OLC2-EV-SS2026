@@ -72,7 +72,9 @@ parametroEstructura:    '{''}' tipoEstructura ID;
 
 parametroArreglo:       '['']' tipoArreglo ID;
 
-tipoArreglo:            ID;
+tipoArreglo:        tipoDato
+           |        ID
+           ;
 
 funcionConRetorno:      definirFuncion FLECHA tipoRetorno DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDENT;
 
@@ -170,16 +172,9 @@ inicializacionPara: crearAsignarVariable | asignarVariable;
 
 condicionPara:      expresion;
 
-actualizacionPara:  asignacionAbreviada
-                 |  asignacionIncremento
-                 |  asignacionDecremento
-                 ;
+actualizacionPara:  asignacionAbreviada;
 
 asignacionAbreviada:    ID (SUMA_ABREVIADA | RESTA_ABREVIADA);
-
-asignacionIncremento:   ID ASIGNACION expresion SUMA;
-
-asignacionDecremento:   ID ASIGNACION expresion RESTA;
 
 sentenciaMientrasHacer: MIENTRAS '(' expresion ')' HACER SALTO_LINEA+ INDENT instrucciones DEDENT;
 
@@ -187,8 +182,8 @@ sentenciaHacerMientras: HACER DOS_PUNTOS SALTO_LINEA+ INDENT instrucciones DEDEN
 
 expresion:      exprLogica;
 
-exprLogica:     exprLogica OR exprLogica
-          |     exprLogica AND exprLogica
+exprLogica:     exprLogica AND exprLogica
+          |     exprLogica OR exprLogica
           |     exprRelacional
           ;
 

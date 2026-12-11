@@ -1,0 +1,36 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.ciclo;
+
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.Expresion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Instruccion;
+
+/**
+ *
+ * @author brandon
+ */
+public class AsignacionIncremental extends Instruccion {
+    
+    private String variable;
+    private String operador;
+    
+    public AsignacionIncremental(int linea, int columna, String variable, String operador) {
+        super(linea, columna);
+        this.variable = variable;
+        this.operador = operador;
+    }
+    
+    
+
+    public String getVariable() {
+        return variable;
+    }
+
+    public String getOperador() {
+        return operador;
+    }
+    
+    
+}

@@ -365,18 +365,6 @@ public interface yVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitAsignacionAbreviada(yParser.AsignacionAbreviadaContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link yParser#asignacionIncremento}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAsignacionIncremento(yParser.AsignacionIncrementoContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link yParser#asignacionDecremento}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAsignacionDecremento(yParser.AsignacionDecrementoContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link yParser#sentenciaMientrasHacer}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

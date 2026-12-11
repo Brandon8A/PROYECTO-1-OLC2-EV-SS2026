@@ -725,30 +725,6 @@ public class yBaseListener implements yListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterAsignacionIncremento(yParser.AsignacionIncrementoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitAsignacionIncremento(yParser.AsignacionIncrementoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterAsignacionDecremento(yParser.AsignacionDecrementoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitAsignacionDecremento(yParser.AsignacionDecrementoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
 	@Override public void enterSentenciaMientrasHacer(yParser.SentenciaMientrasHacerContext ctx) { }
 	/**
 	 * {@inheritDoc}

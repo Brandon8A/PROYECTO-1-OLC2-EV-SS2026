@@ -1,0 +1,35 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.ciclo;
+
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.Bloque;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.Expresion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Instruccion;
+
+/**
+ *
+ * @author brandon
+ */
+public class MientrasHacer extends Instruccion{
+    
+    private Expresion condicion;
+    private Bloque cuerpo;
+    
+    public MientrasHacer(int linea, int columna, Expresion condicion, Bloque cuerpo) {
+        super(linea, columna);
+        this.condicion = condicion;
+        this.cuerpo = cuerpo;
+    }
+
+    public Expresion getCondicion() {
+        return condicion;
+    }
+
+    public Bloque getCuerpo() {
+        return cuerpo;
+    }
+    
+    
+}

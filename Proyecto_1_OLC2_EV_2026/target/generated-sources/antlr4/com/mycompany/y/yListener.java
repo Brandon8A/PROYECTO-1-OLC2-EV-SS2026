@@ -598,26 +598,6 @@ public interface yListener extends ParseTreeListener {
 	 */
 	void exitAsignacionAbreviada(yParser.AsignacionAbreviadaContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link yParser#asignacionIncremento}.
-	 * @param ctx the parse tree
-	 */
-	void enterAsignacionIncremento(yParser.AsignacionIncrementoContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link yParser#asignacionIncremento}.
-	 * @param ctx the parse tree
-	 */
-	void exitAsignacionIncremento(yParser.AsignacionIncrementoContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link yParser#asignacionDecremento}.
-	 * @param ctx the parse tree
-	 */
-	void enterAsignacionDecremento(yParser.AsignacionDecrementoContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link yParser#asignacionDecremento}.
-	 * @param ctx the parse tree
-	 */
-	void exitAsignacionDecremento(yParser.AsignacionDecrementoContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link yParser#sentenciaMientrasHacer}.
 	 * @param ctx the parse tree
 	 */

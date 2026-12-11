@@ -1,0 +1,26 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion;
+
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.Expresion;
+
+/**
+ *
+ * @author brandon
+ */
+public class Retornar extends Instruccion{
+    
+    private Expresion expresion;
+    
+    public Retornar(int linea, int columna, Expresion expresion) {
+        super(linea, columna);
+        this.expresion = expresion;
+    }
+
+    public Expresion getExpresion() {
+        return expresion;
+    }
+    
+}
