@@ -3,9 +3,8 @@
  */
 package com.mycompany.proyecto_1_olc2_ev_2026;
 
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTBuilder;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.Programa;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.ASTBuilderY;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.Programa;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.vista.ASTGraphviz;
 import com.mycompany.proyecto_1_olc2_ev_2026.configuracion.IndentationTokenSource;
 import com.mycompany.y.yLexer;
@@ -32,6 +31,9 @@ estructura Persona:
     entero edad
     cadena nombre
     flotante promedio
+    entero miArray[10]
+    MiEstructura miEstructura
+
 
 %funciones
 definir procesar() -> entero:
@@ -93,7 +95,7 @@ definir procesar() -> entero:
             return;
         }
 
-        ASTBuilder builder = new ASTBuilder();
+        ASTBuilderY builder = new ASTBuilderY();
 
         Programa raiz = (Programa) builder.visit(arbol);
 

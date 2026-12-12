@@ -18,6 +18,66 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 */
 	void exitPrograma(ZetarianoParser.ProgramaContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#defPackage}.
+	 * @param ctx the parse tree
+	 */
+	void enterDefPackage(ZetarianoParser.DefPackageContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#defPackage}.
+	 * @param ctx the parse tree
+	 */
+	void exitDefPackage(ZetarianoParser.DefPackageContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#pathPackage}.
+	 * @param ctx the parse tree
+	 */
+	void enterPathPackage(ZetarianoParser.PathPackageContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#pathPackage}.
+	 * @param ctx the parse tree
+	 */
+	void exitPathPackage(ZetarianoParser.PathPackageContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#rutaCarpetas}.
+	 * @param ctx the parse tree
+	 */
+	void enterRutaCarpetas(ZetarianoParser.RutaCarpetasContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#rutaCarpetas}.
+	 * @param ctx the parse tree
+	 */
+	void exitRutaCarpetas(ZetarianoParser.RutaCarpetasContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#nombreArchivo}.
+	 * @param ctx the parse tree
+	 */
+	void enterNombreArchivo(ZetarianoParser.NombreArchivoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#nombreArchivo}.
+	 * @param ctx the parse tree
+	 */
+	void exitNombreArchivo(ZetarianoParser.NombreArchivoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#defImport}.
+	 * @param ctx the parse tree
+	 */
+	void enterDefImport(ZetarianoParser.DefImportContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#defImport}.
+	 * @param ctx the parse tree
+	 */
+	void exitDefImport(ZetarianoParser.DefImportContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#pathImport}.
+	 * @param ctx the parse tree
+	 */
+	void enterPathImport(ZetarianoParser.PathImportContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#pathImport}.
+	 * @param ctx the parse tree
+	 */
+	void exitPathImport(ZetarianoParser.PathImportContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#defClase}.
 	 * @param ctx the parse tree
 	 */

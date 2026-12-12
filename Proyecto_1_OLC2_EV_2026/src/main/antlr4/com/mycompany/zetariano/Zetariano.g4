@@ -1,7 +1,19 @@
 grammar Zetariano;
 
 //GRAMATICA
-programa:   defClase EOF;
+programa:   defPackage* defImport* defClase EOF;
+
+defPackage: PACKAGE pathPackage ';';
+
+pathPackage:       (rutaCarpetas'.')* nombreArchivo;
+
+rutaCarpetas:   ID;
+
+nombreArchivo:  ID;
+
+defImport:      IMPORT pathImport ';';
+
+pathImport:     (rutaCarpetas'.')* (nombreArchivo | '*');
 
 defClase:   PUBLIC CLASS ID '{' instruccionesClase '}';
 
@@ -127,7 +139,7 @@ valorPrimitivo:     ENTERO
               |     NULL
               ;
 
-valorPosicionArreglo:   ID'[' expresion ']';
+valorPosicionArreglo:   ID('[' expresion ']')+;
 
 valorObjeto:    tipoObjeto;
 
@@ -274,6 +286,8 @@ DO:             'do';
 PRINTLN:        'println';
 PRINT:          'print';
 READLN:         'readln';
+PACKAGE:        'package';
+IMPORT:         'import';
 
 //ASIGNACION
 ASIGNACION:         '=';

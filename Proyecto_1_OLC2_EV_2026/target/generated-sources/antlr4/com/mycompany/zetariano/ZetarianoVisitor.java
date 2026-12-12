@@ -17,6 +17,42 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitPrograma(ZetarianoParser.ProgramaContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#defPackage}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDefPackage(ZetarianoParser.DefPackageContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#pathPackage}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPathPackage(ZetarianoParser.PathPackageContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#rutaCarpetas}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRutaCarpetas(ZetarianoParser.RutaCarpetasContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#nombreArchivo}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNombreArchivo(ZetarianoParser.NombreArchivoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#defImport}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDefImport(ZetarianoParser.DefImportContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#pathImport}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPathImport(ZetarianoParser.PathImportContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#defClase}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

@@ -5,37 +5,37 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.vista;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.Bloque;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.Estructura;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.Funcion;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.Programa;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.estructura.AtributoArreglo;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.estructura.AtributoEstructura;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.estructura.AtributoPrimitivo;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.Expresion;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.Literal;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.OperacionAritmetica;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.OperacionLogica;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.OperacionRelacional;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.OperacionUnaria;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.expresion.Variable;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.funcion.Parametro;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Asignacion;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Condicional;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Contrario;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.DeclararVariable;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Elegir;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Imprimir;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Instruccion;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Para;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.RamaCondicional;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Retornar;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.Romper;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.ciclo.AsignacionIncremental;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.ciclo.HacerMientras;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.ciclo.MientrasHacer;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.elegir.Caso;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.instruccion.elegir.Siempre;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.Bloque;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.estructura.Estructura;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.funcion.Funcion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.Programa;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.estructura.AtributoArreglo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.estructura.AtributoEstructura;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.estructura.AtributoPrimitivo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.Expresion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.Literal;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.OperacionAritmetica;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.OperacionLogica;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.OperacionRelacional;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.OperacionUnaria;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.Variable;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.funcion.Parametro;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.Asignacion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.condicional.Condicional;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.condicional.Contrario;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.DeclararVariable;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.Elegir;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.Imprimir;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.Instruccion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.ciclo.Para;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.condicional.RamaCondicional;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.Retornar;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.Romper;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.ciclo.AsignacionIncremental;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.ciclo.HacerMientras;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.ciclo.MientrasHacer;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.elegir.Caso;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.elegir.Siempre;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -399,9 +399,7 @@ public class ASTGraphviz {
             return "#bfdbfe";
         }
 
-        if (nodo instanceof AtributoPrimitivo
-                || nodo instanceof AtributoArreglo
-                || nodo instanceof AtributoEstructura) {
+        if (nodo instanceof AtributoPrimitivo || nodo instanceof AtributoArreglo || nodo instanceof AtributoEstructura) {
             return "#bbf7d0";
         }
 

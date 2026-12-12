@@ -1,0 +1,37 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion;
+
+/**
+ *
+ * @author brandon
+ */
+public class OperacionLogica extends Expresion{
+    
+    private Expresion izquierda;
+    private Expresion derecha;
+    private String operador;
+    
+    public OperacionLogica(int linea, int columna, Expresion izquierda, String operador, Expresion derecha) {
+        super(linea, columna);
+        this.izquierda = izquierda;
+        this.operador = operador;
+        this.derecha = derecha;
+    }
+
+    public Expresion getIzquierda() {
+        return izquierda;
+    }
+
+    public Expresion getDerecha() {
+        return derecha;
+    }
+
+    public String getOperador() {
+        return operador;
+    }
+    
+    
+}
