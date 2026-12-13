@@ -1,0 +1,33 @@
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion;
+
+public class OperacionBinariaZ extends ExpresionZ {
+
+    private ExpresionZ izquierda;
+    private String operador;
+    private ExpresionZ derecha;
+
+    public OperacionBinariaZ(
+            int linea,
+            int columna,
+            ExpresionZ izquierda,
+            String operador,
+            ExpresionZ derecha
+    ) {
+        super(linea, columna);
+        this.izquierda = izquierda;
+        this.operador = operador;
+        this.derecha = derecha;
+    }
+
+    public ExpresionZ getIzquierda() {
+        return izquierda;
+    }
+
+    public String getOperador() {
+        return operador;
+    }
+
+    public ExpresionZ getDerecha() {
+        return derecha;
+    }
+}

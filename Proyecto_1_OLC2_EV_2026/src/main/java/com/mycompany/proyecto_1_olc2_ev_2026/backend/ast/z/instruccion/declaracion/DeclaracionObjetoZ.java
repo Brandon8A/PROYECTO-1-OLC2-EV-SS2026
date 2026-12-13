@@ -1,0 +1,47 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion;
+
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+
+/**
+ *
+ * @author brandon
+ */
+public class DeclaracionObjetoZ extends DeclaracionZ{
+    
+    private TipoDatoZ tipo;
+    private String nombre;
+    private ExpresionZ inicializador;
+    
+    public DeclaracionObjetoZ(int linea, int columna, TipoDatoZ tipo, String nombre) {
+        super(linea, columna);
+        this.tipo = tipo;
+        this.nombre = nombre;
+    }
+    
+    public DeclaracionObjetoZ(int linea, int columna, TipoDatoZ tipo, String nombre, ExpresionZ inicializador) {
+        super(linea, columna);
+        this.tipo = tipo;
+        this.nombre = nombre;
+        this.inicializador = inicializador;
+    }
+
+    public TipoDatoZ getTipo() {
+        return tipo;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public ExpresionZ getInicializador() {
+        return inicializador;
+    }
+    
+    
+    
+}

@@ -15,9 +15,23 @@ defImport:      IMPORT pathImport ';';
 
 pathImport:     (rutaCarpetas'.')* (nombreArchivo | '*');
 
-defClase:   PUBLIC CLASS ID '{' instruccionesClase '}';
+defClase:   PUBLIC CLASS ID herencia?'{' instruccionesClase '}';
 
-instruccionesClase:  crearVariable* constructor* funcion*;
+herencia:       EXTENDS ID;
+
+modificadorAcceso:      PUBLIC
+                 |      PRIVATE
+                 |      PROTECTED
+                 ;
+
+instruccionesClase:     miembroClase*;
+
+miembroClase:           atributoClase
+            |           constructor
+            |           funcion
+            ;
+
+atributoClase:      modificadorAcceso? (declararVariable | declAsignVariable);
 
 crearVariable:      declararVariable
              |      asignarVariable
@@ -55,7 +69,9 @@ asignarVaribaleObjeto:      idAsignacion ID
                      |      idAsignacion instanciarObjeto
                      ;
 
-idAsignacion:        ID ASIGNACION;
+idAsignacion:           referenciaAsignable ASIGNACION;
+
+referenciaAsignable:    (THIS | ID) ('.' ID)* ('[' expresion ']')*;
 
 valorArreglo:       '{'expresion (',' expresion)*'}';
 
@@ -63,7 +79,9 @@ instanciaArreglo:      NEW tipoDato tamanioArreglo;
 
 tamanioArreglo:         '[' expresion ']' ('[' expresion ']')*;
 
-asignacionPosicionArreglo:      ID tamanioArreglo ASIGNACION expresion;
+//asignacionPosicionArreglo:      ID tamanioArreglo ASIGNACION expresion;
+
+asignacionPosicionArreglo:      (THIS | ID) ('.' ID)* tamanioArreglo ASIGNACION expresion;
 
 tipoIncremento:         ID INCREMENTO
               |         ID DECREMENTO
@@ -94,8 +112,8 @@ argumento:          expresion (',' expresion)*;
 expresion:      exprLogica
          ;
 
-exprLogica:     exprLogica OR exprLogica
-          |     exprLogica AND exprLogica
+exprLogica:     exprLogica AND exprLogica
+          |     exprLogica OR exprLogica
           |     exprRelacional
           ;
 
@@ -105,7 +123,7 @@ exprRelacional:     exprRelacional IGUALDAD exprAritmetica
               |     exprRelacional MENOR_QUE exprAritmetica
               |     exprRelacional MAYOR_IGUAL_QUE exprAritmetica
               |     exprRelacional MENOR_IGUAL_QUE exprAritmetica
-              |     exprRelacional ASIGNACION exprAritmetica
+//              |     exprRelacional ASIGNACION exprAritmetica
               |     exprAritmetica
               ;
 
@@ -124,8 +142,6 @@ factor:     NEGACION factor
       ;
 
 valor:      valorPrimitivo
-     |      valorPosicionArreglo
-     |      valorObjeto
      |      valorDatoObjeto
      |      valorTernario
      ;
@@ -139,9 +155,9 @@ valorPrimitivo:     ENTERO
               |     NULL
               ;
 
-valorPosicionArreglo:   ID('[' expresion ']')+;
+//valorPosicionArreglo:   ID('[' expresion ']')+;
 
-valorObjeto:    tipoObjeto;
+//valorObjeto:    tipoObjeto;
 
 tipoDato:       tipoPrimitivo
         |       tipoObjeto
@@ -156,6 +172,11 @@ tipoPrimitivo:      STRING
 
 tipoObjeto:     ID;
 
+valorDatoObjeto:    accesoMiembro;
+
+accesoMiembro:      (THIS | ID) ('.' ID | '(' argumento? ')' | '[' expresion ']')*;
+
+/*
 valorDatoObjeto:    accesoDatoObjeto
                |    accesoMetodo
                ;
@@ -163,6 +184,7 @@ valorDatoObjeto:    accesoDatoObjeto
 accesoDatoObjeto:     ID '.' ID;
 
 accesoMetodo:       accesoDatoObjeto '(' argumento? ')';
+*/
 
 valorTernario:      condicional TERNARIO datoTernario;
 
@@ -172,7 +194,7 @@ datoTernario:       expresion ':' expresion;
 
 
 
-constructor:        PUBLIC tipoObjeto '(' parametro?')' seccionInstrucciones;
+constructor:        modificadorAcceso? tipoObjeto '(' parametro?')' seccionInstrucciones;
 
 parametro:          variable (',' variable)*;
 
@@ -196,9 +218,7 @@ imprimiSinSaltoLinea: PRINT'('expresion')'';';
 
 leerEntrada:    READLN'('')' ';';
 
-funcion:        funcionConRetorno
-       |        funcionSinRetorno
-       ;
+funcion:        modificadorSobrescritura? modificadorAcceso? (funcionConRetorno | funcionSinRetorno);
 
 sentenciaInstruccion:   sentenciaIf
                     |   sentenciaSwitch
@@ -252,10 +272,11 @@ cicloDoWhile:       instruccionesDoWhile condicionalWhile';';
 
 instruccionesDoWhile:   DO seccionInstrucciones;
 
-funcionSinRetorno:  PUBLIC VOID ID '('parametro?')' seccionInstrucciones;
+funcionSinRetorno:  VOID ID '('parametro?')' seccionInstrucciones;
 
-funcionConRetorno:  PUBLIC tipoDato ID '('parametro?')' '{' instrucciones* RETURN expresion ';''}';
+funcionConRetorno:  tipoDato ID '('parametro?')' '{' instrucciones* RETURN expresion ';''}';
 
+modificadorSobrescritura:       OVERRIDE;
 
 
 
@@ -288,6 +309,11 @@ PRINT:          'print';
 READLN:         'readln';
 PACKAGE:        'package';
 IMPORT:         'import';
+EXTENDS:        'extends';
+PRIVATE:        'private';
+PROTECTED:      'protected';
+OVERRIDE:       '@Override';
+THIS:           'this';
 
 //ASIGNACION
 ASIGNACION:         '=';

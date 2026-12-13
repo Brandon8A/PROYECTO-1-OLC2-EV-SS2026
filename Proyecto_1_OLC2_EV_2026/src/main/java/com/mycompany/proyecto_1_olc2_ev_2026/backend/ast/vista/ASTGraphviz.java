@@ -36,6 +36,38 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.ciclo.Hac
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.ciclo.MientrasHacer;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.elegir.Caso;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.elegir.Siempre;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.AtributoClaseZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ClaseZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.EstructuraZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ImportacionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.MiembroClaseZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.PaqueteZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ProgramaZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.AccesoMiembroZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ArregloLiteralZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.InstanciaArregloZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.InstanciaObjetoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.LiteralZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.OperacionBinariaZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.OperacionUnariaZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.TernarioZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoIndiceZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoPropiedadZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.LlamadaMetodoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.AsignacionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionArregloZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionObjetoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionVariableZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ConstructorZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -207,8 +239,136 @@ public class ASTGraphviz {
             for (Expresion dimension : arreglo.getDimensiones()) {
                 agregarHijo(dimension, id);
             }
-        }
+        } else if (nodo instanceof ProgramaZ programa) {
 
+            for (PaqueteZ paquete : programa.getPaquetes()) {
+                agregarHijo(paquete, id);
+            }
+
+            for (ImportacionZ importacion : programa.getImportaciones()) {
+                agregarHijo(importacion, id);
+            }
+
+            if (programa.getClase() != null) {
+                agregarHijo(programa.getClase(), id);
+            }
+
+        } else if (nodo instanceof ClaseZ clase) {
+
+            for (MiembroClaseZ miembro : clase.getMiembros()) {
+                agregarHijo(miembro, id);
+            }
+
+        } else if (nodo instanceof AtributoClaseZ atributo) {
+
+            agregarHijo(atributo.getDeclaracion(), id);
+
+        } else if (nodo instanceof DeclaracionVariableZ variable) {
+
+            agregarHijo(variable.getTipo(), id);
+
+        } else if (nodo instanceof DeclaracionArregloZ arreglo) {
+
+            agregarHijo(arreglo.getTipo(), id);
+
+        } else if (nodo instanceof DeclaracionObjetoZ objeto) {
+
+            agregarHijo(objeto.getTipo(), id);
+        } else if (nodo instanceof ConstructorZ constructor) {
+
+            for (ParametroZ parametro : constructor.getParametros()) {
+                agregarHijo(parametro, id);
+            }
+
+            agregarHijo(constructor.getCuerpo(), id);
+        } else if (nodo instanceof FuncionZ funcion) {
+
+            if (funcion.getTipoRetorno() != null) {
+                agregarHijo(funcion.getTipoRetorno(), id);
+            }
+
+            for (ParametroZ parametro : funcion.getParametros()) {
+                agregarHijo(parametro, id);
+            }
+
+            agregarHijo(funcion.getCuerpo(), id);
+
+        } else if (nodo instanceof ParametroZ parametro) {
+
+            agregarHijo(parametro.getTipo(), id);
+        } else if (nodo instanceof BloqueZ bloque) {
+
+            for (InstruccionZ instruccion : bloque.getInstrucciones()) {
+                agregarHijo(instruccion, id);
+            }
+
+            // EXPRESIONES DE ZETARIANO
+        } else if (nodo instanceof OperacionBinariaZ operacion) {
+
+            agregarHijo(operacion.getIzquierda(), id);
+            agregarHijo(operacion.getDerecha(), id);
+
+        } else if (nodo instanceof OperacionUnariaZ operacion) {
+
+            agregarHijo(operacion.getExpresion(), id);
+
+        } else if (nodo instanceof TernarioZ ternario) {
+
+            agregarHijo(ternario.getCondicion(), id);
+            agregarHijo(ternario.getVerdadero(), id);
+            agregarHijo(ternario.getFalso(), id);
+
+        } else if (nodo instanceof AccesoMiembroZ acceso) {
+
+            agregarHijo(acceso.getBase(), id);
+
+            for (AccesoZ elemento : acceso.getAccesos()) {
+                agregarHijo(elemento, id);
+            }
+
+        } else if (nodo instanceof AccesoIndiceZ indice) {
+
+            agregarHijo(indice.getIndice(), id);
+
+        } else if (nodo instanceof LlamadaMetodoZ llamada) {
+
+            for (ExpresionZ argumento : llamada.getArgumentos()) {
+                agregarHijo(argumento, id);
+            }
+        } else if (nodo instanceof AsignacionZ asignacion) {
+
+            agregarHijo(asignacion.getDestino(), id);
+            agregarHijo(asignacion.getValor(), id);
+
+        } else if (nodo instanceof ArregloLiteralZ arreglo) {
+
+            for (ExpresionZ elemento : arreglo.getElementos()) {
+                agregarHijo(elemento, id);
+            }
+
+        } else if (nodo instanceof InstanciaArregloZ arreglo) {
+
+            for (ExpresionZ dimension : arreglo.getDimensiones()) {
+                agregarHijo(dimension, id);
+            }
+
+        } else if (nodo instanceof InstanciaObjetoZ objeto) {
+
+            for (ExpresionZ argumento : objeto.getArgumentos()) {
+                agregarHijo(argumento, id);
+            }
+        } else if (nodo instanceof DeclaracionVariableZ variable) {
+
+            agregarHijo(variable.getInicializador(), id);
+
+        } else if (nodo instanceof DeclaracionArregloZ arreglo) {
+
+            agregarHijo(arreglo.getInicializador(), id);
+
+        } else if (nodo instanceof DeclaracionObjetoZ objeto) {
+
+            agregarHijo(objeto.getInicializador(), id);
+        }
         // Literal y Variable son nodos hoja.
         return id;
 
@@ -369,8 +529,159 @@ public class ASTGraphviz {
             return "Atributo estructura\n"
                     + atributo.getTipoEstructura() + " "
                     + atributo.getNombre();
+        } else if (nodo instanceof ProgramaZ) {
+            return "Programa Zetariano";
+        } else if (nodo instanceof ClaseZ clase) {
+            return "Clase: " + clase.getNombre();
+        } else if (nodo instanceof PaqueteZ paquete) {
+            return "Paquete: " + paquete.getRuta();
+        } else if (nodo instanceof ImportacionZ importacion) {
+            return "Importación: " + importacion.getRuta();
+        } else if (nodo instanceof DeclaracionVariableZ variable) {
+            return "Variable: " + variable.getNombre();
+        } else if (nodo instanceof DeclaracionArregloZ arreglo) {
+            return "Arreglo: " + arreglo.getNombre()
+                    + "\\nDimensiones: " + arreglo.getDimensiones();
+        } else if (nodo instanceof DeclaracionObjetoZ objeto) {
+            return "Objeto: " + objeto.getNombre();
+        } else if (nodo instanceof TipoDatoZ tipo) {
+            return "Tipo: " + tipo.getNombre();
+        } else if (nodo instanceof ClaseZ clase) {
+            String etiqueta = "Clase: " + clase.getNombre();
+            if (clase.getClasePadre() != null) {
+                etiqueta += "\\nExtiende: " + clase.getClasePadre();
+            }
+            return etiqueta;
+        } else if (nodo instanceof AtributoClaseZ atributo) {
+            String modificador = atributo.getModificadorAcceso();
+            if (modificador == null) {
+                modificador = "default";
+            }
+            return "Atributo\\nAcceso: " + modificador;
+        } else if (nodo instanceof DeclaracionVariableZ variable) {
+            return "Variable: " + variable.getNombre();
+        } else if (nodo instanceof DeclaracionArregloZ arreglo) {
+            return "Arreglo: " + arreglo.getNombre()
+                    + "\\nDimensiones: " + arreglo.getDimensiones();
+        } else if (nodo instanceof DeclaracionObjetoZ objeto) {
+            return "Objeto: " + objeto.getNombre();
+        } else if (nodo instanceof ConstructorZ constructor) {
+
+            String modificador = constructor.getModificadorAcceso();
+
+            if (modificador == null) {
+                modificador = "default";
+            }
+
+            return "Constructor: " + constructor.getNombre()
+                    + "\nAcceso: " + modificador;
+        } else if (nodo instanceof FuncionZ funcion) {
+
+            String modificador = funcion.getModificadorAcceso();
+
+            if (modificador == null) {
+                modificador = "default";
+            }
+
+            String retorno = funcion.isVoid()
+                    ? "void"
+                    : funcion.getTipoRetorno().getNombre();
+
+            String etiqueta = "Funcion: " + funcion.getNombre()
+                    + "\nRetorno: " + retorno
+                    + "\nAcceso: " + modificador;
+
+            if (funcion.isSobrescribe()) {
+                etiqueta += "\n@Override";
+            }
+
+            return etiqueta;
+        } else if (nodo instanceof ParametroZ parametro) {
+
+            return "Parametro: " + parametro.getNombre();
+        } else if (nodo instanceof BloqueZ bloque) {
+
+            return "Bloque Z\nInstrucciones: "
+                    + bloque.getInstrucciones().size();
         }
 
+        // EXPRESIONES DE ZETARIANO
+        if (nodo instanceof LiteralZ literal) {
+
+            return "Literal: " + literal.getValor()
+                    + "\nTipo: " + literal.getTipo();
+
+        }
+
+        if (nodo instanceof IdentificadorZ identificador) {
+
+            return "Identificador: " + identificador.getNombre();
+
+        }
+
+        if (nodo instanceof OperacionBinariaZ operacion) {
+
+            return "Operacion Binaria\n"
+                    + "Operador: " + operacion.getOperador();
+
+        }
+
+        if (nodo instanceof OperacionUnariaZ operacion) {
+
+            return "Operacion Unaria\n"
+                    + "Operador: " + operacion.getOperador();
+
+        }
+
+        if (nodo instanceof TernarioZ ternario) {
+
+            return "Expresion Ternaria";
+
+        }
+
+        if (nodo instanceof AccesoMiembroZ acceso) {
+
+            return "Acceso a Miembro";
+
+        }
+
+        if (nodo instanceof AccesoPropiedadZ propiedad) {
+
+            return "Propiedad: " + propiedad.getNombre();
+
+        }
+
+        if (nodo instanceof AccesoIndiceZ) {
+
+            return "Acceso por Indice";
+
+        }
+
+        if (nodo instanceof LlamadaMetodoZ llamada) {
+
+            return "Llamada a Metodo\n"
+                    + "Argumentos: " + llamada.getArgumentos().size();
+
+        }
+
+        if (nodo instanceof AsignacionZ asignacion) {
+            return "Asignacion\nOperador: " + asignacion.getOperador();
+        }
+
+        if (nodo instanceof ArregloLiteralZ arreglo) {
+            return "Valores de Arreglo\nElementos: "
+                    + arreglo.getElementos().size();
+        }
+
+        if (nodo instanceof InstanciaArregloZ arreglo) {
+            return "Instancia de Arreglo\nDimensiones: "
+                    + arreglo.getDimensiones().size();
+        }
+
+        if (nodo instanceof InstanciaObjetoZ objeto) {
+            return "Instancia de Objeto\nArgumentos: "
+                    + objeto.getArgumentos().size();
+        }
         return nodo.getClass().getSimpleName();
     }
 
@@ -379,28 +690,77 @@ public class ASTGraphviz {
      */
     private String obtenerColor(ASTNodo nodo) {
 
+        // FUNCIONES
         if (nodo instanceof Funcion) {
             return "#bfdbfe";
         }
 
+        // BLOQUES
         if (nodo instanceof Bloque) {
             return "#ddd6fe";
         }
 
+        // INSTRUCCIONES DEL LENGUAJE Y
         if (nodo instanceof Instruccion) {
             return "#bbf7d0";
         }
 
+        // INSTRUCCIONES DE ZETARIANO
+        if (nodo instanceof InstruccionZ) {
+            return "#bbf7d0";
+        }
+
+        // EXPRESIONES DEL LENGUAJE Y
         if (nodo instanceof Expresion) {
             return "#fde68a";
         }
 
-        if (nodo instanceof Estructura) {
+        // ELEMENTOS ESPECIFICOS DE ZETARIANO
+        if (nodo instanceof AtributoClaseZ) {
+            return "#bbf7d0";
+        }
+
+        if (nodo instanceof ConstructorZ
+                || nodo instanceof FuncionZ) {
             return "#bfdbfe";
         }
 
-        if (nodo instanceof AtributoPrimitivo || nodo instanceof AtributoArreglo || nodo instanceof AtributoEstructura) {
+        if (nodo instanceof ParametroZ) {
+            return "#e5e7eb";
+        }
+
+        if (nodo instanceof BloqueZ) {
+            return "#ddd6fe";
+        }
+
+// INSTRUCCIONES DE ZETARIANO
+        if (nodo instanceof InstruccionZ) {
             return "#bbf7d0";
+        }
+
+// EXPRESIONES DE ZETARIANO
+        if (nodo instanceof ExpresionZ) {
+            return "#fde68a";
+        }
+
+// DECLARACIONES DE ZETARIANO
+        if (nodo instanceof DeclaracionZ) {
+            return "#bbf7d0";
+        }
+
+// ESTRUCTURAS DE ZETARIANO
+        if (nodo instanceof EstructuraZ) {
+            return "#bfdbfe";
+        }
+
+        // COMPONENTES DE ACCESO A MIEMBROS
+        if (nodo instanceof AccesoZ) {
+            return "#e5e7eb";
+        }
+        
+        // COMPONENTES DE ACCESO A MIEMBROS
+        if (nodo instanceof AsignacionZ) {
+            return "#e5e7eb";
         }
 
         return "#e5e7eb";

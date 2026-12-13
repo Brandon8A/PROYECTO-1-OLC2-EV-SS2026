@@ -1,0 +1,46 @@
+
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion;
+
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.MiembroClaseZ;
+import java.util.List;
+
+public class ConstructorZ extends MiembroClaseZ {
+
+    private String modificadorAcceso;
+    private String nombre;
+    private List<ParametroZ> parametros;
+    private BloqueZ cuerpo;
+
+    public ConstructorZ(
+            int linea,
+            int columna,
+            String modificadorAcceso,
+            String nombre,
+            List<ParametroZ> parametros,
+            BloqueZ cuerpo) {
+
+        super(linea, columna);
+
+        this.modificadorAcceso = modificadorAcceso;
+        this.nombre = nombre;
+        this.parametros = parametros;
+        this.cuerpo = cuerpo;
+    }
+
+    public String getModificadorAcceso() {
+        return modificadorAcceso;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public List<ParametroZ> getParametros() {
+        return parametros;
+    }
+
+    public BloqueZ getCuerpo() {
+        return cuerpo;
+    }
+}

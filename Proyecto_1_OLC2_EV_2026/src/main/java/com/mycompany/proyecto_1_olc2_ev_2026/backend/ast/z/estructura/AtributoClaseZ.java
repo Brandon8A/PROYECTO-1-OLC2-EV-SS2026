@@ -1,0 +1,34 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura;
+
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+
+/**
+ *
+ * @author brandon
+ */
+public class AtributoClaseZ extends MiembroClaseZ{
+    
+    private String modificadorAcceso;
+    private ASTNodo declaracion;
+    
+    public AtributoClaseZ(int linea, int columna, String modificadorAcceso, ASTNodo declaracion) {
+        super(linea, columna);
+        this.modificadorAcceso = modificadorAcceso;
+        this.declaracion = declaracion;
+    }
+
+    public String getModificadorAcceso() {
+        return modificadorAcceso;
+    }
+
+    public ASTNodo getDeclaracion() {
+        return declaracion;
+    }
+    
+    
+    
+}

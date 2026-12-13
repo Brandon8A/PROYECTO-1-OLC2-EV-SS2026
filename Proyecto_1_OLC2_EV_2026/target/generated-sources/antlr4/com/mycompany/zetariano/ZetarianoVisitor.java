@@ -59,11 +59,35 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitDefClase(ZetarianoParser.DefClaseContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#herencia}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitHerencia(ZetarianoParser.HerenciaContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#modificadorAcceso}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitModificadorAcceso(ZetarianoParser.ModificadorAccesoContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#instruccionesClase}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitInstruccionesClase(ZetarianoParser.InstruccionesClaseContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#miembroClase}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitMiembroClase(ZetarianoParser.MiembroClaseContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#atributoClase}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAtributoClase(ZetarianoParser.AtributoClaseContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#crearVariable}.
 	 * @param ctx the parse tree
@@ -130,6 +154,12 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitIdAsignacion(ZetarianoParser.IdAsignacionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#referenciaAsignable}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#valorArreglo}.
 	 * @param ctx the parse tree
@@ -245,18 +275,6 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitValorPrimitivo(ZetarianoParser.ValorPrimitivoContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link ZetarianoParser#valorPosicionArreglo}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitValorPosicionArreglo(ZetarianoParser.ValorPosicionArregloContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link ZetarianoParser#valorObjeto}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitValorObjeto(ZetarianoParser.ValorObjetoContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#tipoDato}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -281,17 +299,11 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitValorDatoObjeto(ZetarianoParser.ValorDatoObjetoContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link ZetarianoParser#accesoDatoObjeto}.
+	 * Visit a parse tree produced by {@link ZetarianoParser#accesoMiembro}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitAccesoDatoObjeto(ZetarianoParser.AccesoDatoObjetoContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link ZetarianoParser#accesoMetodo}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAccesoMetodo(ZetarianoParser.AccesoMetodoContext ctx);
+	T visitAccesoMiembro(ZetarianoParser.AccesoMiembroContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#valorTernario}.
 	 * @param ctx the parse tree
@@ -484,4 +496,10 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitFuncionConRetorno(ZetarianoParser.FuncionConRetornoContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#modificadorSobrescritura}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitModificadorSobrescritura(ZetarianoParser.ModificadorSobrescrituraContext ctx);
 }

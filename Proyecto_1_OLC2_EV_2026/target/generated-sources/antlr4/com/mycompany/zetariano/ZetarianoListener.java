@@ -88,6 +88,26 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 */
 	void exitDefClase(ZetarianoParser.DefClaseContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#herencia}.
+	 * @param ctx the parse tree
+	 */
+	void enterHerencia(ZetarianoParser.HerenciaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#herencia}.
+	 * @param ctx the parse tree
+	 */
+	void exitHerencia(ZetarianoParser.HerenciaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#modificadorAcceso}.
+	 * @param ctx the parse tree
+	 */
+	void enterModificadorAcceso(ZetarianoParser.ModificadorAccesoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#modificadorAcceso}.
+	 * @param ctx the parse tree
+	 */
+	void exitModificadorAcceso(ZetarianoParser.ModificadorAccesoContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#instruccionesClase}.
 	 * @param ctx the parse tree
 	 */
@@ -97,6 +117,26 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitInstruccionesClase(ZetarianoParser.InstruccionesClaseContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#miembroClase}.
+	 * @param ctx the parse tree
+	 */
+	void enterMiembroClase(ZetarianoParser.MiembroClaseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#miembroClase}.
+	 * @param ctx the parse tree
+	 */
+	void exitMiembroClase(ZetarianoParser.MiembroClaseContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#atributoClase}.
+	 * @param ctx the parse tree
+	 */
+	void enterAtributoClase(ZetarianoParser.AtributoClaseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#atributoClase}.
+	 * @param ctx the parse tree
+	 */
+	void exitAtributoClase(ZetarianoParser.AtributoClaseContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#crearVariable}.
 	 * @param ctx the parse tree
@@ -207,6 +247,16 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitIdAsignacion(ZetarianoParser.IdAsignacionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#referenciaAsignable}.
+	 * @param ctx the parse tree
+	 */
+	void enterReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#referenciaAsignable}.
+	 * @param ctx the parse tree
+	 */
+	void exitReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#valorArreglo}.
 	 * @param ctx the parse tree
@@ -398,26 +448,6 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 */
 	void exitValorPrimitivo(ZetarianoParser.ValorPrimitivoContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link ZetarianoParser#valorPosicionArreglo}.
-	 * @param ctx the parse tree
-	 */
-	void enterValorPosicionArreglo(ZetarianoParser.ValorPosicionArregloContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ZetarianoParser#valorPosicionArreglo}.
-	 * @param ctx the parse tree
-	 */
-	void exitValorPosicionArreglo(ZetarianoParser.ValorPosicionArregloContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link ZetarianoParser#valorObjeto}.
-	 * @param ctx the parse tree
-	 */
-	void enterValorObjeto(ZetarianoParser.ValorObjetoContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ZetarianoParser#valorObjeto}.
-	 * @param ctx the parse tree
-	 */
-	void exitValorObjeto(ZetarianoParser.ValorObjetoContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#tipoDato}.
 	 * @param ctx the parse tree
 	 */
@@ -458,25 +488,15 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 */
 	void exitValorDatoObjeto(ZetarianoParser.ValorDatoObjetoContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link ZetarianoParser#accesoDatoObjeto}.
+	 * Enter a parse tree produced by {@link ZetarianoParser#accesoMiembro}.
 	 * @param ctx the parse tree
 	 */
-	void enterAccesoDatoObjeto(ZetarianoParser.AccesoDatoObjetoContext ctx);
+	void enterAccesoMiembro(ZetarianoParser.AccesoMiembroContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link ZetarianoParser#accesoDatoObjeto}.
+	 * Exit a parse tree produced by {@link ZetarianoParser#accesoMiembro}.
 	 * @param ctx the parse tree
 	 */
-	void exitAccesoDatoObjeto(ZetarianoParser.AccesoDatoObjetoContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link ZetarianoParser#accesoMetodo}.
-	 * @param ctx the parse tree
-	 */
-	void enterAccesoMetodo(ZetarianoParser.AccesoMetodoContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ZetarianoParser#accesoMetodo}.
-	 * @param ctx the parse tree
-	 */
-	void exitAccesoMetodo(ZetarianoParser.AccesoMetodoContext ctx);
+	void exitAccesoMiembro(ZetarianoParser.AccesoMiembroContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#valorTernario}.
 	 * @param ctx the parse tree
@@ -797,4 +817,14 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitFuncionConRetorno(ZetarianoParser.FuncionConRetornoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#modificadorSobrescritura}.
+	 * @param ctx the parse tree
+	 */
+	void enterModificadorSobrescritura(ZetarianoParser.ModificadorSobrescrituraContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#modificadorSobrescritura}.
+	 * @param ctx the parse tree
+	 */
+	void exitModificadorSobrescritura(ZetarianoParser.ModificadorSobrescrituraContext ctx);
 }

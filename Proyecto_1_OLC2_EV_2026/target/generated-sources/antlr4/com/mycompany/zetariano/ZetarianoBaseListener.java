@@ -113,6 +113,30 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterHerencia(ZetarianoParser.HerenciaContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitHerencia(ZetarianoParser.HerenciaContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterModificadorAcceso(ZetarianoParser.ModificadorAccesoContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitModificadorAcceso(ZetarianoParser.ModificadorAccesoContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterInstruccionesClase(ZetarianoParser.InstruccionesClaseContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -120,6 +144,30 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitInstruccionesClase(ZetarianoParser.InstruccionesClaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterMiembroClase(ZetarianoParser.MiembroClaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitMiembroClase(ZetarianoParser.MiembroClaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterAtributoClase(ZetarianoParser.AtributoClaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitAtributoClase(ZetarianoParser.AtributoClaseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -252,6 +300,18 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitIdAsignacion(ZetarianoParser.IdAsignacionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -485,30 +545,6 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterValorPosicionArreglo(ZetarianoParser.ValorPosicionArregloContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitValorPosicionArreglo(ZetarianoParser.ValorPosicionArregloContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterValorObjeto(ZetarianoParser.ValorObjetoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitValorObjeto(ZetarianoParser.ValorObjetoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
 	@Override public void enterTipoDato(ZetarianoParser.TipoDatoContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -557,25 +593,13 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterAccesoDatoObjeto(ZetarianoParser.AccesoDatoObjetoContext ctx) { }
+	@Override public void enterAccesoMiembro(ZetarianoParser.AccesoMiembroContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitAccesoDatoObjeto(ZetarianoParser.AccesoDatoObjetoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterAccesoMetodo(ZetarianoParser.AccesoMetodoContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitAccesoMetodo(ZetarianoParser.AccesoMetodoContext ctx) { }
+	@Override public void exitAccesoMiembro(ZetarianoParser.AccesoMiembroContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -960,6 +984,18 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitFuncionConRetorno(ZetarianoParser.FuncionConRetornoContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterModificadorSobrescritura(ZetarianoParser.ModificadorSobrescrituraContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitModificadorSobrescritura(ZetarianoParser.ModificadorSobrescrituraContext ctx) { }
 
 	/**
 	 * {@inheritDoc}
