@@ -33,31 +33,32 @@ public class Proyecto_1_OLC2_EV_2026 {
         // 1. Obtener la ruta del archivo que se analizará.
         String codigo = """
 package animales;
+
+public class Perro {
+
+    public void ejecutar() {
     
-    public class Perro {
+        for (entero i = 0; i < 10; i++) {
+            if (i == 5) {
+                continue;
+            }
     
-        public void probar() {
-    
-            int edad;
-            int resultado = 10;
-    
-            resultado = 20;
-            resultado += 5;
-            resultado -= 2;
-            resultado *= 3;
-    
-            resultado++;
-            resultado--;
-    
-            int[] numeros;
-            numeros = {10, 20, 30};
-            numeros = new int[10];
-            numeros[2] = 50;
-    
-            Persona persona;
-            persona = new Persona();
+            println(i);
         }
+    
+        entero contador = 0;
+    
+        while (contador < 5) {
+            contador++;
+        }
+    
+        do {
+            contador--;
+        } while (contador > 0);
+    
+        return;
     }
+}
 """;
 
         System.out.println("Cadena: " + codigo);

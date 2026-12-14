@@ -28,12 +28,23 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.Acce
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.LlamadaMetodoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.AsignacionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.CondicionalZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.ElseIfZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionArregloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionObjetoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionVariableZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ConstructorZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.ContinuarZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.RetornoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.do_while.DoWhileZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.forZ.ForZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.CasoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.DefaultZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.RomperZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.SwitchZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.whileZ.WhileZ;
 import com.mycompany.zetariano.ZetarianoBaseVisitor;
 import com.mycompany.zetariano.ZetarianoParser;
 import java.util.ArrayList;
@@ -919,8 +930,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         return null;
     }
 
-    private AsignacionZ construirIncremento(
-            ZetarianoParser.TipoIncrementoContext ctx) {
+    private AsignacionZ construirIncremento(ZetarianoParser.TipoIncrementoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -964,25 +974,67 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         Token token = ctx.getStart();
 
-        boolean esThis = ctx.THIS() != null;
+        // Identificar la raíz de la referencia.
+        ExpresionZ base;
 
-        List<String> nombres = new ArrayList<>();
+        if (ctx.THIS() != null) {
 
-        for (var id : ctx.ID()) {
-            nombres.add(id.getText());
+            base = new IdentificadorZ(
+                    linea(token),
+                    columna(token),
+                    "this"
+            );
+
+        } else {
+
+            base = new IdentificadorZ(
+                    linea(token),
+                    columna(token),
+                    ctx.ID().getText()
+            );
         }
 
-        List<ExpresionZ> indices = new ArrayList<>();
+        // Construir los accesos respetando el orden de aparición.
+        List<AccesoZ> accesos = new ArrayList<>();
 
-        for (var expresion : ctx.expresion()) {
-            indices.add((ExpresionZ) visit(expresion));
+        for (var acceso : ctx.accesoAsignable()) {
+
+            Token tokenAcceso = acceso.getStart();
+
+            // Acceso a propiedad: .nombre
+            if (acceso.ID() != null) {
+
+                accesos.add(new AccesoPropiedadZ(
+                        linea(tokenAcceso),
+                        columna(tokenAcceso),
+                        acceso.ID().getText()
+                ));
+
+            } // Acceso a índice: [expresion]
+            else if (acceso.expresion() != null) {
+
+                ExpresionZ indice = (ExpresionZ) visit(
+                        acceso.expresion()
+                );
+
+                accesos.add(new AccesoIndiceZ(
+                        linea(tokenAcceso),
+                        columna(tokenAcceso),
+                        indice
+                ));
+            }
         }
 
-        return construirReferencia(
-                esThis,
-                nombres,
-                indices,
-                token
+        // Si no existen accesos, solamente devolvemos el identificador.
+        if (accesos.isEmpty()) {
+            return base;
+        }
+
+        return new AccesoMiembroZ(
+                linea(token),
+                columna(token),
+                base,
+                accesos
         );
     }
 
@@ -1052,88 +1104,35 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         Token token = ctx.getStart();
 
-        // arreglo = {10, 20, 30};
-        if (ctx.idAsignacion() != null
-                && ctx.valorArreglo() != null) {
+        ExpresionZ destino = construirReferenciaAsignable(
+                ctx.idAsignacion().referenciaAsignable()
+        );
 
-            ExpresionZ destino = construirReferenciaAsignable(
-                    ctx.idAsignacion().referenciaAsignable()
-            );
+        ExpresionZ valor;
 
-            ExpresionZ valor = construirValorArreglo(
+        if (ctx.valorArreglo() != null) {
+
+            valor = construirValorArreglo(
                     ctx.valorArreglo()
             );
 
-            return new AsignacionZ(
-                    linea(token),
-                    columna(token),
-                    destino,
-                    "=",
-                    valor
-            );
-        }
+        } else if (ctx.instanciaArreglo() != null) {
 
-        // arreglo = new int[10];
-        if (ctx.idAsignacion() != null
-                && ctx.instanciaArreglo() != null) {
-
-            ExpresionZ destino = construirReferenciaAsignable(
-                    ctx.idAsignacion().referenciaAsignable()
-            );
-
-            ExpresionZ valor = construirInstanciaArreglo(
+            valor = construirInstanciaArreglo(
                     ctx.instanciaArreglo()
             );
 
-            return new AsignacionZ(
-                    linea(token),
-                    columna(token),
-                    destino,
-                    "=",
-                    valor
-            );
+        } else {
+            return null;
         }
 
-        // arreglo[2] = 10;
-        if (ctx.asignacionPosicionArreglo() != null) {
-
-            var posicion = ctx.asignacionPosicionArreglo();
-
-            boolean esThis = posicion.THIS() != null;
-
-            List<String> nombres = new ArrayList<>();
-
-            for (var id : posicion.ID()) {
-                nombres.add(id.getText());
-            }
-
-            List<ExpresionZ> indices = new ArrayList<>();
-
-            for (var expresion : posicion.tamanioArreglo().expresion()) {
-                indices.add((ExpresionZ) visit(expresion));
-            }
-
-            ExpresionZ destino = construirReferencia(
-                    esThis,
-                    nombres,
-                    indices,
-                    posicion.getStart()
-            );
-
-            ExpresionZ valor = (ExpresionZ) visit(
-                    posicion.expresion()
-            );
-
-            return new AsignacionZ(
-                    linea(token),
-                    columna(token),
-                    destino,
-                    "=",
-                    valor
-            );
-        }
-
-        return null;
+        return new AsignacionZ(
+                linea(token),
+                columna(token),
+                destino,
+                "=",
+                valor
+        );
     }
 
     private ExpresionZ construirValorArreglo(
@@ -1252,8 +1251,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitDeclAsignPrimitivo(
-            ZetarianoParser.DeclAsignPrimitivoContext ctx) {
+    public ASTNodo visitDeclAsignPrimitivo(ZetarianoParser.DeclAsignPrimitivoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1352,5 +1350,367 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
                 inicializador
         );
     }
+
+    @Override
+    public ASTNodo visitSentenciaIf(ZetarianoParser.SentenciaIfContext ctx) {
+
+        Token token = ctx.getStart();
+
+        // Condición y bloque del IF
+        ZetarianoParser.CondicionalIfContext ifCtx
+                = ctx.condicionalIf();
+
+        ExpresionZ condicionIf
+                = (ExpresionZ) visit(ifCtx.condicional());
+
+        BloqueZ bloqueIf = construirBloqueCondicional(
+                ifCtx.seccionInstrucciones(),
+                ifCtx.instrucciones(),
+                ifCtx.getStart()
+        );
+
+        // Ramas ELSE IF
+        List<ElseIfZ> ramasElseIf = new ArrayList<>();
+
+        for (var elseIfCtx : ctx.condicionalElseIf()) {
+
+            ExpresionZ condicionElseIf
+                    = (ExpresionZ) visit(elseIfCtx.condicional());
+
+            BloqueZ bloqueElseIf = construirBloqueCondicional(
+                    elseIfCtx.seccionInstrucciones(),
+                    elseIfCtx.instrucciones(),
+                    elseIfCtx.getStart()
+            );
+
+            ramasElseIf.add(new ElseIfZ(
+                    linea(elseIfCtx.getStart()),
+                    columna(elseIfCtx.getStart()),
+                    condicionElseIf,
+                    bloqueElseIf
+            ));
+        }
+
+        // Bloque ELSE (opcional)
+        BloqueZ bloqueElse = null;
+
+        if (ctx.condicionalElse() != null) {
+
+            var elseCtx = ctx.condicionalElse();
+
+            bloqueElse = construirBloqueCondicional(
+                    elseCtx.seccionInstrucciones(),
+                    elseCtx.instrucciones(),
+                    elseCtx.getStart()
+            );
+        }
+
+        return new CondicionalZ(
+                linea(token),
+                columna(token),
+                condicionIf,
+                bloqueIf,
+                ramasElseIf,
+                bloqueElse
+        );
+    }
+
+    private BloqueZ construirBloqueCondicional(
+            ZetarianoParser.SeccionInstruccionesContext seccion,
+            ZetarianoParser.InstruccionesContext instruccion,
+            Token token) {
+
+        // Cuando existe una sección de instrucciones
+        if (seccion != null) {
+            return construirBloque(seccion);
+        }
+
+        // Cuando solamente existe una instrucción
+        List<InstruccionZ> lista = new ArrayList<>();
+
+        if (instruccion != null) {
+
+            ASTNodo nodo = visit(instruccion);
+
+            if (nodo instanceof InstruccionZ instruccionZ) {
+                lista.add(instruccionZ);
+            }
+        }
+
+        return new BloqueZ(
+                linea(token),
+                columna(token),
+                lista
+        );
+    }
+
+    @Override
+    public ASTNodo visitCondicional(ZetarianoParser.CondicionalContext ctx) {
+        return visit(ctx.expresion());
+    }
+
+    @Override
+    public ASTNodo visitSentenciaSwitch(ZetarianoParser.SentenciaSwitchContext ctx) {
+
+        Token token = ctx.getStart();
+
+        // Variable evaluada por SWITCH
+        Token tokenID = ctx.ID().getSymbol();
+
+        IdentificadorZ variable = new IdentificadorZ(
+                linea(tokenID),
+                columna(tokenID),
+                ctx.ID().getText()
+        );
+
+        // Construir los CASE
+        List<CasoZ> casos = new ArrayList<>();
+
+        var instruccionesSwitch = ctx.instruccionesSwitch();
+
+        for (var casoCtx : instruccionesSwitch.caso()) {
+
+            CasoZ caso = (CasoZ) visit(casoCtx);
+
+            if (caso != null) {
+                casos.add(caso);
+            }
+        }
+
+        // Construir DEFAULT si existe
+        DefaultZ defecto = null;
+
+        if (instruccionesSwitch.default_() != null) {
+            defecto = (DefaultZ) visit(instruccionesSwitch.default_());
+        }
+
+        return new SwitchZ(
+                linea(token),
+                columna(token),
+                variable,
+                casos,
+                defecto
+        );
+    }
+
+    @Override
+    public ASTNodo visitCaso(ZetarianoParser.CasoContext ctx) {
+
+        Token token = ctx.getStart();
+
+        // Valor del CASE
+        ExpresionZ valor = (ExpresionZ) visit(ctx.valorPrimitivo());
+
+        // Construir instrucciones y detectar BREAK
+        List<InstruccionZ> instrucciones = new ArrayList<>();
+
+        RomperZ romper = null;
+
+        for (var instruccionCtx : ctx.instrucciones()) {
+
+            ASTNodo nodo = visit(instruccionCtx);
+
+            if (nodo instanceof RomperZ romperZ) {
+
+                romper = romperZ;
+
+            } else if (nodo instanceof InstruccionZ instruccionZ) {
+
+                instrucciones.add(instruccionZ);
+            }
+        }
+
+        // Construir bloque sin incluir BREAK
+        BloqueZ bloque = new BloqueZ(
+                linea(token),
+                columna(token),
+                instrucciones
+        );
+
+        return new CasoZ(
+                linea(token),
+                columna(token),
+                valor,
+                bloque,
+                romper
+        );
+    }
+
+    @Override
+    public ASTNodo visitDefault(ZetarianoParser.DefaultContext ctx) {
+
+        Token token = ctx.getStart();
+
+        // Instrucciones del DEFAULT
+        BloqueZ bloque = construirBloque(
+                ctx.instrucciones(),
+                token
+        );
+
+        // BREAK es obligatorio en la gramática
+        Token tokenBreak = ctx.BREAK().getSymbol();
+
+        RomperZ romper = new RomperZ(
+                linea(tokenBreak),
+                columna(tokenBreak)
+        );
+
+        return new DefaultZ(
+                linea(token),
+                columna(token),
+                bloque,
+                romper
+        );
+    }
+
+    @Override
+    public ASTNodo visitSentenciaInterrupcion(
+            ZetarianoParser.SentenciaInterrupcionContext ctx) {
+
+        Token token = ctx.getStart();
+
+        if (ctx.CONTINUE() != null) {
+            return new ContinuarZ(linea(token), columna(token));
+        }
+
+        if (ctx.BREAK() != null) {
+            return new RomperZ(linea(token), columna(token));
+        }
+
+        if (ctx.RETURN() != null) {
+
+            ExpresionZ expresion = null;
+
+            if (ctx.expresion() != null) {
+                expresion = (ExpresionZ) visit(ctx.expresion());
+            }
+
+            return new RetornoZ(
+                    linea(token),
+                    columna(token),
+                    expresion
+            );
+        }
+
+        return null;
+    }
+
+    @Override
+    public ASTNodo visitSentenciaCiclo(
+            ZetarianoParser.SentenciaCicloContext ctx) {
+
+        if (ctx.cicloFor() != null) {
+            return visit(ctx.cicloFor());
+        }
+
+        if (ctx.cicloWhile() != null) {
+            return visit(ctx.cicloWhile());
+        }
+
+        if (ctx.cicloDoWhile() != null) {
+            return visit(ctx.cicloDoWhile());
+        }
+
+        return null;
+    }
+
+    @Override
+    public ASTNodo visitCicloFor(
+            ZetarianoParser.CicloForContext ctx) {
+
+        Token token = ctx.getStart();
+
+        var condicionFor = ctx.condicionalFor();
+
+        InstruccionZ inicializacion = null;
+
+        if (condicionFor.asignarVariablePrimitiva() != null) {
+
+            inicializacion = (InstruccionZ) visit(
+                    condicionFor.asignarVariablePrimitiva()
+            );
+
+        } else if (condicionFor.declAsignPrimitivo() != null) {
+
+            inicializacion = (InstruccionZ) visit(
+                    condicionFor.declAsignPrimitivo()
+            );
+        }
+
+        ExpresionZ condicion = null;
+
+        if (condicionFor.expresion() != null) {
+
+            condicion = (ExpresionZ) visit(
+                    condicionFor.expresion()
+            );
+        }
+
+        InstruccionZ incremento = null;
+
+        if (condicionFor.tipoIncremento() != null) {
+
+            incremento = construirIncremento(
+                    condicionFor.tipoIncremento()
+            );
+        }
+
+        BloqueZ cuerpo = construirBloque(
+                ctx.seccionInstrucciones()
+        );
+
+        return new ForZ(
+                linea(token),
+                columna(token),
+                inicializacion,
+                condicion,
+                incremento,
+                cuerpo
+        );
+    }
+
+    @Override
+    public ASTNodo visitCicloWhile(
+            ZetarianoParser.CicloWhileContext ctx) {
+
+        Token token = ctx.getStart();
+
+        ExpresionZ condicion = (ExpresionZ) visit(
+                ctx.condicionalWhile().condicional().expresion()
+        );
+
+        BloqueZ cuerpo = construirBloque(
+                ctx.seccionInstrucciones()
+        );
+
+        return new WhileZ(
+                linea(token),
+                columna(token),
+                condicion,
+                cuerpo
+        );
+    }
+    
+    @Override
+public ASTNodo visitCicloDoWhile(
+        ZetarianoParser.CicloDoWhileContext ctx) {
+
+    Token token = ctx.getStart();
+
+    BloqueZ cuerpo = construirBloque(
+            ctx.instruccionesDoWhile().seccionInstrucciones()
+    );
+
+    ExpresionZ condicion = (ExpresionZ) visit(
+            ctx.condicionalWhile().condicional().expresion()
+    );
+
+    return new DoWhileZ(
+            linea(token),
+            columna(token),
+            cuerpo,
+            condicion
+    );
+}
 
 }

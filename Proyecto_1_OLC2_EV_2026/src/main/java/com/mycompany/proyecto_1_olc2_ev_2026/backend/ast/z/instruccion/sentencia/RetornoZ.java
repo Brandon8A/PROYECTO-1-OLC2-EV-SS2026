@@ -1,0 +1,30 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia;
+
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+
+/**
+ *
+ * @author brandon
+ */
+public class RetornoZ extends InstruccionZ {
+
+    private ExpresionZ expresion;
+
+    public RetornoZ(
+            int linea,
+            int columna,
+            ExpresionZ expresion) {
+
+        super(linea, columna);
+        this.expresion = expresion;
+    }
+
+    public ExpresionZ getExpresion() {
+        return expresion;
+    }
+}

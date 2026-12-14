@@ -61,6 +61,8 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.Acce
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.LlamadaMetodoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.AsignacionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.CondicionalZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.ElseIfZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionArregloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionObjetoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionVariableZ;
@@ -68,6 +70,15 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaraci
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ConstructorZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.ContinuarZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.RetornoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.do_while.DoWhileZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.forZ.ForZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.CasoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.DefaultZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.RomperZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.SwitchZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.whileZ.WhileZ;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -368,6 +379,87 @@ public class ASTGraphviz {
         } else if (nodo instanceof DeclaracionObjetoZ objeto) {
 
             agregarHijo(objeto.getInicializador(), id);
+        } else if (nodo instanceof CondicionalZ condicional) {
+
+            agregarHijo(condicional.getCondicion(), id);
+
+            agregarHijo(condicional.getBloqueIf(), id);
+
+            for (ElseIfZ rama : condicional.getRamasElseIf()) {
+                agregarHijo(rama, id);
+            }
+
+            if (condicional.getBloqueElse() != null) {
+                agregarHijo(condicional.getBloqueElse(), id);
+            }
+        } else if (nodo instanceof ElseIfZ rama) {
+
+            agregarHijo(rama.getCondicion(), id);
+
+            agregarHijo(rama.getBloque(), id);
+        } else if (nodo instanceof SwitchZ switchZ) {
+
+            agregarHijo(switchZ.getVariable(), id);
+
+            for (CasoZ caso : switchZ.getCasos()) {
+                agregarHijo(caso, id);
+            }
+
+            if (switchZ.getDefecto() != null) {
+                agregarHijo(switchZ.getDefecto(), id);
+            }
+        } else if (nodo instanceof CasoZ caso) {
+
+            agregarHijo(caso.getValor(), id);
+
+            agregarHijo(caso.getBloque(), id);
+
+            if (caso.getRomper() != null) {
+                agregarHijo(caso.getRomper(), id);
+            }
+        } else if (nodo instanceof DefaultZ defecto) {
+
+            agregarHijo(defecto.getBloque(), id);
+
+            agregarHijo(defecto.getRomper(), id);
+
+        } else if (nodo instanceof ForZ ciclo) {
+
+            if (ciclo.getInicializacion() != null) {
+                agregarHijo(ciclo.getInicializacion(), id);
+            }
+
+            if (ciclo.getCondicion() != null) {
+                agregarHijo(ciclo.getCondicion(), id);
+            }
+
+            if (ciclo.getIncremento() != null) {
+                agregarHijo(ciclo.getIncremento(), id);
+            }
+
+            agregarHijo(ciclo.getCuerpo(), id);
+
+        } else if (nodo instanceof WhileZ ciclo) {
+
+            agregarHijo(ciclo.getCondicion(), id);
+
+            agregarHijo(ciclo.getCuerpo(), id);
+
+        } else if (nodo instanceof DoWhileZ ciclo) {
+
+            agregarHijo(ciclo.getCuerpo(), id);
+
+            agregarHijo(ciclo.getCondicion(), id);
+
+        } else if (nodo instanceof RetornoZ retorno) {
+
+            if (retorno.getExpresion() != null) {
+                agregarHijo(retorno.getExpresion(), id);
+            }
+
+        } else if (nodo instanceof ContinuarZ) {
+
+            // Nodo hoja: no tiene hijos.
         }
         // Literal y Variable son nodos hoja.
         return id;
@@ -682,6 +774,48 @@ public class ASTGraphviz {
             return "Instancia de Objeto\nArgumentos: "
                     + objeto.getArgumentos().size();
         }
+
+        if (nodo instanceof CondicionalZ) {
+            return "Condicional IF";
+        }
+
+        if (nodo instanceof ElseIfZ) {
+            return "ELSE IF";
+        } else if (nodo instanceof SwitchZ) {
+            return "Switch";
+        } else if (nodo instanceof CasoZ) {
+            return "Case";
+        } else if (nodo instanceof DefaultZ) {
+            return "Default";
+        } else if (nodo instanceof RomperZ) {
+
+            return "Break";
+
+        } else if (nodo instanceof ContinuarZ) {
+
+            return "Continue";
+
+        } else if (nodo instanceof RetornoZ retorno) {
+
+            if (retorno.getExpresion() != null) {
+                return "Return";
+            }
+
+            return "Return";
+
+        } else if (nodo instanceof ForZ) {
+
+            return "Ciclo FOR";
+
+        } else if (nodo instanceof WhileZ) {
+
+            return "Ciclo WHILE";
+
+        } else if (nodo instanceof DoWhileZ) {
+
+            return "Ciclo DO WHILE";
+        }
+
         return nodo.getClass().getSimpleName();
     }
 
@@ -757,7 +891,7 @@ public class ASTGraphviz {
         if (nodo instanceof AccesoZ) {
             return "#e5e7eb";
         }
-        
+
         // COMPONENTES DE ACCESO A MIEMBROS
         if (nodo instanceof AsignacionZ) {
             return "#e5e7eb";

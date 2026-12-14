@@ -258,6 +258,16 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 */
 	void exitReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#accesoAsignable}.
+	 * @param ctx the parse tree
+	 */
+	void enterAccesoAsignable(ZetarianoParser.AccesoAsignableContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#accesoAsignable}.
+	 * @param ctx the parse tree
+	 */
+	void exitAccesoAsignable(ZetarianoParser.AccesoAsignableContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#valorArreglo}.
 	 * @param ctx the parse tree
 	 */
@@ -287,16 +297,6 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitTamanioArreglo(ZetarianoParser.TamanioArregloContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link ZetarianoParser#asignacionPosicionArreglo}.
-	 * @param ctx the parse tree
-	 */
-	void enterAsignacionPosicionArreglo(ZetarianoParser.AsignacionPosicionArregloContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ZetarianoParser#asignacionPosicionArreglo}.
-	 * @param ctx the parse tree
-	 */
-	void exitAsignacionPosicionArreglo(ZetarianoParser.AsignacionPosicionArregloContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#tipoIncremento}.
 	 * @param ctx the parse tree

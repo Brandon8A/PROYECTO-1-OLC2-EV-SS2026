@@ -161,6 +161,12 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#accesoAsignable}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAccesoAsignable(ZetarianoParser.AccesoAsignableContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#valorArreglo}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -178,12 +184,6 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitTamanioArreglo(ZetarianoParser.TamanioArregloContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link ZetarianoParser#asignacionPosicionArreglo}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAsignacionPosicionArreglo(ZetarianoParser.AsignacionPosicionArregloContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#tipoIncremento}.
 	 * @param ctx the parse tree

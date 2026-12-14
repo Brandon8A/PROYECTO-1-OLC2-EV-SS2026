@@ -317,6 +317,18 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterAccesoAsignable(ZetarianoParser.AccesoAsignableContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitAccesoAsignable(ZetarianoParser.AccesoAsignableContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterValorArreglo(ZetarianoParser.ValorArregloContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -348,18 +360,6 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitTamanioArreglo(ZetarianoParser.TamanioArregloContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterAsignacionPosicionArreglo(ZetarianoParser.AsignacionPosicionArregloContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitAsignacionPosicionArreglo(ZetarianoParser.AsignacionPosicionArregloContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

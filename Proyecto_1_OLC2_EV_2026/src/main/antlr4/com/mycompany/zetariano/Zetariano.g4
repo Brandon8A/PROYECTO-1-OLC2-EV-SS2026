@@ -62,7 +62,6 @@ asignarVariablePrimitiva:   idAsignacion expresion
 
 asignarVariableArreglo:     idAsignacion valorArreglo
                       |     idAsignacion instanciaArreglo
-                      |     asignacionPosicionArreglo
                       ;
 
 asignarVaribaleObjeto:      idAsignacion ID
@@ -71,7 +70,9 @@ asignarVaribaleObjeto:      idAsignacion ID
 
 idAsignacion:           referenciaAsignable ASIGNACION;
 
-referenciaAsignable:    (THIS | ID) ('.' ID)* ('[' expresion ']')*;
+referenciaAsignable:    (THIS | ID) accesoAsignable*;
+
+accesoAsignable:        '.' ID | '[' expresion ']';
 
 valorArreglo:       '{'expresion (',' expresion)*'}';
 
@@ -81,7 +82,7 @@ tamanioArreglo:         '[' expresion ']' ('[' expresion ']')*;
 
 //asignacionPosicionArreglo:      ID tamanioArreglo ASIGNACION expresion;
 
-asignacionPosicionArreglo:      (THIS | ID) ('.' ID)* tamanioArreglo ASIGNACION expresion;
+//asignacionPosicionArreglo:      (THIS | ID) ('.' ID)* tamanioArreglo ASIGNACION expresion;
 
 tipoIncremento:         ID INCREMENTO
               |         ID DECREMENTO
@@ -261,7 +262,7 @@ seccionInstrucciones:    '{' instrucciones* '}';
 
 sentenciaInterrupcion:      CONTINUE ';'
                      |      BREAK';'
-                     |      RETURN ';'
+                     |      RETURN expresion?';'
                      ;
 
 cicloWhile:     condicionalWhile seccionInstrucciones;
