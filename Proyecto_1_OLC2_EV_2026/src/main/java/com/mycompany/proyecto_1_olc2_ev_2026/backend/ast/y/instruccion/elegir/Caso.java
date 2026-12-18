@@ -7,6 +7,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.elegir;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.Bloque;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.Expresion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
@@ -29,6 +30,11 @@ public class Caso extends ASTNodo{
 
     public Bloque getCuerpo() {
         return cuerpo;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
     

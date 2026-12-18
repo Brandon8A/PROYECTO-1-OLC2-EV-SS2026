@@ -7,4 +7,5 @@ public abstract class ExpresionZ extends ASTNodo {
     public ExpresionZ(int linea, int columna) {
         super(linea, columna);
     }
+
 }

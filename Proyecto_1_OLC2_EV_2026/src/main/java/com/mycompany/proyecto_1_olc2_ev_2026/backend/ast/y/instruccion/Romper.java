@@ -4,6 +4,8 @@
  */
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
+
 /**
  *
  * @author brandon
@@ -12,6 +14,11 @@ public class Romper extends Instruccion{
     
     public Romper(int linea, int columna) {
         super(linea, columna);
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
 }

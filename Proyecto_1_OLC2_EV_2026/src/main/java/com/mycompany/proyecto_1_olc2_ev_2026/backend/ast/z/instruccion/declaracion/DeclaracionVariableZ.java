@@ -6,24 +6,25 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declarac
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class DeclaracionVariableZ extends DeclaracionZ{
-    
+public class DeclaracionVariableZ extends DeclaracionZ {
+
     private TipoDatoZ tipo;
     private String nombre;
     private ExpresionZ inicializador;
-    
+
     public DeclaracionVariableZ(int linea, int columna, TipoDatoZ tipo, String nombre, ExpresionZ inicializacion) {
         super(linea, columna);
         this.tipo = tipo;
         this.nombre = nombre;
         this.inicializador = inicializacion;
     }
-    
+
     public DeclaracionVariableZ(int linea, int columna, TipoDatoZ tipo, String nombre) {
         super(linea, columna);
         this.tipo = tipo;
@@ -41,7 +42,10 @@ public class DeclaracionVariableZ extends DeclaracionZ{
     public ExpresionZ getInicializador() {
         return inicializador;
     }
-    
-    
-    
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarDeclaracionVariable(this);
+    }
+
 }

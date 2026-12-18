@@ -1,6 +1,7 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 public class AsignacionZ extends InstruccionZ {
 
@@ -31,5 +32,10 @@ public class AsignacionZ extends InstruccionZ {
 
     public ExpresionZ getValor() {
         return valor;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        
     }
 }

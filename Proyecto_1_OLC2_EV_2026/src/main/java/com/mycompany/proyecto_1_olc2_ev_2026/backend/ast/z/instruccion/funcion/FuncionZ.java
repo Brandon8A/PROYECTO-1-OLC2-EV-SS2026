@@ -3,6 +3,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.MiembroClaseZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
 public class FuncionZ extends MiembroClaseZ {
@@ -63,5 +64,10 @@ public class FuncionZ extends MiembroClaseZ {
 
     public boolean isVoid() {
         return esVoid;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarFuncion(this);
     }
 }

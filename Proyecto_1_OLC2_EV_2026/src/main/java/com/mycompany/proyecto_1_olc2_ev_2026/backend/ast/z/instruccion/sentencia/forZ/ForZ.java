@@ -8,6 +8,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaControlZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
@@ -49,5 +50,10 @@ public class ForZ extends SentenciaControlZ {
 
     public BloqueZ getCuerpo() {
         return cuerpo;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

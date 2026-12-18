@@ -4,11 +4,13 @@
  */
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
+
 /**
  *
  * @author brandon
  */
-public class ASTNodo {
+public abstract class ASTNodo {
     
     //Posicion del elemento
     private int linea;
@@ -26,5 +28,8 @@ public class ASTNodo {
     public int getColumna() {
         return columna;
     }
+    
+    // Método para implementar el patrón Visitor
+    public abstract void accept(VisitanteSemanticoZ visitante);
     
 }

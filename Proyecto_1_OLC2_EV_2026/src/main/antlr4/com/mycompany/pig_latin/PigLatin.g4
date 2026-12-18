@@ -82,9 +82,11 @@ asignarVariableObjeto:      idAsignacion tipoObjeto
                      |      asignarAtributoObjeto
                      ;
 
-instanciaObjeto:    NOVUS tipoObjeto'(' argumento? ')';
+instanciaObjeto:    NOVUS tipoObjeto'(' argumento? ')' ':' tipoObjeto;
 
-argumento:          expresion (',' expresion)*;
+argumento:          (expresion | instanciaObjetoArg) (',' (expresion | instanciaObjetoArg))*;
+
+instanciaObjetoArg:     NOVUS tipoObjeto'(' argumento? ')';
 
 //asignarAtributoObjeto:      accesoDatoVariable ASIGNACION expresion;
 asignarAtributoObjeto:      accesoDatosVariables ASIGNACION expresion;
@@ -109,8 +111,8 @@ idAsignacion:   ID ASIGNACION;
 expresion:      exprLogica
          ;
 
-exprLogica:     exprLogica OR exprLogica
-          |     exprLogica AND exprLogica
+exprLogica:     exprLogica AND exprLogica
+          |     exprLogica OR exprLogica
           |     exprRelacional
           ;
 
@@ -187,7 +189,16 @@ defPrincipal:   MAIOR MAYOR_QUE instruccion;
 instruccion:    sentencia*;
 
 sentencia:      sentenciaFuncionEspecial
-         |      sentenciaInstruccion;
+         |      sentenciaInstruccion
+         ;
+
+//**********************************IMPLEMENTAR PERGE E INTERRUMPE****************************
+
+
+
+
+
+//***********************************************************************************
 
 sentenciaFuncionEspecial:    funcionLeerTextoConsola ';'
                         |    funcionImprimirTexto ';'
@@ -201,14 +212,15 @@ leerSinGuardar:     LEER_TEXTO;
 
 leerGuardar:        ID LEER_TEXTO;
 
-funcionImprimirTexto:   (IMPRIMIR_TEXTO (CADENA | ID))+;
+funcionImprimirTexto:   (IMPRIMIR_TEXTO (CADENA | ID | funcion))+;
 
 sentenciaInstruccion:   sentenciaSi
                     |   sentenciaVariable
                     |   sentenciaCiclo
+                    |   sentenciaLlamarFuncion
                     ;
 
-sentenciaSi:    condicionalSi condicionalAliterSi* condicionalAliter? FINIS ';';
+sentenciaSi:    condicionalSi condicionalAliterSi* condicionalAliter?;
 
 condicionalSi:  SI condicional seccionInstruccion;
 
@@ -227,7 +239,7 @@ sentenciaCiclo:     cicloDum
               |     cicloPer
               ;
 
-cicloDum:       condicionalDum seccionInstruccion FINIS';';
+cicloDum:       condicionalDum seccionInstruccion;
 
 condicionalDum:     DUM'(' expresion ')';
 
@@ -236,6 +248,11 @@ cicloFacereDum:     FACERE seccionInstruccion condicionalDum ';';
 cicloPer:       PER condicionalPer seccionInstruccion;
 
 condicionalPer:     '(' (asignarVariablePrimitiva | declAsignPrimitivo) ';' expresion ';' tipoIncremento ')';
+
+sentenciaLlamarFuncion:     funcion';';
+
+funcion:    accesoDatosVariables
+       |    ID '('argumento')';
 
 
 //Lexer
@@ -249,19 +266,14 @@ ESTO:               'esto';
 SERIES:             'series';
 VERUM:              'verum';
 FALSUS:             'falsus';
-STRUCTURA:          'structura';
 SI:                 'si';
 FINIS:              'finis';
 ALITER:             'aliter';
 DUM:                'dum';
 FACERE:             'facere';
 PER:                'per';
-ACTIO:              'actio';
 VARIABILES:         'VARIABILES';
-MUNERA:             'MUNERA';
 MAIOR:              'MAIOR';
-RATIO:              'ratio';
-REDDERE:            'reddere';
 NEGACION:           'non';
 BOOL:               'bool';
 PERGE:              'perge';

@@ -1,5 +1,7 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
+
 public class OperacionUnariaZ extends ExpresionZ {
 
     private String operador;
@@ -22,5 +24,10 @@ public class OperacionUnariaZ extends ExpresionZ {
 
     public ExpresionZ getExpresion() {
         return expresion;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarOperacionUnaria(this);
     }
 }

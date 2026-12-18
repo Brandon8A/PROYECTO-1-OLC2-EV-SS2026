@@ -248,6 +248,16 @@ public interface PigLatinListener extends ParseTreeListener {
 	 */
 	void exitArgumento(PigLatinParser.ArgumentoContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link PigLatinParser#instanciaObjetoArg}.
+	 * @param ctx the parse tree
+	 */
+	void enterInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PigLatinParser#instanciaObjetoArg}.
+	 * @param ctx the parse tree
+	 */
+	void exitInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link PigLatinParser#asignarAtributoObjeto}.
 	 * @param ctx the parse tree
 	 */
@@ -707,4 +717,24 @@ public interface PigLatinListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitCondicionalPer(PigLatinParser.CondicionalPerContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PigLatinParser#sentenciaLlamarFuncion}.
+	 * @param ctx the parse tree
+	 */
+	void enterSentenciaLlamarFuncion(PigLatinParser.SentenciaLlamarFuncionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PigLatinParser#sentenciaLlamarFuncion}.
+	 * @param ctx the parse tree
+	 */
+	void exitSentenciaLlamarFuncion(PigLatinParser.SentenciaLlamarFuncionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PigLatinParser#funcion}.
+	 * @param ctx the parse tree
+	 */
+	void enterFuncion(PigLatinParser.FuncionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PigLatinParser#funcion}.
+	 * @param ctx the parse tree
+	 */
+	void exitFuncion(PigLatinParser.FuncionContext ctx);
 }

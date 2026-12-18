@@ -383,6 +383,12 @@ public interface ZetarianoVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitSentenciaInstruccion(ZetarianoParser.SentenciaInstruccionContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link ZetarianoParser#sentenciaLlamadaMiembro}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSentenciaLlamadaMiembro(ZetarianoParser.SentenciaLlamadaMiembroContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link ZetarianoParser#sentenciaIf}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

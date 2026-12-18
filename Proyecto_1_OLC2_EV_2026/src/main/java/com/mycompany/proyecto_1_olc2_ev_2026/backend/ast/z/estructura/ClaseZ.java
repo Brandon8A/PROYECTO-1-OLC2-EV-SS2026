@@ -1,5 +1,6 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
 public class ClaseZ extends EstructuraZ {
@@ -32,5 +33,10 @@ public class ClaseZ extends EstructuraZ {
 
     public List<MiembroClaseZ> getMiembros() {
         return miembros;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarClase(this);
     }
 }

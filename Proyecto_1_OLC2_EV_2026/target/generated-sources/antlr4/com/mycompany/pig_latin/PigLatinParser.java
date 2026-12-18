@@ -19,14 +19,14 @@ public class PigLatinParser extends Parser {
 	public static final int
 		T__0=1, T__1=2, T__2=3, T__3=4, T__4=5, T__5=6, T__6=7, T__7=8, T__8=9, 
 		T__9=10, T__10=11, T__11=12, FINIS_PRINCIPAL=13, NUMERUS=14, TEXTUM=15, 
-		DECIMALIS=16, LITTERA=17, ESTO=18, SERIES=19, VERUM=20, FALSUS=21, STRUCTURA=22, 
-		SI=23, FINIS=24, ALITER=25, DUM=26, FACERE=27, PER=28, ACTIO=29, VARIABILES=30, 
-		MUNERA=31, MAIOR=32, RATIO=33, REDDERE=34, NEGACION=35, BOOL=36, PERGE=37, 
-		INTERRUMPE=38, NOVUS=39, IMPORT=40, SUMA=41, RESTA=42, MULTIPLICACION=43, 
-		DIVISION=44, LEER_TEXTO=45, IMPRIMIR_TEXTO=46, IGUALDAD=47, DESIGUALDAD=48, 
-		MENOR_QUE=49, MAYOR_QUE=50, MAYOR_IGUAL_QUE=51, MENOR_IGUAL_QUE=52, ASIGNACION=53, 
-		AND=54, OR=55, SUMA_ABREVIADA=56, RESTA_ABREVIADA=57, ID=58, DECIMAL=59, 
-		ENTERO=60, CARACTER=61, CADENA=62, ESPACIO=63, COMENTARIO_LINEA=64, COMENTARIO_MULTILINEA=65;
+		DECIMALIS=16, LITTERA=17, ESTO=18, SERIES=19, VERUM=20, FALSUS=21, SI=22, 
+		FINIS=23, ALITER=24, DUM=25, FACERE=26, PER=27, VARIABILES=28, MAIOR=29, 
+		NEGACION=30, BOOL=31, PERGE=32, INTERRUMPE=33, NOVUS=34, IMPORT=35, SUMA=36, 
+		RESTA=37, MULTIPLICACION=38, DIVISION=39, LEER_TEXTO=40, IMPRIMIR_TEXTO=41, 
+		IGUALDAD=42, DESIGUALDAD=43, MENOR_QUE=44, MAYOR_QUE=45, MAYOR_IGUAL_QUE=46, 
+		MENOR_IGUAL_QUE=47, ASIGNACION=48, AND=49, OR=50, SUMA_ABREVIADA=51, RESTA_ABREVIADA=52, 
+		ID=53, DECIMAL=54, ENTERO=55, CARACTER=56, CADENA=57, ESPACIO=58, COMENTARIO_LINEA=59, 
+		COMENTARIO_MULTILINEA=60;
 	public static final int
 		RULE_programa = 0, RULE_importaciones = 1, RULE_path = 2, RULE_rutaCarpetas = 3, 
 		RULE_nombreArchivo = 4, RULE_extensionArchivo = 5, RULE_defVariable = 6, 
@@ -35,21 +35,22 @@ public class PigLatinParser extends Parser {
 		RULE_tipoPrimitivo = 14, RULE_tipoObjeto = 15, RULE_tipoEstructura = 16, 
 		RULE_asignarVariable = 17, RULE_asignarVariablePrimitiva = 18, RULE_asignarVariableArreglo = 19, 
 		RULE_valoresLlaves = 20, RULE_asignarVariableObjeto = 21, RULE_instanciaObjeto = 22, 
-		RULE_argumento = 23, RULE_asignarAtributoObjeto = 24, RULE_asignarVariableEstructura = 25, 
-		RULE_declAsignVariable = 26, RULE_declAsignPrimitivo = 27, RULE_declAsignArreglo = 28, 
-		RULE_tamanioArreglo = 29, RULE_declAsignObjeto = 30, RULE_idAsignacion = 31, 
-		RULE_expresion = 32, RULE_exprLogica = 33, RULE_exprRelacional = 34, RULE_exprAritmetica = 35, 
-		RULE_termino = 36, RULE_factor = 37, RULE_valor = 38, RULE_valorPrimitivo = 39, 
-		RULE_valorNoPrimitivo = 40, RULE_valorVariable = 41, RULE_valorPosicionArreglo = 42, 
-		RULE_valorEstructura = 43, RULE_valorObjeto = 44, RULE_accesoDatosVariables = 45, 
-		RULE_accesoMiembro = 46, RULE_tipoIncremento = 47, RULE_defPrincipal = 48, 
-		RULE_instruccion = 49, RULE_sentencia = 50, RULE_sentenciaFuncionEspecial = 51, 
-		RULE_funcionLeerTextoConsola = 52, RULE_leerSinGuardar = 53, RULE_leerGuardar = 54, 
-		RULE_funcionImprimirTexto = 55, RULE_sentenciaInstruccion = 56, RULE_sentenciaSi = 57, 
-		RULE_condicionalSi = 58, RULE_condicional = 59, RULE_condicionalAliterSi = 60, 
-		RULE_condicionalAliter = 61, RULE_seccionInstruccion = 62, RULE_sentenciaVariable = 63, 
-		RULE_sentenciaCiclo = 64, RULE_cicloDum = 65, RULE_condicionalDum = 66, 
-		RULE_cicloFacereDum = 67, RULE_cicloPer = 68, RULE_condicionalPer = 69;
+		RULE_argumento = 23, RULE_instanciaObjetoArg = 24, RULE_asignarAtributoObjeto = 25, 
+		RULE_asignarVariableEstructura = 26, RULE_declAsignVariable = 27, RULE_declAsignPrimitivo = 28, 
+		RULE_declAsignArreglo = 29, RULE_tamanioArreglo = 30, RULE_declAsignObjeto = 31, 
+		RULE_idAsignacion = 32, RULE_expresion = 33, RULE_exprLogica = 34, RULE_exprRelacional = 35, 
+		RULE_exprAritmetica = 36, RULE_termino = 37, RULE_factor = 38, RULE_valor = 39, 
+		RULE_valorPrimitivo = 40, RULE_valorNoPrimitivo = 41, RULE_valorVariable = 42, 
+		RULE_valorPosicionArreglo = 43, RULE_valorEstructura = 44, RULE_valorObjeto = 45, 
+		RULE_accesoDatosVariables = 46, RULE_accesoMiembro = 47, RULE_tipoIncremento = 48, 
+		RULE_defPrincipal = 49, RULE_instruccion = 50, RULE_sentencia = 51, RULE_sentenciaFuncionEspecial = 52, 
+		RULE_funcionLeerTextoConsola = 53, RULE_leerSinGuardar = 54, RULE_leerGuardar = 55, 
+		RULE_funcionImprimirTexto = 56, RULE_sentenciaInstruccion = 57, RULE_sentenciaSi = 58, 
+		RULE_condicionalSi = 59, RULE_condicional = 60, RULE_condicionalAliterSi = 61, 
+		RULE_condicionalAliter = 62, RULE_seccionInstruccion = 63, RULE_sentenciaVariable = 64, 
+		RULE_sentenciaCiclo = 65, RULE_cicloDum = 66, RULE_condicionalDum = 67, 
+		RULE_cicloFacereDum = 68, RULE_cicloPer = 69, RULE_condicionalPer = 70, 
+		RULE_sentenciaLlamarFuncion = 71, RULE_funcion = 72;
 	private static String[] makeRuleNames() {
 		return new String[] {
 			"programa", "importaciones", "path", "rutaCarpetas", "nombreArchivo", 
@@ -57,17 +58,18 @@ public class PigLatinParser extends Parser {
 			"variable", "arreglo", "objeto", "tipoDato", "tipoPrimitivo", "tipoObjeto", 
 			"tipoEstructura", "asignarVariable", "asignarVariablePrimitiva", "asignarVariableArreglo", 
 			"valoresLlaves", "asignarVariableObjeto", "instanciaObjeto", "argumento", 
-			"asignarAtributoObjeto", "asignarVariableEstructura", "declAsignVariable", 
-			"declAsignPrimitivo", "declAsignArreglo", "tamanioArreglo", "declAsignObjeto", 
-			"idAsignacion", "expresion", "exprLogica", "exprRelacional", "exprAritmetica", 
-			"termino", "factor", "valor", "valorPrimitivo", "valorNoPrimitivo", "valorVariable", 
-			"valorPosicionArreglo", "valorEstructura", "valorObjeto", "accesoDatosVariables", 
-			"accesoMiembro", "tipoIncremento", "defPrincipal", "instruccion", "sentencia", 
-			"sentenciaFuncionEspecial", "funcionLeerTextoConsola", "leerSinGuardar", 
-			"leerGuardar", "funcionImprimirTexto", "sentenciaInstruccion", "sentenciaSi", 
-			"condicionalSi", "condicional", "condicionalAliterSi", "condicionalAliter", 
-			"seccionInstruccion", "sentenciaVariable", "sentenciaCiclo", "cicloDum", 
-			"condicionalDum", "cicloFacereDum", "cicloPer", "condicionalPer"
+			"instanciaObjetoArg", "asignarAtributoObjeto", "asignarVariableEstructura", 
+			"declAsignVariable", "declAsignPrimitivo", "declAsignArreglo", "tamanioArreglo", 
+			"declAsignObjeto", "idAsignacion", "expresion", "exprLogica", "exprRelacional", 
+			"exprAritmetica", "termino", "factor", "valor", "valorPrimitivo", "valorNoPrimitivo", 
+			"valorVariable", "valorPosicionArreglo", "valorEstructura", "valorObjeto", 
+			"accesoDatosVariables", "accesoMiembro", "tipoIncremento", "defPrincipal", 
+			"instruccion", "sentencia", "sentenciaFuncionEspecial", "funcionLeerTextoConsola", 
+			"leerSinGuardar", "leerGuardar", "funcionImprimirTexto", "sentenciaInstruccion", 
+			"sentenciaSi", "condicionalSi", "condicional", "condicionalAliterSi", 
+			"condicionalAliter", "seccionInstruccion", "sentenciaVariable", "sentenciaCiclo", 
+			"cicloDum", "condicionalDum", "cicloFacereDum", "cicloPer", "condicionalPer", 
+			"sentenciaLlamarFuncion", "funcion"
 		};
 	}
 	public static final String[] ruleNames = makeRuleNames();
@@ -76,12 +78,11 @@ public class PigLatinParser extends Parser {
 		return new String[] {
 			null, "';'", "'.'", "'.z'", "'.y'", "':'", "'{'", "','", "'}'", "'('", 
 			"')'", "'['", "']'", "'FINIS'", "'numerus'", "'textum'", "'decimalis'", 
-			"'littera'", "'esto'", "'series'", "'verum'", "'falsus'", "'structura'", 
-			"'si'", "'finis'", "'aliter'", "'dum'", "'facere'", "'per'", "'actio'", 
-			"'VARIABILES'", "'MUNERA'", "'MAIOR'", "'ratio'", "'reddere'", "'non'", 
-			"'bool'", "'perge'", "'interrumpe'", "'novus'", "'import'", "'+'", "'-'", 
-			"'*'", "'/'", "'<<'", "'>>'", "'=='", "'!='", "'<'", "'>'", "'>='", "'<='", 
-			"'='", "'&&'", "'||'", "'++'", "'--'"
+			"'littera'", "'esto'", "'series'", "'verum'", "'falsus'", "'si'", "'finis'", 
+			"'aliter'", "'dum'", "'facere'", "'per'", "'VARIABILES'", "'MAIOR'", 
+			"'non'", "'bool'", "'perge'", "'interrumpe'", "'novus'", "'import'", 
+			"'+'", "'-'", "'*'", "'/'", "'<<'", "'>>'", "'=='", "'!='", "'<'", "'>'", 
+			"'>='", "'<='", "'='", "'&&'", "'||'", "'++'", "'--'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -89,14 +90,13 @@ public class PigLatinParser extends Parser {
 		return new String[] {
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, "FINIS_PRINCIPAL", "NUMERUS", "TEXTUM", "DECIMALIS", "LITTERA", 
-			"ESTO", "SERIES", "VERUM", "FALSUS", "STRUCTURA", "SI", "FINIS", "ALITER", 
-			"DUM", "FACERE", "PER", "ACTIO", "VARIABILES", "MUNERA", "MAIOR", "RATIO", 
-			"REDDERE", "NEGACION", "BOOL", "PERGE", "INTERRUMPE", "NOVUS", "IMPORT", 
-			"SUMA", "RESTA", "MULTIPLICACION", "DIVISION", "LEER_TEXTO", "IMPRIMIR_TEXTO", 
-			"IGUALDAD", "DESIGUALDAD", "MENOR_QUE", "MAYOR_QUE", "MAYOR_IGUAL_QUE", 
-			"MENOR_IGUAL_QUE", "ASIGNACION", "AND", "OR", "SUMA_ABREVIADA", "RESTA_ABREVIADA", 
-			"ID", "DECIMAL", "ENTERO", "CARACTER", "CADENA", "ESPACIO", "COMENTARIO_LINEA", 
-			"COMENTARIO_MULTILINEA"
+			"ESTO", "SERIES", "VERUM", "FALSUS", "SI", "FINIS", "ALITER", "DUM", 
+			"FACERE", "PER", "VARIABILES", "MAIOR", "NEGACION", "BOOL", "PERGE", 
+			"INTERRUMPE", "NOVUS", "IMPORT", "SUMA", "RESTA", "MULTIPLICACION", "DIVISION", 
+			"LEER_TEXTO", "IMPRIMIR_TEXTO", "IGUALDAD", "DESIGUALDAD", "MENOR_QUE", 
+			"MAYOR_QUE", "MAYOR_IGUAL_QUE", "MENOR_IGUAL_QUE", "ASIGNACION", "AND", 
+			"OR", "SUMA_ABREVIADA", "RESTA_ABREVIADA", "ID", "DECIMAL", "ENTERO", 
+			"CARACTER", "CADENA", "ESPACIO", "COMENTARIO_LINEA", "COMENTARIO_MULTILINEA"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -192,37 +192,37 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(143);
+			setState(149);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==IMPORT) {
 				{
 				{
-				setState(140);
+				setState(146);
 				importaciones();
 				}
 				}
-				setState(145);
+				setState(151);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(147);
+			setState(153);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==VARIABILES) {
 				{
-				setState(146);
+				setState(152);
 				defVariable();
 				}
 			}
 
-			setState(149);
+			setState(155);
 			defPrincipal();
-			setState(150);
+			setState(156);
 			match(FINIS_PRINCIPAL);
-			setState(151);
+			setState(157);
 			match(T__0);
-			setState(152);
+			setState(158);
 			match(EOF);
 			}
 		}
@@ -268,11 +268,11 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(154);
+			setState(160);
 			match(IMPORT);
-			setState(155);
+			setState(161);
 			path();
-			setState(156);
+			setState(162);
 			match(T__0);
 			}
 		}
@@ -324,25 +324,25 @@ public class PigLatinParser extends Parser {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(163);
+			setState(169);
 			_errHandler.sync(this);
 			_alt = getInterpreter().adaptivePredict(_input,2,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					{
 					{
-					setState(158);
+					setState(164);
 					rutaCarpetas();
-					setState(159);
+					setState(165);
 					match(T__1);
 					}
 					} 
 				}
-				setState(165);
+				setState(171);
 				_errHandler.sync(this);
 				_alt = getInterpreter().adaptivePredict(_input,2,_ctx);
 			}
-			setState(166);
+			setState(172);
 			nombreArchivo();
 			}
 		}
@@ -385,7 +385,7 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(168);
+			setState(174);
 			match(ID);
 			}
 		}
@@ -431,9 +431,9 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(170);
+			setState(176);
 			match(ID);
-			setState(171);
+			setState(177);
 			extensionArchivo();
 			}
 		}
@@ -476,7 +476,7 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(173);
+			setState(179);
 			_la = _input.LA(1);
 			if ( !(_la==T__2 || _la==T__3) ) {
 			_errHandler.recoverInline(this);
@@ -531,11 +531,11 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(175);
+			setState(181);
 			match(VARIABILES);
-			setState(176);
+			setState(182);
 			match(MAYOR_QUE);
-			setState(177);
+			setState(183);
 			variables();
 			}
 		}
@@ -584,17 +584,17 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(182);
+			setState(188);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 288230376152498176L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 9007199255527424L) != 0)) {
 				{
 				{
-				setState(179);
+				setState(185);
 				listaDeclaracion();
 				}
 				}
-				setState(184);
+				setState(190);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
@@ -645,27 +645,27 @@ public class PigLatinParser extends Parser {
 		ListaDeclaracionContext _localctx = new ListaDeclaracionContext(_ctx, getState());
 		enterRule(_localctx, 16, RULE_listaDeclaracion);
 		try {
-			setState(188);
+			setState(194);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,4,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(185);
+				setState(191);
 				declararVariable();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(186);
+				setState(192);
 				asignarVariable();
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(187);
+				setState(193);
 				declAsignVariable();
 				}
 				break;
@@ -716,33 +716,33 @@ public class PigLatinParser extends Parser {
 		DeclararVariableContext _localctx = new DeclararVariableContext(_ctx, getState());
 		enterRule(_localctx, 18, RULE_declararVariable);
 		try {
-			setState(199);
+			setState(205);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,5,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(190);
+				setState(196);
 				variable();
-				setState(191);
+				setState(197);
 				match(T__0);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(193);
+				setState(199);
 				arreglo();
-				setState(194);
+				setState(200);
 				match(T__0);
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(196);
+				setState(202);
 				objeto();
-				setState(197);
+				setState(203);
 				match(T__0);
 				}
 				break;
@@ -791,13 +791,13 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(201);
+			setState(207);
 			match(ESTO);
-			setState(202);
+			setState(208);
 			match(ID);
-			setState(203);
+			setState(209);
 			match(T__4);
-			setState(204);
+			setState(210);
 			tipoDato();
 			}
 		}
@@ -847,15 +847,15 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(206);
+			setState(212);
 			match(SERIES);
-			setState(207);
+			setState(213);
 			match(ID);
-			setState(208);
+			setState(214);
 			tamanioArreglo();
-			setState(209);
+			setState(215);
 			match(T__4);
-			setState(210);
+			setState(216);
 			tipoDato();
 			}
 		}
@@ -902,13 +902,13 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(212);
+			setState(218);
 			match(ESTO);
-			setState(213);
+			setState(219);
 			match(ID);
-			setState(214);
+			setState(220);
 			match(T__4);
-			setState(215);
+			setState(221);
 			tipoObjeto();
 			}
 		}
@@ -957,27 +957,27 @@ public class PigLatinParser extends Parser {
 		TipoDatoContext _localctx = new TipoDatoContext(_ctx, getState());
 		enterRule(_localctx, 26, RULE_tipoDato);
 		try {
-			setState(220);
+			setState(226);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,6,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(217);
+				setState(223);
 				tipoPrimitivo();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(218);
+				setState(224);
 				tipoObjeto();
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(219);
+				setState(225);
 				tipoEstructura();
 				}
 				break;
@@ -1027,9 +1027,9 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(222);
+			setState(228);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 68719722496L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 2147729408L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1078,7 +1078,7 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(224);
+			setState(230);
 			match(ID);
 			}
 		}
@@ -1121,7 +1121,7 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(226);
+			setState(232);
 			match(ID);
 			}
 		}
@@ -1173,42 +1173,42 @@ public class PigLatinParser extends Parser {
 		AsignarVariableContext _localctx = new AsignarVariableContext(_ctx, getState());
 		enterRule(_localctx, 34, RULE_asignarVariable);
 		try {
-			setState(240);
+			setState(246);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,7,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(228);
+				setState(234);
 				asignarVariablePrimitiva();
-				setState(229);
+				setState(235);
 				match(T__0);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(231);
+				setState(237);
 				asignarVariableArreglo();
-				setState(232);
+				setState(238);
 				match(T__0);
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(234);
+				setState(240);
 				asignarVariableObjeto();
-				setState(235);
+				setState(241);
 				match(T__0);
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(237);
+				setState(243);
 				asignarVariableEstructura();
-				setState(238);
+				setState(244);
 				match(T__0);
 				}
 				break;
@@ -1259,22 +1259,22 @@ public class PigLatinParser extends Parser {
 		AsignarVariablePrimitivaContext _localctx = new AsignarVariablePrimitivaContext(_ctx, getState());
 		enterRule(_localctx, 36, RULE_asignarVariablePrimitiva);
 		try {
-			setState(246);
+			setState(252);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,8,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(242);
+				setState(248);
 				idAsignacion();
-				setState(243);
+				setState(249);
 				expresion();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(245);
+				setState(251);
 				tipoIncremento();
 				}
 				break;
@@ -1330,28 +1330,28 @@ public class PigLatinParser extends Parser {
 		AsignarVariableArregloContext _localctx = new AsignarVariableArregloContext(_ctx, getState());
 		enterRule(_localctx, 38, RULE_asignarVariableArreglo);
 		try {
-			setState(256);
+			setState(262);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,9,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(248);
+				setState(254);
 				idAsignacion();
-				setState(249);
+				setState(255);
 				valoresLlaves();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(251);
+				setState(257);
 				match(ID);
-				setState(252);
+				setState(258);
 				tamanioArreglo();
-				setState(253);
+				setState(259);
 				match(ASIGNACION);
-				setState(254);
+				setState(260);
 				expresion();
 				}
 				break;
@@ -1402,27 +1402,27 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(258);
-			match(T__5);
-			setState(259);
-			expresion();
 			setState(264);
+			match(T__5);
+			setState(265);
+			expresion();
+			setState(270);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==T__6) {
 				{
 				{
-				setState(260);
+				setState(266);
 				match(T__6);
-				setState(261);
+				setState(267);
 				expresion();
 				}
 				}
-				setState(266);
+				setState(272);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(267);
+			setState(273);
 			match(T__7);
 			}
 		}
@@ -1474,31 +1474,31 @@ public class PigLatinParser extends Parser {
 		AsignarVariableObjetoContext _localctx = new AsignarVariableObjetoContext(_ctx, getState());
 		enterRule(_localctx, 42, RULE_asignarVariableObjeto);
 		try {
-			setState(276);
+			setState(282);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,11,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(269);
+				setState(275);
 				idAsignacion();
-				setState(270);
+				setState(276);
 				tipoObjeto();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(272);
+				setState(278);
 				idAsignacion();
-				setState(273);
+				setState(279);
 				instanciaObjeto();
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(275);
+				setState(281);
 				asignarAtributoObjeto();
 				}
 				break;
@@ -1518,8 +1518,11 @@ public class PigLatinParser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class InstanciaObjetoContext extends ParserRuleContext {
 		public TerminalNode NOVUS() { return getToken(PigLatinParser.NOVUS, 0); }
-		public TipoObjetoContext tipoObjeto() {
-			return getRuleContext(TipoObjetoContext.class,0);
+		public List<TipoObjetoContext> tipoObjeto() {
+			return getRuleContexts(TipoObjetoContext.class);
+		}
+		public TipoObjetoContext tipoObjeto(int i) {
+			return getRuleContext(TipoObjetoContext.class,i);
 		}
 		public ArgumentoContext argumento() {
 			return getRuleContext(ArgumentoContext.class,0);
@@ -1550,24 +1553,28 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(278);
+			setState(284);
 			match(NOVUS);
-			setState(279);
+			setState(285);
 			tipoObjeto();
-			setState(280);
+			setState(286);
 			match(T__8);
-			setState(282);
+			setState(288);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8935146642868273728L) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 279223332592681536L) != 0)) {
 				{
-				setState(281);
+				setState(287);
 				argumento();
 				}
 			}
 
-			setState(284);
+			setState(290);
 			match(T__9);
+			setState(291);
+			match(T__4);
+			setState(292);
+			tipoObjeto();
 			}
 		}
 		catch (RecognitionException re) {
@@ -1588,6 +1595,12 @@ public class PigLatinParser extends Parser {
 		}
 		public ExpresionContext expresion(int i) {
 			return getRuleContext(ExpresionContext.class,i);
+		}
+		public List<InstanciaObjetoArgContext> instanciaObjetoArg() {
+			return getRuleContexts(InstanciaObjetoArgContext.class);
+		}
+		public InstanciaObjetoArgContext instanciaObjetoArg(int i) {
+			return getRuleContext(InstanciaObjetoArgContext.class,i);
 		}
 		public ArgumentoContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1615,24 +1628,118 @@ public class PigLatinParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(286);
-			expresion();
-			setState(291);
+			setState(296);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,13,_ctx) ) {
+			case 1:
+				{
+				setState(294);
+				expresion();
+				}
+				break;
+			case 2:
+				{
+				setState(295);
+				instanciaObjetoArg();
+				}
+				break;
+			}
+			setState(305);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==T__6) {
 				{
 				{
-				setState(287);
+				setState(298);
 				match(T__6);
-				setState(288);
-				expresion();
+				setState(301);
+				_errHandler.sync(this);
+				switch ( getInterpreter().adaptivePredict(_input,14,_ctx) ) {
+				case 1:
+					{
+					setState(299);
+					expresion();
+					}
+					break;
+				case 2:
+					{
+					setState(300);
+					instanciaObjetoArg();
+					}
+					break;
 				}
 				}
-				setState(293);
+				}
+				setState(307);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class InstanciaObjetoArgContext extends ParserRuleContext {
+		public TerminalNode NOVUS() { return getToken(PigLatinParser.NOVUS, 0); }
+		public TipoObjetoContext tipoObjeto() {
+			return getRuleContext(TipoObjetoContext.class,0);
+		}
+		public ArgumentoContext argumento() {
+			return getRuleContext(ArgumentoContext.class,0);
+		}
+		public InstanciaObjetoArgContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_instanciaObjetoArg; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PigLatinListener ) ((PigLatinListener)listener).enterInstanciaObjetoArg(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PigLatinListener ) ((PigLatinListener)listener).exitInstanciaObjetoArg(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof PigLatinVisitor ) return ((PigLatinVisitor<? extends T>)visitor).visitInstanciaObjetoArg(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final InstanciaObjetoArgContext instanciaObjetoArg() throws RecognitionException {
+		InstanciaObjetoArgContext _localctx = new InstanciaObjetoArgContext(_ctx, getState());
+		enterRule(_localctx, 48, RULE_instanciaObjetoArg);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(308);
+			match(NOVUS);
+			setState(309);
+			tipoObjeto();
+			setState(310);
+			match(T__8);
+			setState(312);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 279223332592681536L) != 0)) {
+				{
+				setState(311);
+				argumento();
+				}
+			}
+
+			setState(314);
+			match(T__9);
 			}
 		}
 		catch (RecognitionException re) {
@@ -1676,15 +1783,15 @@ public class PigLatinParser extends Parser {
 
 	public final AsignarAtributoObjetoContext asignarAtributoObjeto() throws RecognitionException {
 		AsignarAtributoObjetoContext _localctx = new AsignarAtributoObjetoContext(_ctx, getState());
-		enterRule(_localctx, 48, RULE_asignarAtributoObjeto);
+		enterRule(_localctx, 50, RULE_asignarAtributoObjeto);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(294);
+			setState(316);
 			accesoDatosVariables();
-			setState(295);
+			setState(317);
 			match(ASIGNACION);
-			setState(296);
+			setState(318);
 			expresion();
 			}
 		}
@@ -1730,19 +1837,19 @@ public class PigLatinParser extends Parser {
 
 	public final AsignarVariableEstructuraContext asignarVariableEstructura() throws RecognitionException {
 		AsignarVariableEstructuraContext _localctx = new AsignarVariableEstructuraContext(_ctx, getState());
-		enterRule(_localctx, 50, RULE_asignarVariableEstructura);
+		enterRule(_localctx, 52, RULE_asignarVariableEstructura);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(298);
+			setState(320);
 			match(ESTO);
-			setState(299);
+			setState(321);
 			match(ID);
-			setState(300);
+			setState(322);
 			match(T__4);
-			setState(301);
+			setState(323);
 			tipoEstructura();
-			setState(302);
+			setState(324);
 			valoresLlaves();
 			}
 		}
@@ -1789,35 +1896,35 @@ public class PigLatinParser extends Parser {
 
 	public final DeclAsignVariableContext declAsignVariable() throws RecognitionException {
 		DeclAsignVariableContext _localctx = new DeclAsignVariableContext(_ctx, getState());
-		enterRule(_localctx, 52, RULE_declAsignVariable);
+		enterRule(_localctx, 54, RULE_declAsignVariable);
 		try {
-			setState(313);
+			setState(335);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,14,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,17,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(304);
+				setState(326);
 				declAsignPrimitivo();
-				setState(305);
+				setState(327);
 				match(T__0);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(307);
+				setState(329);
 				declAsignArreglo();
-				setState(308);
+				setState(330);
 				match(T__0);
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(310);
+				setState(332);
 				declAsignObjeto();
-				setState(311);
+				setState(333);
 				match(T__0);
 				}
 				break;
@@ -1865,19 +1972,19 @@ public class PigLatinParser extends Parser {
 
 	public final DeclAsignPrimitivoContext declAsignPrimitivo() throws RecognitionException {
 		DeclAsignPrimitivoContext _localctx = new DeclAsignPrimitivoContext(_ctx, getState());
-		enterRule(_localctx, 54, RULE_declAsignPrimitivo);
+		enterRule(_localctx, 56, RULE_declAsignPrimitivo);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(315);
+			setState(337);
 			match(ESTO);
-			setState(316);
+			setState(338);
 			match(ID);
-			setState(317);
+			setState(339);
 			match(T__4);
-			setState(318);
+			setState(340);
 			tipoPrimitivo();
-			setState(319);
+			setState(341);
 			expresion();
 			}
 		}
@@ -1926,21 +2033,21 @@ public class PigLatinParser extends Parser {
 
 	public final DeclAsignArregloContext declAsignArreglo() throws RecognitionException {
 		DeclAsignArregloContext _localctx = new DeclAsignArregloContext(_ctx, getState());
-		enterRule(_localctx, 56, RULE_declAsignArreglo);
+		enterRule(_localctx, 58, RULE_declAsignArreglo);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(321);
+			setState(343);
 			match(SERIES);
-			setState(322);
+			setState(344);
 			match(ID);
-			setState(323);
+			setState(345);
 			tamanioArreglo();
-			setState(324);
+			setState(346);
 			match(T__4);
-			setState(325);
+			setState(347);
 			tipoDato();
-			setState(326);
+			setState(348);
 			valoresLlaves();
 			}
 		}
@@ -1984,36 +2091,36 @@ public class PigLatinParser extends Parser {
 
 	public final TamanioArregloContext tamanioArreglo() throws RecognitionException {
 		TamanioArregloContext _localctx = new TamanioArregloContext(_ctx, getState());
-		enterRule(_localctx, 58, RULE_tamanioArreglo);
+		enterRule(_localctx, 60, RULE_tamanioArreglo);
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(328);
+			setState(350);
 			match(T__10);
-			setState(329);
+			setState(351);
 			expresion();
-			setState(330);
+			setState(352);
 			match(T__11);
-			setState(337);
+			setState(359);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,15,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,18,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					{
 					{
-					setState(331);
+					setState(353);
 					match(T__10);
-					setState(332);
+					setState(354);
 					expresion();
-					setState(333);
+					setState(355);
 					match(T__11);
 					}
 					} 
 				}
-				setState(339);
+				setState(361);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,15,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,18,_ctx);
 			}
 			}
 		}
@@ -2056,17 +2163,17 @@ public class PigLatinParser extends Parser {
 
 	public final DeclAsignObjetoContext declAsignObjeto() throws RecognitionException {
 		DeclAsignObjetoContext _localctx = new DeclAsignObjetoContext(_ctx, getState());
-		enterRule(_localctx, 60, RULE_declAsignObjeto);
+		enterRule(_localctx, 62, RULE_declAsignObjeto);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(340);
+			setState(362);
 			match(ESTO);
-			setState(341);
+			setState(363);
 			match(ID);
-			setState(342);
+			setState(364);
 			match(T__4);
-			setState(343);
+			setState(365);
 			instanciaObjeto();
 			}
 		}
@@ -2106,13 +2213,13 @@ public class PigLatinParser extends Parser {
 
 	public final IdAsignacionContext idAsignacion() throws RecognitionException {
 		IdAsignacionContext _localctx = new IdAsignacionContext(_ctx, getState());
-		enterRule(_localctx, 62, RULE_idAsignacion);
+		enterRule(_localctx, 64, RULE_idAsignacion);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(345);
+			setState(367);
 			match(ID);
-			setState(346);
+			setState(368);
 			match(ASIGNACION);
 			}
 		}
@@ -2153,11 +2260,11 @@ public class PigLatinParser extends Parser {
 
 	public final ExpresionContext expresion() throws RecognitionException {
 		ExpresionContext _localctx = new ExpresionContext(_ctx, getState());
-		enterRule(_localctx, 64, RULE_expresion);
+		enterRule(_localctx, 66, RULE_expresion);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(348);
+			setState(370);
 			exprLogica(0);
 			}
 		}
@@ -2183,8 +2290,8 @@ public class PigLatinParser extends Parser {
 		public ExprLogicaContext exprLogica(int i) {
 			return getRuleContext(ExprLogicaContext.class,i);
 		}
-		public TerminalNode OR() { return getToken(PigLatinParser.OR, 0); }
 		public TerminalNode AND() { return getToken(PigLatinParser.AND, 0); }
+		public TerminalNode OR() { return getToken(PigLatinParser.OR, 0); }
 		public ExprLogicaContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -2213,37 +2320,37 @@ public class PigLatinParser extends Parser {
 		int _parentState = getState();
 		ExprLogicaContext _localctx = new ExprLogicaContext(_ctx, _parentState);
 		ExprLogicaContext _prevctx = _localctx;
-		int _startState = 66;
-		enterRecursionRule(_localctx, 66, RULE_exprLogica, _p);
+		int _startState = 68;
+		enterRecursionRule(_localctx, 68, RULE_exprLogica, _p);
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
 			{
-			setState(351);
+			setState(373);
 			exprRelacional(0);
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(361);
+			setState(383);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,17,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,20,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					setState(359);
+					setState(381);
 					_errHandler.sync(this);
-					switch ( getInterpreter().adaptivePredict(_input,16,_ctx) ) {
+					switch ( getInterpreter().adaptivePredict(_input,19,_ctx) ) {
 					case 1:
 						{
 						_localctx = new ExprLogicaContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprLogica);
-						setState(353);
+						setState(375);
 						if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
-						setState(354);
-						match(OR);
-						setState(355);
+						setState(376);
+						match(AND);
+						setState(377);
 						exprLogica(4);
 						}
 						break;
@@ -2251,20 +2358,20 @@ public class PigLatinParser extends Parser {
 						{
 						_localctx = new ExprLogicaContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprLogica);
-						setState(356);
+						setState(378);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
-						setState(357);
-						match(AND);
-						setState(358);
+						setState(379);
+						match(OR);
+						setState(380);
 						exprLogica(3);
 						}
 						break;
 					}
 					} 
 				}
-				setState(363);
+				setState(385);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,17,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,20,_ctx);
 			}
 			}
 		}
@@ -2321,37 +2428,37 @@ public class PigLatinParser extends Parser {
 		int _parentState = getState();
 		ExprRelacionalContext _localctx = new ExprRelacionalContext(_ctx, _parentState);
 		ExprRelacionalContext _prevctx = _localctx;
-		int _startState = 68;
-		enterRecursionRule(_localctx, 68, RULE_exprRelacional, _p);
+		int _startState = 70;
+		enterRecursionRule(_localctx, 70, RULE_exprRelacional, _p);
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
 			{
-			setState(365);
+			setState(387);
 			exprAritmetica(0);
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(387);
+			setState(409);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,19,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,22,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					setState(385);
+					setState(407);
 					_errHandler.sync(this);
-					switch ( getInterpreter().adaptivePredict(_input,18,_ctx) ) {
+					switch ( getInterpreter().adaptivePredict(_input,21,_ctx) ) {
 					case 1:
 						{
 						_localctx = new ExprRelacionalContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprRelacional);
-						setState(367);
+						setState(389);
 						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
-						setState(368);
+						setState(390);
 						match(IGUALDAD);
-						setState(369);
+						setState(391);
 						exprAritmetica(0);
 						}
 						break;
@@ -2359,11 +2466,11 @@ public class PigLatinParser extends Parser {
 						{
 						_localctx = new ExprRelacionalContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprRelacional);
-						setState(370);
+						setState(392);
 						if (!(precpred(_ctx, 6))) throw new FailedPredicateException(this, "precpred(_ctx, 6)");
-						setState(371);
+						setState(393);
 						match(DESIGUALDAD);
-						setState(372);
+						setState(394);
 						exprAritmetica(0);
 						}
 						break;
@@ -2371,11 +2478,11 @@ public class PigLatinParser extends Parser {
 						{
 						_localctx = new ExprRelacionalContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprRelacional);
-						setState(373);
+						setState(395);
 						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
-						setState(374);
+						setState(396);
 						match(MAYOR_QUE);
-						setState(375);
+						setState(397);
 						exprAritmetica(0);
 						}
 						break;
@@ -2383,11 +2490,11 @@ public class PigLatinParser extends Parser {
 						{
 						_localctx = new ExprRelacionalContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprRelacional);
-						setState(376);
+						setState(398);
 						if (!(precpred(_ctx, 4))) throw new FailedPredicateException(this, "precpred(_ctx, 4)");
-						setState(377);
+						setState(399);
 						match(MENOR_QUE);
-						setState(378);
+						setState(400);
 						exprAritmetica(0);
 						}
 						break;
@@ -2395,11 +2502,11 @@ public class PigLatinParser extends Parser {
 						{
 						_localctx = new ExprRelacionalContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprRelacional);
-						setState(379);
+						setState(401);
 						if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
-						setState(380);
+						setState(402);
 						match(MAYOR_IGUAL_QUE);
-						setState(381);
+						setState(403);
 						exprAritmetica(0);
 						}
 						break;
@@ -2407,20 +2514,20 @@ public class PigLatinParser extends Parser {
 						{
 						_localctx = new ExprRelacionalContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_exprRelacional);
-						setState(382);
+						setState(404);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
-						setState(383);
+						setState(405);
 						match(MENOR_IGUAL_QUE);
-						setState(384);
+						setState(406);
 						exprAritmetica(0);
 						}
 						break;
 					}
 					} 
 				}
-				setState(389);
+				setState(411);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,19,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,22,_ctx);
 			}
 			}
 		}
@@ -2473,21 +2580,21 @@ public class PigLatinParser extends Parser {
 		int _parentState = getState();
 		ExprAritmeticaContext _localctx = new ExprAritmeticaContext(_ctx, _parentState);
 		ExprAritmeticaContext _prevctx = _localctx;
-		int _startState = 70;
-		enterRecursionRule(_localctx, 70, RULE_exprAritmetica, _p);
+		int _startState = 72;
+		enterRecursionRule(_localctx, 72, RULE_exprAritmetica, _p);
 		int _la;
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
 			{
-			setState(391);
+			setState(413);
 			termino(0);
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(398);
+			setState(420);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,20,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,23,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
@@ -2496,9 +2603,9 @@ public class PigLatinParser extends Parser {
 					{
 					_localctx = new ExprAritmeticaContext(_parentctx, _parentState);
 					pushNewRecursionContext(_localctx, _startState, RULE_exprAritmetica);
-					setState(393);
+					setState(415);
 					if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
-					setState(394);
+					setState(416);
 					_la = _input.LA(1);
 					if ( !(_la==SUMA || _la==RESTA) ) {
 					_errHandler.recoverInline(this);
@@ -2508,14 +2615,14 @@ public class PigLatinParser extends Parser {
 						_errHandler.reportMatch(this);
 						consume();
 					}
-					setState(395);
+					setState(417);
 					termino(0);
 					}
 					} 
 				}
-				setState(400);
+				setState(422);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,20,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,23,_ctx);
 			}
 			}
 		}
@@ -2568,21 +2675,21 @@ public class PigLatinParser extends Parser {
 		int _parentState = getState();
 		TerminoContext _localctx = new TerminoContext(_ctx, _parentState);
 		TerminoContext _prevctx = _localctx;
-		int _startState = 72;
-		enterRecursionRule(_localctx, 72, RULE_termino, _p);
+		int _startState = 74;
+		enterRecursionRule(_localctx, 74, RULE_termino, _p);
 		int _la;
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
 			{
-			setState(402);
+			setState(424);
 			factor();
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(409);
+			setState(431);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,21,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,24,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
@@ -2591,9 +2698,9 @@ public class PigLatinParser extends Parser {
 					{
 					_localctx = new TerminoContext(_parentctx, _parentState);
 					pushNewRecursionContext(_localctx, _startState, RULE_termino);
-					setState(404);
+					setState(426);
 					if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
-					setState(405);
+					setState(427);
 					_la = _input.LA(1);
 					if ( !(_la==MULTIPLICACION || _la==DIVISION) ) {
 					_errHandler.recoverInline(this);
@@ -2603,14 +2710,14 @@ public class PigLatinParser extends Parser {
 						_errHandler.reportMatch(this);
 						consume();
 					}
-					setState(406);
+					setState(428);
 					factor();
 					}
 					} 
 				}
-				setState(411);
+				setState(433);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,21,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,24,_ctx);
 			}
 			}
 		}
@@ -2659,37 +2766,37 @@ public class PigLatinParser extends Parser {
 
 	public final FactorContext factor() throws RecognitionException {
 		FactorContext _localctx = new FactorContext(_ctx, getState());
-		enterRule(_localctx, 74, RULE_factor);
+		enterRule(_localctx, 76, RULE_factor);
 		try {
-			setState(421);
+			setState(443);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case NEGACION:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(412);
+				setState(434);
 				match(NEGACION);
-				setState(413);
+				setState(435);
 				factor();
 				}
 				break;
 			case RESTA:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(414);
+				setState(436);
 				match(RESTA);
-				setState(415);
+				setState(437);
 				factor();
 				}
 				break;
 			case T__8:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(416);
+				setState(438);
 				match(T__8);
-				setState(417);
+				setState(439);
 				expresion();
-				setState(418);
+				setState(440);
 				match(T__9);
 				}
 				break;
@@ -2704,7 +2811,7 @@ public class PigLatinParser extends Parser {
 			case CADENA:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(420);
+				setState(442);
 				valor();
 				}
 				break;
@@ -2752,9 +2859,9 @@ public class PigLatinParser extends Parser {
 
 	public final ValorContext valor() throws RecognitionException {
 		ValorContext _localctx = new ValorContext(_ctx, getState());
-		enterRule(_localctx, 76, RULE_valor);
+		enterRule(_localctx, 78, RULE_valor);
 		try {
-			setState(425);
+			setState(447);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case VERUM:
@@ -2765,7 +2872,7 @@ public class PigLatinParser extends Parser {
 			case CADENA:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(423);
+				setState(445);
 				valorPrimitivo();
 				}
 				break;
@@ -2774,7 +2881,7 @@ public class PigLatinParser extends Parser {
 			case ID:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(424);
+				setState(446);
 				valorNoPrimitivo();
 				}
 				break;
@@ -2822,14 +2929,14 @@ public class PigLatinParser extends Parser {
 
 	public final ValorPrimitivoContext valorPrimitivo() throws RecognitionException {
 		ValorPrimitivoContext _localctx = new ValorPrimitivoContext(_ctx, getState());
-		enterRule(_localctx, 78, RULE_valorPrimitivo);
+		enterRule(_localctx, 80, RULE_valorPrimitivo);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(427);
+			setState(449);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 8646911284554498048L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 270215977645375488L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -2888,43 +2995,43 @@ public class PigLatinParser extends Parser {
 
 	public final ValorNoPrimitivoContext valorNoPrimitivo() throws RecognitionException {
 		ValorNoPrimitivoContext _localctx = new ValorNoPrimitivoContext(_ctx, getState());
-		enterRule(_localctx, 80, RULE_valorNoPrimitivo);
+		enterRule(_localctx, 82, RULE_valorNoPrimitivo);
 		try {
-			setState(434);
+			setState(456);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,24,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,27,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(429);
+				setState(451);
 				valorVariable();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(430);
+				setState(452);
 				valorPosicionArreglo();
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(431);
+				setState(453);
 				valorEstructura();
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(432);
+				setState(454);
 				valorObjeto();
 				}
 				break;
 			case 5:
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(433);
+				setState(455);
 				accesoDatosVariables();
 				}
 				break;
@@ -2965,11 +3072,11 @@ public class PigLatinParser extends Parser {
 
 	public final ValorVariableContext valorVariable() throws RecognitionException {
 		ValorVariableContext _localctx = new ValorVariableContext(_ctx, getState());
-		enterRule(_localctx, 82, RULE_valorVariable);
+		enterRule(_localctx, 84, RULE_valorVariable);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(436);
+			setState(458);
 			match(ID);
 			}
 		}
@@ -3011,17 +3118,17 @@ public class PigLatinParser extends Parser {
 
 	public final ValorPosicionArregloContext valorPosicionArreglo() throws RecognitionException {
 		ValorPosicionArregloContext _localctx = new ValorPosicionArregloContext(_ctx, getState());
-		enterRule(_localctx, 84, RULE_valorPosicionArreglo);
+		enterRule(_localctx, 86, RULE_valorPosicionArreglo);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(438);
+			setState(460);
 			match(ID);
-			setState(439);
+			setState(461);
 			match(T__10);
-			setState(440);
+			setState(462);
 			expresion();
-			setState(441);
+			setState(463);
 			match(T__11);
 			}
 		}
@@ -3062,11 +3169,11 @@ public class PigLatinParser extends Parser {
 
 	public final ValorEstructuraContext valorEstructura() throws RecognitionException {
 		ValorEstructuraContext _localctx = new ValorEstructuraContext(_ctx, getState());
-		enterRule(_localctx, 86, RULE_valorEstructura);
+		enterRule(_localctx, 88, RULE_valorEstructura);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(443);
+			setState(465);
 			valoresLlaves();
 			}
 		}
@@ -3107,11 +3214,11 @@ public class PigLatinParser extends Parser {
 
 	public final ValorObjetoContext valorObjeto() throws RecognitionException {
 		ValorObjetoContext _localctx = new ValorObjetoContext(_ctx, getState());
-		enterRule(_localctx, 88, RULE_valorObjeto);
+		enterRule(_localctx, 90, RULE_valorObjeto);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(445);
+			setState(467);
 			instanciaObjeto();
 			}
 		}
@@ -3156,14 +3263,14 @@ public class PigLatinParser extends Parser {
 
 	public final AccesoDatosVariablesContext accesoDatosVariables() throws RecognitionException {
 		AccesoDatosVariablesContext _localctx = new AccesoDatosVariablesContext(_ctx, getState());
-		enterRule(_localctx, 90, RULE_accesoDatosVariables);
+		enterRule(_localctx, 92, RULE_accesoDatosVariables);
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(447);
+			setState(469);
 			match(ID);
-			setState(449); 
+			setState(471); 
 			_errHandler.sync(this);
 			_alt = 1;
 			do {
@@ -3171,7 +3278,7 @@ public class PigLatinParser extends Parser {
 				case 1:
 					{
 					{
-					setState(448);
+					setState(470);
 					accesoMiembro();
 					}
 					}
@@ -3179,9 +3286,9 @@ public class PigLatinParser extends Parser {
 				default:
 					throw new NoViableAltException(this);
 				}
-				setState(451); 
+				setState(473); 
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,25,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,28,_ctx);
 			} while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER );
 			}
 		}
@@ -3226,48 +3333,48 @@ public class PigLatinParser extends Parser {
 
 	public final AccesoMiembroContext accesoMiembro() throws RecognitionException {
 		AccesoMiembroContext _localctx = new AccesoMiembroContext(_ctx, getState());
-		enterRule(_localctx, 92, RULE_accesoMiembro);
+		enterRule(_localctx, 94, RULE_accesoMiembro);
 		int _la;
 		try {
-			setState(463);
+			setState(485);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,27,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,30,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(453);
+				setState(475);
 				match(T__1);
-				setState(454);
+				setState(476);
 				match(ID);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(455);
+				setState(477);
 				match(T__1);
-				setState(456);
+				setState(478);
 				match(ID);
-				setState(457);
+				setState(479);
 				match(T__8);
-				setState(459);
+				setState(481);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8935146642868273728L) != 0)) {
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 279223332592681536L) != 0)) {
 					{
-					setState(458);
+					setState(480);
 					argumento();
 					}
 				}
 
-				setState(461);
+				setState(483);
 				match(T__9);
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(462);
+				setState(484);
 				tamanioArreglo();
 				}
 				break;
@@ -3310,26 +3417,26 @@ public class PigLatinParser extends Parser {
 
 	public final TipoIncrementoContext tipoIncremento() throws RecognitionException {
 		TipoIncrementoContext _localctx = new TipoIncrementoContext(_ctx, getState());
-		enterRule(_localctx, 94, RULE_tipoIncremento);
+		enterRule(_localctx, 96, RULE_tipoIncremento);
 		try {
-			setState(469);
+			setState(491);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,28,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,31,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(465);
+				setState(487);
 				match(ID);
-				setState(466);
+				setState(488);
 				match(SUMA_ABREVIADA);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(467);
+				setState(489);
 				match(ID);
-				setState(468);
+				setState(490);
 				match(RESTA_ABREVIADA);
 				}
 				break;
@@ -3374,15 +3481,15 @@ public class PigLatinParser extends Parser {
 
 	public final DefPrincipalContext defPrincipal() throws RecognitionException {
 		DefPrincipalContext _localctx = new DefPrincipalContext(_ctx, getState());
-		enterRule(_localctx, 96, RULE_defPrincipal);
+		enterRule(_localctx, 98, RULE_defPrincipal);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(471);
+			setState(493);
 			match(MAIOR);
-			setState(472);
+			setState(494);
 			match(MAYOR_QUE);
-			setState(473);
+			setState(495);
 			instruccion();
 			}
 		}
@@ -3426,22 +3533,22 @@ public class PigLatinParser extends Parser {
 
 	public final InstruccionContext instruccion() throws RecognitionException {
 		InstruccionContext _localctx = new InstruccionContext(_ctx, getState());
-		enterRule(_localctx, 98, RULE_instruccion);
+		enterRule(_localctx, 100, RULE_instruccion);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(478);
+			setState(500);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 288335929746391040L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 9010498028961792L) != 0)) {
 				{
 				{
-				setState(475);
+				setState(497);
 				sentencia();
 				}
 				}
-				setState(480);
+				setState(502);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
@@ -3487,22 +3594,22 @@ public class PigLatinParser extends Parser {
 
 	public final SentenciaContext sentencia() throws RecognitionException {
 		SentenciaContext _localctx = new SentenciaContext(_ctx, getState());
-		enterRule(_localctx, 100, RULE_sentencia);
+		enterRule(_localctx, 102, RULE_sentencia);
 		try {
-			setState(483);
+			setState(505);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,30,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,33,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(481);
+				setState(503);
 				sentenciaFuncionEspecial();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(482);
+				setState(504);
 				sentenciaInstruccion();
 				}
 				break;
@@ -3548,27 +3655,27 @@ public class PigLatinParser extends Parser {
 
 	public final SentenciaFuncionEspecialContext sentenciaFuncionEspecial() throws RecognitionException {
 		SentenciaFuncionEspecialContext _localctx = new SentenciaFuncionEspecialContext(_ctx, getState());
-		enterRule(_localctx, 102, RULE_sentenciaFuncionEspecial);
+		enterRule(_localctx, 104, RULE_sentenciaFuncionEspecial);
 		try {
-			setState(491);
+			setState(513);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case LEER_TEXTO:
 			case ID:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(485);
+				setState(507);
 				funcionLeerTextoConsola();
-				setState(486);
+				setState(508);
 				match(T__0);
 				}
 				break;
 			case IMPRIMIR_TEXTO:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(488);
+				setState(510);
 				funcionImprimirTexto();
-				setState(489);
+				setState(511);
 				match(T__0);
 				}
 				break;
@@ -3616,22 +3723,22 @@ public class PigLatinParser extends Parser {
 
 	public final FuncionLeerTextoConsolaContext funcionLeerTextoConsola() throws RecognitionException {
 		FuncionLeerTextoConsolaContext _localctx = new FuncionLeerTextoConsolaContext(_ctx, getState());
-		enterRule(_localctx, 104, RULE_funcionLeerTextoConsola);
+		enterRule(_localctx, 106, RULE_funcionLeerTextoConsola);
 		try {
-			setState(495);
+			setState(517);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case LEER_TEXTO:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(493);
+				setState(515);
 				leerSinGuardar();
 				}
 				break;
 			case ID:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(494);
+				setState(516);
 				leerGuardar();
 				}
 				break;
@@ -3674,11 +3781,11 @@ public class PigLatinParser extends Parser {
 
 	public final LeerSinGuardarContext leerSinGuardar() throws RecognitionException {
 		LeerSinGuardarContext _localctx = new LeerSinGuardarContext(_ctx, getState());
-		enterRule(_localctx, 106, RULE_leerSinGuardar);
+		enterRule(_localctx, 108, RULE_leerSinGuardar);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(497);
+			setState(519);
 			match(LEER_TEXTO);
 			}
 		}
@@ -3718,13 +3825,13 @@ public class PigLatinParser extends Parser {
 
 	public final LeerGuardarContext leerGuardar() throws RecognitionException {
 		LeerGuardarContext _localctx = new LeerGuardarContext(_ctx, getState());
-		enterRule(_localctx, 108, RULE_leerGuardar);
+		enterRule(_localctx, 110, RULE_leerGuardar);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(499);
+			setState(521);
 			match(ID);
-			setState(500);
+			setState(522);
 			match(LEER_TEXTO);
 			}
 		}
@@ -3753,6 +3860,12 @@ public class PigLatinParser extends Parser {
 		public TerminalNode ID(int i) {
 			return getToken(PigLatinParser.ID, i);
 		}
+		public List<FuncionContext> funcion() {
+			return getRuleContexts(FuncionContext.class);
+		}
+		public FuncionContext funcion(int i) {
+			return getRuleContext(FuncionContext.class,i);
+		}
 		public FuncionImprimirTextoContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -3774,32 +3887,44 @@ public class PigLatinParser extends Parser {
 
 	public final FuncionImprimirTextoContext funcionImprimirTexto() throws RecognitionException {
 		FuncionImprimirTextoContext _localctx = new FuncionImprimirTextoContext(_ctx, getState());
-		enterRule(_localctx, 110, RULE_funcionImprimirTexto);
+		enterRule(_localctx, 112, RULE_funcionImprimirTexto);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(504); 
+			setState(530); 
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			do {
 				{
 				{
-				setState(502);
+				setState(524);
 				match(IMPRIMIR_TEXTO);
-				setState(503);
-				_la = _input.LA(1);
-				if ( !(_la==ID || _la==CADENA) ) {
-				_errHandler.recoverInline(this);
+				setState(528);
+				_errHandler.sync(this);
+				switch ( getInterpreter().adaptivePredict(_input,36,_ctx) ) {
+				case 1:
+					{
+					setState(525);
+					match(CADENA);
+					}
+					break;
+				case 2:
+					{
+					setState(526);
+					match(ID);
+					}
+					break;
+				case 3:
+					{
+					setState(527);
+					funcion();
+					}
+					break;
 				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
-					consume();
 				}
 				}
-				}
-				setState(506); 
+				setState(532); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			} while ( _la==IMPRIMIR_TEXTO );
@@ -3827,6 +3952,9 @@ public class PigLatinParser extends Parser {
 		public SentenciaCicloContext sentenciaCiclo() {
 			return getRuleContext(SentenciaCicloContext.class,0);
 		}
+		public SentenciaLlamarFuncionContext sentenciaLlamarFuncion() {
+			return getRuleContext(SentenciaLlamarFuncionContext.class,0);
+		}
 		public SentenciaInstruccionContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -3848,37 +3976,39 @@ public class PigLatinParser extends Parser {
 
 	public final SentenciaInstruccionContext sentenciaInstruccion() throws RecognitionException {
 		SentenciaInstruccionContext _localctx = new SentenciaInstruccionContext(_ctx, getState());
-		enterRule(_localctx, 112, RULE_sentenciaInstruccion);
+		enterRule(_localctx, 114, RULE_sentenciaInstruccion);
 		try {
-			setState(511);
+			setState(538);
 			_errHandler.sync(this);
-			switch (_input.LA(1)) {
-			case SI:
+			switch ( getInterpreter().adaptivePredict(_input,38,_ctx) ) {
+			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(508);
+				setState(534);
 				sentenciaSi();
 				}
 				break;
-			case ESTO:
-			case ID:
+			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(509);
+				setState(535);
 				sentenciaVariable();
 				}
 				break;
-			case DUM:
-			case FACERE:
-			case PER:
+			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(510);
+				setState(536);
 				sentenciaCiclo();
 				}
 				break;
-			default:
-				throw new NoViableAltException(this);
+			case 4:
+				enterOuterAlt(_localctx, 4);
+				{
+				setState(537);
+				sentenciaLlamarFuncion();
+				}
+				break;
 			}
 		}
 		catch (RecognitionException re) {
@@ -3897,7 +4027,6 @@ public class PigLatinParser extends Parser {
 		public CondicionalSiContext condicionalSi() {
 			return getRuleContext(CondicionalSiContext.class,0);
 		}
-		public TerminalNode FINIS() { return getToken(PigLatinParser.FINIS, 0); }
 		public List<CondicionalAliterSiContext> condicionalAliterSi() {
 			return getRuleContexts(CondicionalAliterSiContext.class);
 		}
@@ -3928,44 +4057,40 @@ public class PigLatinParser extends Parser {
 
 	public final SentenciaSiContext sentenciaSi() throws RecognitionException {
 		SentenciaSiContext _localctx = new SentenciaSiContext(_ctx, getState());
-		enterRule(_localctx, 114, RULE_sentenciaSi);
+		enterRule(_localctx, 116, RULE_sentenciaSi);
 		int _la;
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(513);
+			setState(540);
 			condicionalSi();
-			setState(517);
+			setState(544);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,35,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,39,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					{
 					{
-					setState(514);
+					setState(541);
 					condicionalAliterSi();
 					}
 					} 
 				}
-				setState(519);
+				setState(546);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,35,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,39,_ctx);
 			}
-			setState(521);
+			setState(548);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==ALITER) {
 				{
-				setState(520);
+				setState(547);
 				condicionalAliter();
 				}
 			}
 
-			setState(523);
-			match(FINIS);
-			setState(524);
-			match(T__0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -4009,15 +4134,15 @@ public class PigLatinParser extends Parser {
 
 	public final CondicionalSiContext condicionalSi() throws RecognitionException {
 		CondicionalSiContext _localctx = new CondicionalSiContext(_ctx, getState());
-		enterRule(_localctx, 116, RULE_condicionalSi);
+		enterRule(_localctx, 118, RULE_condicionalSi);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(526);
+			setState(550);
 			match(SI);
-			setState(527);
+			setState(551);
 			condicional();
-			setState(528);
+			setState(552);
 			seccionInstruccion();
 			}
 		}
@@ -4058,15 +4183,15 @@ public class PigLatinParser extends Parser {
 
 	public final CondicionalContext condicional() throws RecognitionException {
 		CondicionalContext _localctx = new CondicionalContext(_ctx, getState());
-		enterRule(_localctx, 118, RULE_condicional);
+		enterRule(_localctx, 120, RULE_condicional);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(530);
+			setState(554);
 			match(T__8);
-			setState(531);
+			setState(555);
 			expresion();
-			setState(532);
+			setState(556);
 			match(T__9);
 			}
 		}
@@ -4111,15 +4236,15 @@ public class PigLatinParser extends Parser {
 
 	public final CondicionalAliterSiContext condicionalAliterSi() throws RecognitionException {
 		CondicionalAliterSiContext _localctx = new CondicionalAliterSiContext(_ctx, getState());
-		enterRule(_localctx, 120, RULE_condicionalAliterSi);
+		enterRule(_localctx, 122, RULE_condicionalAliterSi);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(534);
+			setState(558);
 			match(ALITER);
-			setState(535);
+			setState(559);
 			condicional();
-			setState(536);
+			setState(560);
 			seccionInstruccion();
 			}
 		}
@@ -4161,13 +4286,13 @@ public class PigLatinParser extends Parser {
 
 	public final CondicionalAliterContext condicionalAliter() throws RecognitionException {
 		CondicionalAliterContext _localctx = new CondicionalAliterContext(_ctx, getState());
-		enterRule(_localctx, 122, RULE_condicionalAliter);
+		enterRule(_localctx, 124, RULE_condicionalAliter);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(538);
+			setState(562);
 			match(ALITER);
-			setState(539);
+			setState(563);
 			seccionInstruccion();
 			}
 		}
@@ -4208,15 +4333,15 @@ public class PigLatinParser extends Parser {
 
 	public final SeccionInstruccionContext seccionInstruccion() throws RecognitionException {
 		SeccionInstruccionContext _localctx = new SeccionInstruccionContext(_ctx, getState());
-		enterRule(_localctx, 124, RULE_seccionInstruccion);
+		enterRule(_localctx, 126, RULE_seccionInstruccion);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(541);
+			setState(565);
 			match(T__5);
-			setState(542);
+			setState(566);
 			instruccion();
-			setState(543);
+			setState(567);
 			match(T__7);
 			}
 		}
@@ -4257,11 +4382,11 @@ public class PigLatinParser extends Parser {
 
 	public final SentenciaVariableContext sentenciaVariable() throws RecognitionException {
 		SentenciaVariableContext _localctx = new SentenciaVariableContext(_ctx, getState());
-		enterRule(_localctx, 126, RULE_sentenciaVariable);
+		enterRule(_localctx, 128, RULE_sentenciaVariable);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(545);
+			setState(569);
 			asignarVariable();
 			}
 		}
@@ -4308,29 +4433,29 @@ public class PigLatinParser extends Parser {
 
 	public final SentenciaCicloContext sentenciaCiclo() throws RecognitionException {
 		SentenciaCicloContext _localctx = new SentenciaCicloContext(_ctx, getState());
-		enterRule(_localctx, 128, RULE_sentenciaCiclo);
+		enterRule(_localctx, 130, RULE_sentenciaCiclo);
 		try {
-			setState(550);
+			setState(574);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case DUM:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(547);
+				setState(571);
 				cicloDum();
 				}
 				break;
 			case FACERE:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(548);
+				setState(572);
 				cicloFacereDum();
 				}
 				break;
 			case PER:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(549);
+				setState(573);
 				cicloPer();
 				}
 				break;
@@ -4357,7 +4482,6 @@ public class PigLatinParser extends Parser {
 		public SeccionInstruccionContext seccionInstruccion() {
 			return getRuleContext(SeccionInstruccionContext.class,0);
 		}
-		public TerminalNode FINIS() { return getToken(PigLatinParser.FINIS, 0); }
 		public CicloDumContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -4379,18 +4503,14 @@ public class PigLatinParser extends Parser {
 
 	public final CicloDumContext cicloDum() throws RecognitionException {
 		CicloDumContext _localctx = new CicloDumContext(_ctx, getState());
-		enterRule(_localctx, 130, RULE_cicloDum);
+		enterRule(_localctx, 132, RULE_cicloDum);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(552);
+			setState(576);
 			condicionalDum();
-			setState(553);
+			setState(577);
 			seccionInstruccion();
-			setState(554);
-			match(FINIS);
-			setState(555);
-			match(T__0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -4431,17 +4551,17 @@ public class PigLatinParser extends Parser {
 
 	public final CondicionalDumContext condicionalDum() throws RecognitionException {
 		CondicionalDumContext _localctx = new CondicionalDumContext(_ctx, getState());
-		enterRule(_localctx, 132, RULE_condicionalDum);
+		enterRule(_localctx, 134, RULE_condicionalDum);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(557);
+			setState(579);
 			match(DUM);
-			setState(558);
+			setState(580);
 			match(T__8);
-			setState(559);
+			setState(581);
 			expresion();
-			setState(560);
+			setState(582);
 			match(T__9);
 			}
 		}
@@ -4486,17 +4606,17 @@ public class PigLatinParser extends Parser {
 
 	public final CicloFacereDumContext cicloFacereDum() throws RecognitionException {
 		CicloFacereDumContext _localctx = new CicloFacereDumContext(_ctx, getState());
-		enterRule(_localctx, 134, RULE_cicloFacereDum);
+		enterRule(_localctx, 136, RULE_cicloFacereDum);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(562);
+			setState(584);
 			match(FACERE);
-			setState(563);
+			setState(585);
 			seccionInstruccion();
-			setState(564);
+			setState(586);
 			condicionalDum();
-			setState(565);
+			setState(587);
 			match(T__0);
 			}
 		}
@@ -4541,15 +4661,15 @@ public class PigLatinParser extends Parser {
 
 	public final CicloPerContext cicloPer() throws RecognitionException {
 		CicloPerContext _localctx = new CicloPerContext(_ctx, getState());
-		enterRule(_localctx, 136, RULE_cicloPer);
+		enterRule(_localctx, 138, RULE_cicloPer);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(567);
+			setState(589);
 			match(PER);
-			setState(568);
+			setState(590);
 			condicionalPer();
-			setState(569);
+			setState(591);
 			seccionInstruccion();
 			}
 		}
@@ -4599,40 +4719,155 @@ public class PigLatinParser extends Parser {
 
 	public final CondicionalPerContext condicionalPer() throws RecognitionException {
 		CondicionalPerContext _localctx = new CondicionalPerContext(_ctx, getState());
-		enterRule(_localctx, 138, RULE_condicionalPer);
+		enterRule(_localctx, 140, RULE_condicionalPer);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(571);
+			setState(593);
 			match(T__8);
-			setState(574);
+			setState(596);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case ID:
 				{
-				setState(572);
+				setState(594);
 				asignarVariablePrimitiva();
 				}
 				break;
 			case ESTO:
 				{
-				setState(573);
+				setState(595);
 				declAsignPrimitivo();
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
 			}
-			setState(576);
+			setState(598);
 			match(T__0);
-			setState(577);
+			setState(599);
 			expresion();
-			setState(578);
+			setState(600);
 			match(T__0);
-			setState(579);
+			setState(601);
 			tipoIncremento();
-			setState(580);
+			setState(602);
 			match(T__9);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class SentenciaLlamarFuncionContext extends ParserRuleContext {
+		public FuncionContext funcion() {
+			return getRuleContext(FuncionContext.class,0);
+		}
+		public SentenciaLlamarFuncionContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_sentenciaLlamarFuncion; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PigLatinListener ) ((PigLatinListener)listener).enterSentenciaLlamarFuncion(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PigLatinListener ) ((PigLatinListener)listener).exitSentenciaLlamarFuncion(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof PigLatinVisitor ) return ((PigLatinVisitor<? extends T>)visitor).visitSentenciaLlamarFuncion(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final SentenciaLlamarFuncionContext sentenciaLlamarFuncion() throws RecognitionException {
+		SentenciaLlamarFuncionContext _localctx = new SentenciaLlamarFuncionContext(_ctx, getState());
+		enterRule(_localctx, 142, RULE_sentenciaLlamarFuncion);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(604);
+			funcion();
+			setState(605);
+			match(T__0);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class FuncionContext extends ParserRuleContext {
+		public AccesoDatosVariablesContext accesoDatosVariables() {
+			return getRuleContext(AccesoDatosVariablesContext.class,0);
+		}
+		public TerminalNode ID() { return getToken(PigLatinParser.ID, 0); }
+		public ArgumentoContext argumento() {
+			return getRuleContext(ArgumentoContext.class,0);
+		}
+		public FuncionContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_funcion; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PigLatinListener ) ((PigLatinListener)listener).enterFuncion(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PigLatinListener ) ((PigLatinListener)listener).exitFuncion(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof PigLatinVisitor ) return ((PigLatinVisitor<? extends T>)visitor).visitFuncion(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+
+	public final FuncionContext funcion() throws RecognitionException {
+		FuncionContext _localctx = new FuncionContext(_ctx, getState());
+		enterRule(_localctx, 144, RULE_funcion);
+		try {
+			setState(613);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,43,_ctx) ) {
+			case 1:
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(607);
+				accesoDatosVariables();
+				}
+				break;
+			case 2:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(608);
+				match(ID);
+				setState(609);
+				match(T__8);
+				setState(610);
+				argumento();
+				setState(611);
+				match(T__9);
+				}
+				break;
 			}
 		}
 		catch (RecognitionException re) {
@@ -4648,13 +4883,13 @@ public class PigLatinParser extends Parser {
 
 	public boolean sempred(RuleContext _localctx, int ruleIndex, int predIndex) {
 		switch (ruleIndex) {
-		case 33:
-			return exprLogica_sempred((ExprLogicaContext)_localctx, predIndex);
 		case 34:
-			return exprRelacional_sempred((ExprRelacionalContext)_localctx, predIndex);
+			return exprLogica_sempred((ExprLogicaContext)_localctx, predIndex);
 		case 35:
-			return exprAritmetica_sempred((ExprAritmeticaContext)_localctx, predIndex);
+			return exprRelacional_sempred((ExprRelacionalContext)_localctx, predIndex);
 		case 36:
+			return exprAritmetica_sempred((ExprAritmeticaContext)_localctx, predIndex);
+		case 37:
 			return termino_sempred((TerminoContext)_localctx, predIndex);
 		}
 		return true;
@@ -4701,7 +4936,7 @@ public class PigLatinParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001A\u0247\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0004\u0001<\u0268\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
 		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
 		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
 		"\b\u0007\b\u0002\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b\u0002"+
@@ -4718,332 +4953,355 @@ public class PigLatinParser extends Parser {
 		"2\u00072\u00023\u00073\u00024\u00074\u00025\u00075\u00026\u00076\u0002"+
 		"7\u00077\u00028\u00078\u00029\u00079\u0002:\u0007:\u0002;\u0007;\u0002"+
 		"<\u0007<\u0002=\u0007=\u0002>\u0007>\u0002?\u0007?\u0002@\u0007@\u0002"+
-		"A\u0007A\u0002B\u0007B\u0002C\u0007C\u0002D\u0007D\u0002E\u0007E\u0001"+
-		"\u0000\u0005\u0000\u008e\b\u0000\n\u0000\f\u0000\u0091\t\u0000\u0001\u0000"+
-		"\u0003\u0000\u0094\b\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
-		"\u0001\u0000\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0002"+
-		"\u0001\u0002\u0001\u0002\u0005\u0002\u00a2\b\u0002\n\u0002\f\u0002\u00a5"+
-		"\t\u0002\u0001\u0002\u0001\u0002\u0001\u0003\u0001\u0003\u0001\u0004\u0001"+
-		"\u0004\u0001\u0004\u0001\u0005\u0001\u0005\u0001\u0006\u0001\u0006\u0001"+
-		"\u0006\u0001\u0006\u0001\u0007\u0005\u0007\u00b5\b\u0007\n\u0007\f\u0007"+
-		"\u00b8\t\u0007\u0001\b\u0001\b\u0001\b\u0003\b\u00bd\b\b\u0001\t\u0001"+
-		"\t\u0001\t\u0001\t\u0001\t\u0001\t\u0001\t\u0001\t\u0001\t\u0003\t\u00c8"+
-		"\b\t\u0001\n\u0001\n\u0001\n\u0001\n\u0001\n\u0001\u000b\u0001\u000b\u0001"+
-		"\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001\f\u0001\f\u0001\f\u0001"+
-		"\f\u0001\f\u0001\r\u0001\r\u0001\r\u0003\r\u00dd\b\r\u0001\u000e\u0001"+
-		"\u000e\u0001\u000f\u0001\u000f\u0001\u0010\u0001\u0010\u0001\u0011\u0001"+
+		"A\u0007A\u0002B\u0007B\u0002C\u0007C\u0002D\u0007D\u0002E\u0007E\u0002"+
+		"F\u0007F\u0002G\u0007G\u0002H\u0007H\u0001\u0000\u0005\u0000\u0094\b\u0000"+
+		"\n\u0000\f\u0000\u0097\t\u0000\u0001\u0000\u0003\u0000\u009a\b\u0000\u0001"+
+		"\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001"+
+		"\u0001\u0001\u0001\u0001\u0001\u0001\u0002\u0001\u0002\u0001\u0002\u0005"+
+		"\u0002\u00a8\b\u0002\n\u0002\f\u0002\u00ab\t\u0002\u0001\u0002\u0001\u0002"+
+		"\u0001\u0003\u0001\u0003\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0005"+
+		"\u0001\u0005\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0007"+
+		"\u0005\u0007\u00bb\b\u0007\n\u0007\f\u0007\u00be\t\u0007\u0001\b\u0001"+
+		"\b\u0001\b\u0003\b\u00c3\b\b\u0001\t\u0001\t\u0001\t\u0001\t\u0001\t\u0001"+
+		"\t\u0001\t\u0001\t\u0001\t\u0003\t\u00ce\b\t\u0001\n\u0001\n\u0001\n\u0001"+
+		"\n\u0001\n\u0001\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001\u000b"+
+		"\u0001\u000b\u0001\f\u0001\f\u0001\f\u0001\f\u0001\f\u0001\r\u0001\r\u0001"+
+		"\r\u0003\r\u00e3\b\r\u0001\u000e\u0001\u000e\u0001\u000f\u0001\u000f\u0001"+
+		"\u0010\u0001\u0010\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001"+
 		"\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001"+
-		"\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0003\u0011\u00f1"+
-		"\b\u0011\u0001\u0012\u0001\u0012\u0001\u0012\u0001\u0012\u0003\u0012\u00f7"+
-		"\b\u0012\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0001"+
-		"\u0013\u0001\u0013\u0001\u0013\u0003\u0013\u0101\b\u0013\u0001\u0014\u0001"+
-		"\u0014\u0001\u0014\u0001\u0014\u0005\u0014\u0107\b\u0014\n\u0014\f\u0014"+
-		"\u010a\t\u0014\u0001\u0014\u0001\u0014\u0001\u0015\u0001\u0015\u0001\u0015"+
-		"\u0001\u0015\u0001\u0015\u0001\u0015\u0001\u0015\u0003\u0015\u0115\b\u0015"+
-		"\u0001\u0016\u0001\u0016\u0001\u0016\u0001\u0016\u0003\u0016\u011b\b\u0016"+
-		"\u0001\u0016\u0001\u0016\u0001\u0017\u0001\u0017\u0001\u0017\u0005\u0017"+
-		"\u0122\b\u0017\n\u0017\f\u0017\u0125\t\u0017\u0001\u0018\u0001\u0018\u0001"+
-		"\u0018\u0001\u0018\u0001\u0019\u0001\u0019\u0001\u0019\u0001\u0019\u0001"+
-		"\u0019\u0001\u0019\u0001\u001a\u0001\u001a\u0001\u001a\u0001\u001a\u0001"+
-		"\u001a\u0001\u001a\u0001\u001a\u0001\u001a\u0001\u001a\u0003\u001a\u013a"+
-		"\b\u001a\u0001\u001b\u0001\u001b\u0001\u001b\u0001\u001b\u0001\u001b\u0001"+
-		"\u001b\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
-		"\u001c\u0001\u001c\u0001\u001d\u0001\u001d\u0001\u001d\u0001\u001d\u0001"+
-		"\u001d\u0001\u001d\u0001\u001d\u0005\u001d\u0150\b\u001d\n\u001d\f\u001d"+
-		"\u0153\t\u001d\u0001\u001e\u0001\u001e\u0001\u001e\u0001\u001e\u0001\u001e"+
-		"\u0001\u001f\u0001\u001f\u0001\u001f\u0001 \u0001 \u0001!\u0001!\u0001"+
-		"!\u0001!\u0001!\u0001!\u0001!\u0001!\u0001!\u0005!\u0168\b!\n!\f!\u016b"+
-		"\t!\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001"+
-		"\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001"+
-		"\"\u0001\"\u0001\"\u0001\"\u0005\"\u0182\b\"\n\"\f\"\u0185\t\"\u0001#"+
-		"\u0001#\u0001#\u0001#\u0001#\u0001#\u0005#\u018d\b#\n#\f#\u0190\t#\u0001"+
-		"$\u0001$\u0001$\u0001$\u0001$\u0001$\u0005$\u0198\b$\n$\f$\u019b\t$\u0001"+
-		"%\u0001%\u0001%\u0001%\u0001%\u0001%\u0001%\u0001%\u0001%\u0003%\u01a6"+
-		"\b%\u0001&\u0001&\u0003&\u01aa\b&\u0001\'\u0001\'\u0001(\u0001(\u0001"+
-		"(\u0001(\u0001(\u0003(\u01b3\b(\u0001)\u0001)\u0001*\u0001*\u0001*\u0001"+
-		"*\u0001*\u0001+\u0001+\u0001,\u0001,\u0001-\u0001-\u0004-\u01c2\b-\u000b"+
-		"-\f-\u01c3\u0001.\u0001.\u0001.\u0001.\u0001.\u0001.\u0003.\u01cc\b.\u0001"+
-		".\u0001.\u0003.\u01d0\b.\u0001/\u0001/\u0001/\u0001/\u0003/\u01d6\b/\u0001"+
-		"0\u00010\u00010\u00010\u00011\u00051\u01dd\b1\n1\f1\u01e0\t1\u00012\u0001"+
-		"2\u00032\u01e4\b2\u00013\u00013\u00013\u00013\u00013\u00013\u00033\u01ec"+
-		"\b3\u00014\u00014\u00034\u01f0\b4\u00015\u00015\u00016\u00016\u00016\u0001"+
-		"7\u00017\u00047\u01f9\b7\u000b7\f7\u01fa\u00018\u00018\u00018\u00038\u0200"+
-		"\b8\u00019\u00019\u00059\u0204\b9\n9\f9\u0207\t9\u00019\u00039\u020a\b"+
-		"9\u00019\u00019\u00019\u0001:\u0001:\u0001:\u0001:\u0001;\u0001;\u0001"+
-		";\u0001;\u0001<\u0001<\u0001<\u0001<\u0001=\u0001=\u0001=\u0001>\u0001"+
-		">\u0001>\u0001>\u0001?\u0001?\u0001@\u0001@\u0001@\u0003@\u0227\b@\u0001"+
-		"A\u0001A\u0001A\u0001A\u0001A\u0001B\u0001B\u0001B\u0001B\u0001B\u0001"+
-		"C\u0001C\u0001C\u0001C\u0001C\u0001D\u0001D\u0001D\u0001D\u0001E\u0001"+
-		"E\u0001E\u0003E\u023f\bE\u0001E\u0001E\u0001E\u0001E\u0001E\u0001E\u0001"+
-		"E\u0000\u0004BDFHF\u0000\u0002\u0004\u0006\b\n\f\u000e\u0010\u0012\u0014"+
-		"\u0016\u0018\u001a\u001c\u001e \"$&(*,.02468:<>@BDFHJLNPRTVXZ\\^`bdfh"+
-		"jlnprtvxz|~\u0080\u0082\u0084\u0086\u0088\u008a\u0000\u0006\u0001\u0000"+
-		"\u0003\u0004\u0002\u0000\u000e\u0011$$\u0001\u0000)*\u0001\u0000+,\u0002"+
-		"\u0000\u0014\u0015;>\u0002\u0000::>>\u023a\u0000\u008f\u0001\u0000\u0000"+
-		"\u0000\u0002\u009a\u0001\u0000\u0000\u0000\u0004\u00a3\u0001\u0000\u0000"+
-		"\u0000\u0006\u00a8\u0001\u0000\u0000\u0000\b\u00aa\u0001\u0000\u0000\u0000"+
-		"\n\u00ad\u0001\u0000\u0000\u0000\f\u00af\u0001\u0000\u0000\u0000\u000e"+
-		"\u00b6\u0001\u0000\u0000\u0000\u0010\u00bc\u0001\u0000\u0000\u0000\u0012"+
-		"\u00c7\u0001\u0000\u0000\u0000\u0014\u00c9\u0001\u0000\u0000\u0000\u0016"+
-		"\u00ce\u0001\u0000\u0000\u0000\u0018\u00d4\u0001\u0000\u0000\u0000\u001a"+
-		"\u00dc\u0001\u0000\u0000\u0000\u001c\u00de\u0001\u0000\u0000\u0000\u001e"+
-		"\u00e0\u0001\u0000\u0000\u0000 \u00e2\u0001\u0000\u0000\u0000\"\u00f0"+
-		"\u0001\u0000\u0000\u0000$\u00f6\u0001\u0000\u0000\u0000&\u0100\u0001\u0000"+
-		"\u0000\u0000(\u0102\u0001\u0000\u0000\u0000*\u0114\u0001\u0000\u0000\u0000"+
-		",\u0116\u0001\u0000\u0000\u0000.\u011e\u0001\u0000\u0000\u00000\u0126"+
-		"\u0001\u0000\u0000\u00002\u012a\u0001\u0000\u0000\u00004\u0139\u0001\u0000"+
-		"\u0000\u00006\u013b\u0001\u0000\u0000\u00008\u0141\u0001\u0000\u0000\u0000"+
-		":\u0148\u0001\u0000\u0000\u0000<\u0154\u0001\u0000\u0000\u0000>\u0159"+
-		"\u0001\u0000\u0000\u0000@\u015c\u0001\u0000\u0000\u0000B\u015e\u0001\u0000"+
-		"\u0000\u0000D\u016c\u0001\u0000\u0000\u0000F\u0186\u0001\u0000\u0000\u0000"+
-		"H\u0191\u0001\u0000\u0000\u0000J\u01a5\u0001\u0000\u0000\u0000L\u01a9"+
-		"\u0001\u0000\u0000\u0000N\u01ab\u0001\u0000\u0000\u0000P\u01b2\u0001\u0000"+
-		"\u0000\u0000R\u01b4\u0001\u0000\u0000\u0000T\u01b6\u0001\u0000\u0000\u0000"+
-		"V\u01bb\u0001\u0000\u0000\u0000X\u01bd\u0001\u0000\u0000\u0000Z\u01bf"+
-		"\u0001\u0000\u0000\u0000\\\u01cf\u0001\u0000\u0000\u0000^\u01d5\u0001"+
-		"\u0000\u0000\u0000`\u01d7\u0001\u0000\u0000\u0000b\u01de\u0001\u0000\u0000"+
-		"\u0000d\u01e3\u0001\u0000\u0000\u0000f\u01eb\u0001\u0000\u0000\u0000h"+
-		"\u01ef\u0001\u0000\u0000\u0000j\u01f1\u0001\u0000\u0000\u0000l\u01f3\u0001"+
-		"\u0000\u0000\u0000n\u01f8\u0001\u0000\u0000\u0000p\u01ff\u0001\u0000\u0000"+
-		"\u0000r\u0201\u0001\u0000\u0000\u0000t\u020e\u0001\u0000\u0000\u0000v"+
-		"\u0212\u0001\u0000\u0000\u0000x\u0216\u0001\u0000\u0000\u0000z\u021a\u0001"+
-		"\u0000\u0000\u0000|\u021d\u0001\u0000\u0000\u0000~\u0221\u0001\u0000\u0000"+
-		"\u0000\u0080\u0226\u0001\u0000\u0000\u0000\u0082\u0228\u0001\u0000\u0000"+
-		"\u0000\u0084\u022d\u0001\u0000\u0000\u0000\u0086\u0232\u0001\u0000\u0000"+
-		"\u0000\u0088\u0237\u0001\u0000\u0000\u0000\u008a\u023b\u0001\u0000\u0000"+
-		"\u0000\u008c\u008e\u0003\u0002\u0001\u0000\u008d\u008c\u0001\u0000\u0000"+
-		"\u0000\u008e\u0091\u0001\u0000\u0000\u0000\u008f\u008d\u0001\u0000\u0000"+
-		"\u0000\u008f\u0090\u0001\u0000\u0000\u0000\u0090\u0093\u0001\u0000\u0000"+
-		"\u0000\u0091\u008f\u0001\u0000\u0000\u0000\u0092\u0094\u0003\f\u0006\u0000"+
-		"\u0093\u0092\u0001\u0000\u0000\u0000\u0093\u0094\u0001\u0000\u0000\u0000"+
-		"\u0094\u0095\u0001\u0000\u0000\u0000\u0095\u0096\u0003`0\u0000\u0096\u0097"+
-		"\u0005\r\u0000\u0000\u0097\u0098\u0005\u0001\u0000\u0000\u0098\u0099\u0005"+
-		"\u0000\u0000\u0001\u0099\u0001\u0001\u0000\u0000\u0000\u009a\u009b\u0005"+
-		"(\u0000\u0000\u009b\u009c\u0003\u0004\u0002\u0000\u009c\u009d\u0005\u0001"+
-		"\u0000\u0000\u009d\u0003\u0001\u0000\u0000\u0000\u009e\u009f\u0003\u0006"+
-		"\u0003\u0000\u009f\u00a0\u0005\u0002\u0000\u0000\u00a0\u00a2\u0001\u0000"+
-		"\u0000\u0000\u00a1\u009e\u0001\u0000\u0000\u0000\u00a2\u00a5\u0001\u0000"+
-		"\u0000\u0000\u00a3\u00a1\u0001\u0000\u0000\u0000\u00a3\u00a4\u0001\u0000"+
-		"\u0000\u0000\u00a4\u00a6\u0001\u0000\u0000\u0000\u00a5\u00a3\u0001\u0000"+
-		"\u0000\u0000\u00a6\u00a7\u0003\b\u0004\u0000\u00a7\u0005\u0001\u0000\u0000"+
-		"\u0000\u00a8\u00a9\u0005:\u0000\u0000\u00a9\u0007\u0001\u0000\u0000\u0000"+
-		"\u00aa\u00ab\u0005:\u0000\u0000\u00ab\u00ac\u0003\n\u0005\u0000\u00ac"+
-		"\t\u0001\u0000\u0000\u0000\u00ad\u00ae\u0007\u0000\u0000\u0000\u00ae\u000b"+
-		"\u0001\u0000\u0000\u0000\u00af\u00b0\u0005\u001e\u0000\u0000\u00b0\u00b1"+
-		"\u00052\u0000\u0000\u00b1\u00b2\u0003\u000e\u0007\u0000\u00b2\r\u0001"+
-		"\u0000\u0000\u0000\u00b3\u00b5\u0003\u0010\b\u0000\u00b4\u00b3\u0001\u0000"+
-		"\u0000\u0000\u00b5\u00b8\u0001\u0000\u0000\u0000\u00b6\u00b4\u0001\u0000"+
-		"\u0000\u0000\u00b6\u00b7\u0001\u0000\u0000\u0000\u00b7\u000f\u0001\u0000"+
-		"\u0000\u0000\u00b8\u00b6\u0001\u0000\u0000\u0000\u00b9\u00bd\u0003\u0012"+
-		"\t\u0000\u00ba\u00bd\u0003\"\u0011\u0000\u00bb\u00bd\u00034\u001a\u0000"+
-		"\u00bc\u00b9\u0001\u0000\u0000\u0000\u00bc\u00ba\u0001\u0000\u0000\u0000"+
-		"\u00bc\u00bb\u0001\u0000\u0000\u0000\u00bd\u0011\u0001\u0000\u0000\u0000"+
-		"\u00be\u00bf\u0003\u0014\n\u0000\u00bf\u00c0\u0005\u0001\u0000\u0000\u00c0"+
-		"\u00c8\u0001\u0000\u0000\u0000\u00c1\u00c2\u0003\u0016\u000b\u0000\u00c2"+
-		"\u00c3\u0005\u0001\u0000\u0000\u00c3\u00c8\u0001\u0000\u0000\u0000\u00c4"+
-		"\u00c5\u0003\u0018\f\u0000\u00c5\u00c6\u0005\u0001\u0000\u0000\u00c6\u00c8"+
-		"\u0001\u0000\u0000\u0000\u00c7\u00be\u0001\u0000\u0000\u0000\u00c7\u00c1"+
-		"\u0001\u0000\u0000\u0000\u00c7\u00c4\u0001\u0000\u0000\u0000\u00c8\u0013"+
-		"\u0001\u0000\u0000\u0000\u00c9\u00ca\u0005\u0012\u0000\u0000\u00ca\u00cb"+
-		"\u0005:\u0000\u0000\u00cb\u00cc\u0005\u0005\u0000\u0000\u00cc\u00cd\u0003"+
-		"\u001a\r\u0000\u00cd\u0015\u0001\u0000\u0000\u0000\u00ce\u00cf\u0005\u0013"+
-		"\u0000\u0000\u00cf\u00d0\u0005:\u0000\u0000\u00d0\u00d1\u0003:\u001d\u0000"+
-		"\u00d1\u00d2\u0005\u0005\u0000\u0000\u00d2\u00d3\u0003\u001a\r\u0000\u00d3"+
-		"\u0017\u0001\u0000\u0000\u0000\u00d4\u00d5\u0005\u0012\u0000\u0000\u00d5"+
-		"\u00d6\u0005:\u0000\u0000\u00d6\u00d7\u0005\u0005\u0000\u0000\u00d7\u00d8"+
-		"\u0003\u001e\u000f\u0000\u00d8\u0019\u0001\u0000\u0000\u0000\u00d9\u00dd"+
-		"\u0003\u001c\u000e\u0000\u00da\u00dd\u0003\u001e\u000f\u0000\u00db\u00dd"+
-		"\u0003 \u0010\u0000\u00dc\u00d9\u0001\u0000\u0000\u0000\u00dc\u00da\u0001"+
-		"\u0000\u0000\u0000\u00dc\u00db\u0001\u0000\u0000\u0000\u00dd\u001b\u0001"+
-		"\u0000\u0000\u0000\u00de\u00df\u0007\u0001\u0000\u0000\u00df\u001d\u0001"+
-		"\u0000\u0000\u0000\u00e0\u00e1\u0005:\u0000\u0000\u00e1\u001f\u0001\u0000"+
-		"\u0000\u0000\u00e2\u00e3\u0005:\u0000\u0000\u00e3!\u0001\u0000\u0000\u0000"+
-		"\u00e4\u00e5\u0003$\u0012\u0000\u00e5\u00e6\u0005\u0001\u0000\u0000\u00e6"+
-		"\u00f1\u0001\u0000\u0000\u0000\u00e7\u00e8\u0003&\u0013\u0000\u00e8\u00e9"+
-		"\u0005\u0001\u0000\u0000\u00e9\u00f1\u0001\u0000\u0000\u0000\u00ea\u00eb"+
-		"\u0003*\u0015\u0000\u00eb\u00ec\u0005\u0001\u0000\u0000\u00ec\u00f1\u0001"+
-		"\u0000\u0000\u0000\u00ed\u00ee\u00032\u0019\u0000\u00ee\u00ef\u0005\u0001"+
-		"\u0000\u0000\u00ef\u00f1\u0001\u0000\u0000\u0000\u00f0\u00e4\u0001\u0000"+
-		"\u0000\u0000\u00f0\u00e7\u0001\u0000\u0000\u0000\u00f0\u00ea\u0001\u0000"+
-		"\u0000\u0000\u00f0\u00ed\u0001\u0000\u0000\u0000\u00f1#\u0001\u0000\u0000"+
-		"\u0000\u00f2\u00f3\u0003>\u001f\u0000\u00f3\u00f4\u0003@ \u0000\u00f4"+
-		"\u00f7\u0001\u0000\u0000\u0000\u00f5\u00f7\u0003^/\u0000\u00f6\u00f2\u0001"+
-		"\u0000\u0000\u0000\u00f6\u00f5\u0001\u0000\u0000\u0000\u00f7%\u0001\u0000"+
-		"\u0000\u0000\u00f8\u00f9\u0003>\u001f\u0000\u00f9\u00fa\u0003(\u0014\u0000"+
-		"\u00fa\u0101\u0001\u0000\u0000\u0000\u00fb\u00fc\u0005:\u0000\u0000\u00fc"+
-		"\u00fd\u0003:\u001d\u0000\u00fd\u00fe\u00055\u0000\u0000\u00fe\u00ff\u0003"+
-		"@ \u0000\u00ff\u0101\u0001\u0000\u0000\u0000\u0100\u00f8\u0001\u0000\u0000"+
-		"\u0000\u0100\u00fb\u0001\u0000\u0000\u0000\u0101\'\u0001\u0000\u0000\u0000"+
-		"\u0102\u0103\u0005\u0006\u0000\u0000\u0103\u0108\u0003@ \u0000\u0104\u0105"+
-		"\u0005\u0007\u0000\u0000\u0105\u0107\u0003@ \u0000\u0106\u0104\u0001\u0000"+
-		"\u0000\u0000\u0107\u010a\u0001\u0000\u0000\u0000\u0108\u0106\u0001\u0000"+
-		"\u0000\u0000\u0108\u0109\u0001\u0000\u0000\u0000\u0109\u010b\u0001\u0000"+
-		"\u0000\u0000\u010a\u0108\u0001\u0000\u0000\u0000\u010b\u010c\u0005\b\u0000"+
-		"\u0000\u010c)\u0001\u0000\u0000\u0000\u010d\u010e\u0003>\u001f\u0000\u010e"+
-		"\u010f\u0003\u001e\u000f\u0000\u010f\u0115\u0001\u0000\u0000\u0000\u0110"+
-		"\u0111\u0003>\u001f\u0000\u0111\u0112\u0003,\u0016\u0000\u0112\u0115\u0001"+
-		"\u0000\u0000\u0000\u0113\u0115\u00030\u0018\u0000\u0114\u010d\u0001\u0000"+
-		"\u0000\u0000\u0114\u0110\u0001\u0000\u0000\u0000\u0114\u0113\u0001\u0000"+
-		"\u0000\u0000\u0115+\u0001\u0000\u0000\u0000\u0116\u0117\u0005\'\u0000"+
-		"\u0000\u0117\u0118\u0003\u001e\u000f\u0000\u0118\u011a\u0005\t\u0000\u0000"+
-		"\u0119\u011b\u0003.\u0017\u0000\u011a\u0119\u0001\u0000\u0000\u0000\u011a"+
-		"\u011b\u0001\u0000\u0000\u0000\u011b\u011c\u0001\u0000\u0000\u0000\u011c"+
-		"\u011d\u0005\n\u0000\u0000\u011d-\u0001\u0000\u0000\u0000\u011e\u0123"+
-		"\u0003@ \u0000\u011f\u0120\u0005\u0007\u0000\u0000\u0120\u0122\u0003@"+
-		" \u0000\u0121\u011f\u0001\u0000\u0000\u0000\u0122\u0125\u0001\u0000\u0000"+
-		"\u0000\u0123\u0121\u0001\u0000\u0000\u0000\u0123\u0124\u0001\u0000\u0000"+
-		"\u0000\u0124/\u0001\u0000\u0000\u0000\u0125\u0123\u0001\u0000\u0000\u0000"+
-		"\u0126\u0127\u0003Z-\u0000\u0127\u0128\u00055\u0000\u0000\u0128\u0129"+
-		"\u0003@ \u0000\u01291\u0001\u0000\u0000\u0000\u012a\u012b\u0005\u0012"+
-		"\u0000\u0000\u012b\u012c\u0005:\u0000\u0000\u012c\u012d\u0005\u0005\u0000"+
-		"\u0000\u012d\u012e\u0003 \u0010\u0000\u012e\u012f\u0003(\u0014\u0000\u012f"+
-		"3\u0001\u0000\u0000\u0000\u0130\u0131\u00036\u001b\u0000\u0131\u0132\u0005"+
-		"\u0001\u0000\u0000\u0132\u013a\u0001\u0000\u0000\u0000\u0133\u0134\u0003"+
-		"8\u001c\u0000\u0134\u0135\u0005\u0001\u0000\u0000\u0135\u013a\u0001\u0000"+
-		"\u0000\u0000\u0136\u0137\u0003<\u001e\u0000\u0137\u0138\u0005\u0001\u0000"+
-		"\u0000\u0138\u013a\u0001\u0000\u0000\u0000\u0139\u0130\u0001\u0000\u0000"+
-		"\u0000\u0139\u0133\u0001\u0000\u0000\u0000\u0139\u0136\u0001\u0000\u0000"+
-		"\u0000\u013a5\u0001\u0000\u0000\u0000\u013b\u013c\u0005\u0012\u0000\u0000"+
-		"\u013c\u013d\u0005:\u0000\u0000\u013d\u013e\u0005\u0005\u0000\u0000\u013e"+
-		"\u013f\u0003\u001c\u000e\u0000\u013f\u0140\u0003@ \u0000\u01407\u0001"+
-		"\u0000\u0000\u0000\u0141\u0142\u0005\u0013\u0000\u0000\u0142\u0143\u0005"+
-		":\u0000\u0000\u0143\u0144\u0003:\u001d\u0000\u0144\u0145\u0005\u0005\u0000"+
-		"\u0000\u0145\u0146\u0003\u001a\r\u0000\u0146\u0147\u0003(\u0014\u0000"+
-		"\u01479\u0001\u0000\u0000\u0000\u0148\u0149\u0005\u000b\u0000\u0000\u0149"+
-		"\u014a\u0003@ \u0000\u014a\u0151\u0005\f\u0000\u0000\u014b\u014c\u0005"+
-		"\u000b\u0000\u0000\u014c\u014d\u0003@ \u0000\u014d\u014e\u0005\f\u0000"+
-		"\u0000\u014e\u0150\u0001\u0000\u0000\u0000\u014f\u014b\u0001\u0000\u0000"+
-		"\u0000\u0150\u0153\u0001\u0000\u0000\u0000\u0151\u014f\u0001\u0000\u0000"+
-		"\u0000\u0151\u0152\u0001\u0000\u0000\u0000\u0152;\u0001\u0000\u0000\u0000"+
-		"\u0153\u0151\u0001\u0000\u0000\u0000\u0154\u0155\u0005\u0012\u0000\u0000"+
-		"\u0155\u0156\u0005:\u0000\u0000\u0156\u0157\u0005\u0005\u0000\u0000\u0157"+
-		"\u0158\u0003,\u0016\u0000\u0158=\u0001\u0000\u0000\u0000\u0159\u015a\u0005"+
-		":\u0000\u0000\u015a\u015b\u00055\u0000\u0000\u015b?\u0001\u0000\u0000"+
-		"\u0000\u015c\u015d\u0003B!\u0000\u015dA\u0001\u0000\u0000\u0000\u015e"+
-		"\u015f\u0006!\uffff\uffff\u0000\u015f\u0160\u0003D\"\u0000\u0160\u0169"+
-		"\u0001\u0000\u0000\u0000\u0161\u0162\n\u0003\u0000\u0000\u0162\u0163\u0005"+
-		"7\u0000\u0000\u0163\u0168\u0003B!\u0004\u0164\u0165\n\u0002\u0000\u0000"+
-		"\u0165\u0166\u00056\u0000\u0000\u0166\u0168\u0003B!\u0003\u0167\u0161"+
-		"\u0001\u0000\u0000\u0000\u0167\u0164\u0001\u0000\u0000\u0000\u0168\u016b"+
-		"\u0001\u0000\u0000\u0000\u0169\u0167\u0001\u0000\u0000\u0000\u0169\u016a"+
-		"\u0001\u0000\u0000\u0000\u016aC\u0001\u0000\u0000\u0000\u016b\u0169\u0001"+
-		"\u0000\u0000\u0000\u016c\u016d\u0006\"\uffff\uffff\u0000\u016d\u016e\u0003"+
-		"F#\u0000\u016e\u0183\u0001\u0000\u0000\u0000\u016f\u0170\n\u0007\u0000"+
-		"\u0000\u0170\u0171\u0005/\u0000\u0000\u0171\u0182\u0003F#\u0000\u0172"+
-		"\u0173\n\u0006\u0000\u0000\u0173\u0174\u00050\u0000\u0000\u0174\u0182"+
-		"\u0003F#\u0000\u0175\u0176\n\u0005\u0000\u0000\u0176\u0177\u00052\u0000"+
-		"\u0000\u0177\u0182\u0003F#\u0000\u0178\u0179\n\u0004\u0000\u0000\u0179"+
-		"\u017a\u00051\u0000\u0000\u017a\u0182\u0003F#\u0000\u017b\u017c\n\u0003"+
-		"\u0000\u0000\u017c\u017d\u00053\u0000\u0000\u017d\u0182\u0003F#\u0000"+
-		"\u017e\u017f\n\u0002\u0000\u0000\u017f\u0180\u00054\u0000\u0000\u0180"+
-		"\u0182\u0003F#\u0000\u0181\u016f\u0001\u0000\u0000\u0000\u0181\u0172\u0001"+
-		"\u0000\u0000\u0000\u0181\u0175\u0001\u0000\u0000\u0000\u0181\u0178\u0001"+
-		"\u0000\u0000\u0000\u0181\u017b\u0001\u0000\u0000\u0000\u0181\u017e\u0001"+
-		"\u0000\u0000\u0000\u0182\u0185\u0001\u0000\u0000\u0000\u0183\u0181\u0001"+
-		"\u0000\u0000\u0000\u0183\u0184\u0001\u0000\u0000\u0000\u0184E\u0001\u0000"+
-		"\u0000\u0000\u0185\u0183\u0001\u0000\u0000\u0000\u0186\u0187\u0006#\uffff"+
-		"\uffff\u0000\u0187\u0188\u0003H$\u0000\u0188\u018e\u0001\u0000\u0000\u0000"+
-		"\u0189\u018a\n\u0002\u0000\u0000\u018a\u018b\u0007\u0002\u0000\u0000\u018b"+
-		"\u018d\u0003H$\u0000\u018c\u0189\u0001\u0000\u0000\u0000\u018d\u0190\u0001"+
-		"\u0000\u0000\u0000\u018e\u018c\u0001\u0000\u0000\u0000\u018e\u018f\u0001"+
-		"\u0000\u0000\u0000\u018fG\u0001\u0000\u0000\u0000\u0190\u018e\u0001\u0000"+
-		"\u0000\u0000\u0191\u0192\u0006$\uffff\uffff\u0000\u0192\u0193\u0003J%"+
-		"\u0000\u0193\u0199\u0001\u0000\u0000\u0000\u0194\u0195\n\u0002\u0000\u0000"+
-		"\u0195\u0196\u0007\u0003\u0000\u0000\u0196\u0198\u0003J%\u0000\u0197\u0194"+
-		"\u0001\u0000\u0000\u0000\u0198\u019b\u0001\u0000\u0000\u0000\u0199\u0197"+
-		"\u0001\u0000\u0000\u0000\u0199\u019a\u0001\u0000\u0000\u0000\u019aI\u0001"+
-		"\u0000\u0000\u0000\u019b\u0199\u0001\u0000\u0000\u0000\u019c\u019d\u0005"+
-		"#\u0000\u0000\u019d\u01a6\u0003J%\u0000\u019e\u019f\u0005*\u0000\u0000"+
-		"\u019f\u01a6\u0003J%\u0000\u01a0\u01a1\u0005\t\u0000\u0000\u01a1\u01a2"+
-		"\u0003@ \u0000\u01a2\u01a3\u0005\n\u0000\u0000\u01a3\u01a6\u0001\u0000"+
-		"\u0000\u0000\u01a4\u01a6\u0003L&\u0000\u01a5\u019c\u0001\u0000\u0000\u0000"+
-		"\u01a5\u019e\u0001\u0000\u0000\u0000\u01a5\u01a0\u0001\u0000\u0000\u0000"+
-		"\u01a5\u01a4\u0001\u0000\u0000\u0000\u01a6K\u0001\u0000\u0000\u0000\u01a7"+
-		"\u01aa\u0003N\'\u0000\u01a8\u01aa\u0003P(\u0000\u01a9\u01a7\u0001\u0000"+
-		"\u0000\u0000\u01a9\u01a8\u0001\u0000\u0000\u0000\u01aaM\u0001\u0000\u0000"+
-		"\u0000\u01ab\u01ac\u0007\u0004\u0000\u0000\u01acO\u0001\u0000\u0000\u0000"+
-		"\u01ad\u01b3\u0003R)\u0000\u01ae\u01b3\u0003T*\u0000\u01af\u01b3\u0003"+
-		"V+\u0000\u01b0\u01b3\u0003X,\u0000\u01b1\u01b3\u0003Z-\u0000\u01b2\u01ad"+
-		"\u0001\u0000\u0000\u0000\u01b2\u01ae\u0001\u0000\u0000\u0000\u01b2\u01af"+
-		"\u0001\u0000\u0000\u0000\u01b2\u01b0\u0001\u0000\u0000\u0000\u01b2\u01b1"+
-		"\u0001\u0000\u0000\u0000\u01b3Q\u0001\u0000\u0000\u0000\u01b4\u01b5\u0005"+
-		":\u0000\u0000\u01b5S\u0001\u0000\u0000\u0000\u01b6\u01b7\u0005:\u0000"+
-		"\u0000\u01b7\u01b8\u0005\u000b\u0000\u0000\u01b8\u01b9\u0003@ \u0000\u01b9"+
-		"\u01ba\u0005\f\u0000\u0000\u01baU\u0001\u0000\u0000\u0000\u01bb\u01bc"+
-		"\u0003(\u0014\u0000\u01bcW\u0001\u0000\u0000\u0000\u01bd\u01be\u0003,"+
-		"\u0016\u0000\u01beY\u0001\u0000\u0000\u0000\u01bf\u01c1\u0005:\u0000\u0000"+
-		"\u01c0\u01c2\u0003\\.\u0000\u01c1\u01c0\u0001\u0000\u0000\u0000\u01c2"+
-		"\u01c3\u0001\u0000\u0000\u0000\u01c3\u01c1\u0001\u0000\u0000\u0000\u01c3"+
-		"\u01c4\u0001\u0000\u0000\u0000\u01c4[\u0001\u0000\u0000\u0000\u01c5\u01c6"+
-		"\u0005\u0002\u0000\u0000\u01c6\u01d0\u0005:\u0000\u0000\u01c7\u01c8\u0005"+
-		"\u0002\u0000\u0000\u01c8\u01c9\u0005:\u0000\u0000\u01c9\u01cb\u0005\t"+
-		"\u0000\u0000\u01ca\u01cc\u0003.\u0017\u0000\u01cb\u01ca\u0001\u0000\u0000"+
-		"\u0000\u01cb\u01cc\u0001\u0000\u0000\u0000\u01cc\u01cd\u0001\u0000\u0000"+
-		"\u0000\u01cd\u01d0\u0005\n\u0000\u0000\u01ce\u01d0\u0003:\u001d\u0000"+
-		"\u01cf\u01c5\u0001\u0000\u0000\u0000\u01cf\u01c7\u0001\u0000\u0000\u0000"+
-		"\u01cf\u01ce\u0001\u0000\u0000\u0000\u01d0]\u0001\u0000\u0000\u0000\u01d1"+
-		"\u01d2\u0005:\u0000\u0000\u01d2\u01d6\u00058\u0000\u0000\u01d3\u01d4\u0005"+
-		":\u0000\u0000\u01d4\u01d6\u00059\u0000\u0000\u01d5\u01d1\u0001\u0000\u0000"+
-		"\u0000\u01d5\u01d3\u0001\u0000\u0000\u0000\u01d6_\u0001\u0000\u0000\u0000"+
-		"\u01d7\u01d8\u0005 \u0000\u0000\u01d8\u01d9\u00052\u0000\u0000\u01d9\u01da"+
-		"\u0003b1\u0000\u01daa\u0001\u0000\u0000\u0000\u01db\u01dd\u0003d2\u0000"+
-		"\u01dc\u01db\u0001\u0000\u0000\u0000\u01dd\u01e0\u0001\u0000\u0000\u0000"+
-		"\u01de\u01dc\u0001\u0000\u0000\u0000\u01de\u01df\u0001\u0000\u0000\u0000"+
-		"\u01dfc\u0001\u0000\u0000\u0000\u01e0\u01de\u0001\u0000\u0000\u0000\u01e1"+
-		"\u01e4\u0003f3\u0000\u01e2\u01e4\u0003p8\u0000\u01e3\u01e1\u0001\u0000"+
-		"\u0000\u0000\u01e3\u01e2\u0001\u0000\u0000\u0000\u01e4e\u0001\u0000\u0000"+
-		"\u0000\u01e5\u01e6\u0003h4\u0000\u01e6\u01e7\u0005\u0001\u0000\u0000\u01e7"+
-		"\u01ec\u0001\u0000\u0000\u0000\u01e8\u01e9\u0003n7\u0000\u01e9\u01ea\u0005"+
-		"\u0001\u0000\u0000\u01ea\u01ec\u0001\u0000\u0000\u0000\u01eb\u01e5\u0001"+
-		"\u0000\u0000\u0000\u01eb\u01e8\u0001\u0000\u0000\u0000\u01ecg\u0001\u0000"+
-		"\u0000\u0000\u01ed\u01f0\u0003j5\u0000\u01ee\u01f0\u0003l6\u0000\u01ef"+
-		"\u01ed\u0001\u0000\u0000\u0000\u01ef\u01ee\u0001\u0000\u0000\u0000\u01f0"+
-		"i\u0001\u0000\u0000\u0000\u01f1\u01f2\u0005-\u0000\u0000\u01f2k\u0001"+
-		"\u0000\u0000\u0000\u01f3\u01f4\u0005:\u0000\u0000\u01f4\u01f5\u0005-\u0000"+
-		"\u0000\u01f5m\u0001\u0000\u0000\u0000\u01f6\u01f7\u0005.\u0000\u0000\u01f7"+
-		"\u01f9\u0007\u0005\u0000\u0000\u01f8\u01f6\u0001\u0000\u0000\u0000\u01f9"+
-		"\u01fa\u0001\u0000\u0000\u0000\u01fa\u01f8\u0001\u0000\u0000\u0000\u01fa"+
-		"\u01fb\u0001\u0000\u0000\u0000\u01fbo\u0001\u0000\u0000\u0000\u01fc\u0200"+
-		"\u0003r9\u0000\u01fd\u0200\u0003~?\u0000\u01fe\u0200\u0003\u0080@\u0000"+
-		"\u01ff\u01fc\u0001\u0000\u0000\u0000\u01ff\u01fd\u0001\u0000\u0000\u0000"+
-		"\u01ff\u01fe\u0001\u0000\u0000\u0000\u0200q\u0001\u0000\u0000\u0000\u0201"+
-		"\u0205\u0003t:\u0000\u0202\u0204\u0003x<\u0000\u0203\u0202\u0001\u0000"+
-		"\u0000\u0000\u0204\u0207\u0001\u0000\u0000\u0000\u0205\u0203\u0001\u0000"+
-		"\u0000\u0000\u0205\u0206\u0001\u0000\u0000\u0000\u0206\u0209\u0001\u0000"+
-		"\u0000\u0000\u0207\u0205\u0001\u0000\u0000\u0000\u0208\u020a\u0003z=\u0000"+
-		"\u0209\u0208\u0001\u0000\u0000\u0000\u0209\u020a\u0001\u0000\u0000\u0000"+
-		"\u020a\u020b\u0001\u0000\u0000\u0000\u020b\u020c\u0005\u0018\u0000\u0000"+
-		"\u020c\u020d\u0005\u0001\u0000\u0000\u020ds\u0001\u0000\u0000\u0000\u020e"+
-		"\u020f\u0005\u0017\u0000\u0000\u020f\u0210\u0003v;\u0000\u0210\u0211\u0003"+
-		"|>\u0000\u0211u\u0001\u0000\u0000\u0000\u0212\u0213\u0005\t\u0000\u0000"+
-		"\u0213\u0214\u0003@ \u0000\u0214\u0215\u0005\n\u0000\u0000\u0215w\u0001"+
-		"\u0000\u0000\u0000\u0216\u0217\u0005\u0019\u0000\u0000\u0217\u0218\u0003"+
-		"v;\u0000\u0218\u0219\u0003|>\u0000\u0219y\u0001\u0000\u0000\u0000\u021a"+
-		"\u021b\u0005\u0019\u0000\u0000\u021b\u021c\u0003|>\u0000\u021c{\u0001"+
-		"\u0000\u0000\u0000\u021d\u021e\u0005\u0006\u0000\u0000\u021e\u021f\u0003"+
-		"b1\u0000\u021f\u0220\u0005\b\u0000\u0000\u0220}\u0001\u0000\u0000\u0000"+
-		"\u0221\u0222\u0003\"\u0011\u0000\u0222\u007f\u0001\u0000\u0000\u0000\u0223"+
-		"\u0227\u0003\u0082A\u0000\u0224\u0227\u0003\u0086C\u0000\u0225\u0227\u0003"+
-		"\u0088D\u0000\u0226\u0223\u0001\u0000\u0000\u0000\u0226\u0224\u0001\u0000"+
-		"\u0000\u0000\u0226\u0225\u0001\u0000\u0000\u0000\u0227\u0081\u0001\u0000"+
-		"\u0000\u0000\u0228\u0229\u0003\u0084B\u0000\u0229\u022a\u0003|>\u0000"+
-		"\u022a\u022b\u0005\u0018\u0000\u0000\u022b\u022c\u0005\u0001\u0000\u0000"+
-		"\u022c\u0083\u0001\u0000\u0000\u0000\u022d\u022e\u0005\u001a\u0000\u0000"+
-		"\u022e\u022f\u0005\t\u0000\u0000\u022f\u0230\u0003@ \u0000\u0230\u0231"+
-		"\u0005\n\u0000\u0000\u0231\u0085\u0001\u0000\u0000\u0000\u0232\u0233\u0005"+
-		"\u001b\u0000\u0000\u0233\u0234\u0003|>\u0000\u0234\u0235\u0003\u0084B"+
-		"\u0000\u0235\u0236\u0005\u0001\u0000\u0000\u0236\u0087\u0001\u0000\u0000"+
-		"\u0000\u0237\u0238\u0005\u001c\u0000\u0000\u0238\u0239\u0003\u008aE\u0000"+
-		"\u0239\u023a\u0003|>\u0000\u023a\u0089\u0001\u0000\u0000\u0000\u023b\u023e"+
-		"\u0005\t\u0000\u0000\u023c\u023f\u0003$\u0012\u0000\u023d\u023f\u0003"+
-		"6\u001b\u0000\u023e\u023c\u0001\u0000\u0000\u0000\u023e\u023d\u0001\u0000"+
-		"\u0000\u0000\u023f\u0240\u0001\u0000\u0000\u0000\u0240\u0241\u0005\u0001"+
-		"\u0000\u0000\u0241\u0242\u0003@ \u0000\u0242\u0243\u0005\u0001\u0000\u0000"+
-		"\u0243\u0244\u0003^/\u0000\u0244\u0245\u0005\n\u0000\u0000\u0245\u008b"+
-		"\u0001\u0000\u0000\u0000\'\u008f\u0093\u00a3\u00b6\u00bc\u00c7\u00dc\u00f0"+
-		"\u00f6\u0100\u0108\u0114\u011a\u0123\u0139\u0151\u0167\u0169\u0181\u0183"+
-		"\u018e\u0199\u01a5\u01a9\u01b2\u01c3\u01cb\u01cf\u01d5\u01de\u01e3\u01eb"+
-		"\u01ef\u01fa\u01ff\u0205\u0209\u0226\u023e";
+		"\u0011\u0001\u0011\u0003\u0011\u00f7\b\u0011\u0001\u0012\u0001\u0012\u0001"+
+		"\u0012\u0001\u0012\u0003\u0012\u00fd\b\u0012\u0001\u0013\u0001\u0013\u0001"+
+		"\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0003"+
+		"\u0013\u0107\b\u0013\u0001\u0014\u0001\u0014\u0001\u0014\u0001\u0014\u0005"+
+		"\u0014\u010d\b\u0014\n\u0014\f\u0014\u0110\t\u0014\u0001\u0014\u0001\u0014"+
+		"\u0001\u0015\u0001\u0015\u0001\u0015\u0001\u0015\u0001\u0015\u0001\u0015"+
+		"\u0001\u0015\u0003\u0015\u011b\b\u0015\u0001\u0016\u0001\u0016\u0001\u0016"+
+		"\u0001\u0016\u0003\u0016\u0121\b\u0016\u0001\u0016\u0001\u0016\u0001\u0016"+
+		"\u0001\u0016\u0001\u0017\u0001\u0017\u0003\u0017\u0129\b\u0017\u0001\u0017"+
+		"\u0001\u0017\u0001\u0017\u0003\u0017\u012e\b\u0017\u0005\u0017\u0130\b"+
+		"\u0017\n\u0017\f\u0017\u0133\t\u0017\u0001\u0018\u0001\u0018\u0001\u0018"+
+		"\u0001\u0018\u0003\u0018\u0139\b\u0018\u0001\u0018\u0001\u0018\u0001\u0019"+
+		"\u0001\u0019\u0001\u0019\u0001\u0019\u0001\u001a\u0001\u001a\u0001\u001a"+
+		"\u0001\u001a\u0001\u001a\u0001\u001a\u0001\u001b\u0001\u001b\u0001\u001b"+
+		"\u0001\u001b\u0001\u001b\u0001\u001b\u0001\u001b\u0001\u001b\u0001\u001b"+
+		"\u0003\u001b\u0150\b\u001b\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c"+
+		"\u0001\u001c\u0001\u001c\u0001\u001d\u0001\u001d\u0001\u001d\u0001\u001d"+
+		"\u0001\u001d\u0001\u001d\u0001\u001d\u0001\u001e\u0001\u001e\u0001\u001e"+
+		"\u0001\u001e\u0001\u001e\u0001\u001e\u0001\u001e\u0005\u001e\u0166\b\u001e"+
+		"\n\u001e\f\u001e\u0169\t\u001e\u0001\u001f\u0001\u001f\u0001\u001f\u0001"+
+		"\u001f\u0001\u001f\u0001 \u0001 \u0001 \u0001!\u0001!\u0001\"\u0001\""+
+		"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0005\"\u017e"+
+		"\b\"\n\"\f\"\u0181\t\"\u0001#\u0001#\u0001#\u0001#\u0001#\u0001#\u0001"+
+		"#\u0001#\u0001#\u0001#\u0001#\u0001#\u0001#\u0001#\u0001#\u0001#\u0001"+
+		"#\u0001#\u0001#\u0001#\u0001#\u0005#\u0198\b#\n#\f#\u019b\t#\u0001$\u0001"+
+		"$\u0001$\u0001$\u0001$\u0001$\u0005$\u01a3\b$\n$\f$\u01a6\t$\u0001%\u0001"+
+		"%\u0001%\u0001%\u0001%\u0001%\u0005%\u01ae\b%\n%\f%\u01b1\t%\u0001&\u0001"+
+		"&\u0001&\u0001&\u0001&\u0001&\u0001&\u0001&\u0001&\u0003&\u01bc\b&\u0001"+
+		"\'\u0001\'\u0003\'\u01c0\b\'\u0001(\u0001(\u0001)\u0001)\u0001)\u0001"+
+		")\u0001)\u0003)\u01c9\b)\u0001*\u0001*\u0001+\u0001+\u0001+\u0001+\u0001"+
+		"+\u0001,\u0001,\u0001-\u0001-\u0001.\u0001.\u0004.\u01d8\b.\u000b.\f."+
+		"\u01d9\u0001/\u0001/\u0001/\u0001/\u0001/\u0001/\u0003/\u01e2\b/\u0001"+
+		"/\u0001/\u0003/\u01e6\b/\u00010\u00010\u00010\u00010\u00030\u01ec\b0\u0001"+
+		"1\u00011\u00011\u00011\u00012\u00052\u01f3\b2\n2\f2\u01f6\t2\u00013\u0001"+
+		"3\u00033\u01fa\b3\u00014\u00014\u00014\u00014\u00014\u00014\u00034\u0202"+
+		"\b4\u00015\u00015\u00035\u0206\b5\u00016\u00016\u00017\u00017\u00017\u0001"+
+		"8\u00018\u00018\u00018\u00038\u0211\b8\u00048\u0213\b8\u000b8\f8\u0214"+
+		"\u00019\u00019\u00019\u00019\u00039\u021b\b9\u0001:\u0001:\u0005:\u021f"+
+		"\b:\n:\f:\u0222\t:\u0001:\u0003:\u0225\b:\u0001;\u0001;\u0001;\u0001;"+
+		"\u0001<\u0001<\u0001<\u0001<\u0001=\u0001=\u0001=\u0001=\u0001>\u0001"+
+		">\u0001>\u0001?\u0001?\u0001?\u0001?\u0001@\u0001@\u0001A\u0001A\u0001"+
+		"A\u0003A\u023f\bA\u0001B\u0001B\u0001B\u0001C\u0001C\u0001C\u0001C\u0001"+
+		"C\u0001D\u0001D\u0001D\u0001D\u0001D\u0001E\u0001E\u0001E\u0001E\u0001"+
+		"F\u0001F\u0001F\u0003F\u0255\bF\u0001F\u0001F\u0001F\u0001F\u0001F\u0001"+
+		"F\u0001G\u0001G\u0001G\u0001H\u0001H\u0001H\u0001H\u0001H\u0001H\u0003"+
+		"H\u0266\bH\u0001H\u0000\u0004DFHJI\u0000\u0002\u0004\u0006\b\n\f\u000e"+
+		"\u0010\u0012\u0014\u0016\u0018\u001a\u001c\u001e \"$&(*,.02468:<>@BDF"+
+		"HJLNPRTVXZ\\^`bdfhjlnprtvxz|~\u0080\u0082\u0084\u0086\u0088\u008a\u008c"+
+		"\u008e\u0090\u0000\u0005\u0001\u0000\u0003\u0004\u0002\u0000\u000e\u0011"+
+		"\u001f\u001f\u0001\u0000$%\u0001\u0000&\'\u0002\u0000\u0014\u001569\u025f"+
+		"\u0000\u0095\u0001\u0000\u0000\u0000\u0002\u00a0\u0001\u0000\u0000\u0000"+
+		"\u0004\u00a9\u0001\u0000\u0000\u0000\u0006\u00ae\u0001\u0000\u0000\u0000"+
+		"\b\u00b0\u0001\u0000\u0000\u0000\n\u00b3\u0001\u0000\u0000\u0000\f\u00b5"+
+		"\u0001\u0000\u0000\u0000\u000e\u00bc\u0001\u0000\u0000\u0000\u0010\u00c2"+
+		"\u0001\u0000\u0000\u0000\u0012\u00cd\u0001\u0000\u0000\u0000\u0014\u00cf"+
+		"\u0001\u0000\u0000\u0000\u0016\u00d4\u0001\u0000\u0000\u0000\u0018\u00da"+
+		"\u0001\u0000\u0000\u0000\u001a\u00e2\u0001\u0000\u0000\u0000\u001c\u00e4"+
+		"\u0001\u0000\u0000\u0000\u001e\u00e6\u0001\u0000\u0000\u0000 \u00e8\u0001"+
+		"\u0000\u0000\u0000\"\u00f6\u0001\u0000\u0000\u0000$\u00fc\u0001\u0000"+
+		"\u0000\u0000&\u0106\u0001\u0000\u0000\u0000(\u0108\u0001\u0000\u0000\u0000"+
+		"*\u011a\u0001\u0000\u0000\u0000,\u011c\u0001\u0000\u0000\u0000.\u0128"+
+		"\u0001\u0000\u0000\u00000\u0134\u0001\u0000\u0000\u00002\u013c\u0001\u0000"+
+		"\u0000\u00004\u0140\u0001\u0000\u0000\u00006\u014f\u0001\u0000\u0000\u0000"+
+		"8\u0151\u0001\u0000\u0000\u0000:\u0157\u0001\u0000\u0000\u0000<\u015e"+
+		"\u0001\u0000\u0000\u0000>\u016a\u0001\u0000\u0000\u0000@\u016f\u0001\u0000"+
+		"\u0000\u0000B\u0172\u0001\u0000\u0000\u0000D\u0174\u0001\u0000\u0000\u0000"+
+		"F\u0182\u0001\u0000\u0000\u0000H\u019c\u0001\u0000\u0000\u0000J\u01a7"+
+		"\u0001\u0000\u0000\u0000L\u01bb\u0001\u0000\u0000\u0000N\u01bf\u0001\u0000"+
+		"\u0000\u0000P\u01c1\u0001\u0000\u0000\u0000R\u01c8\u0001\u0000\u0000\u0000"+
+		"T\u01ca\u0001\u0000\u0000\u0000V\u01cc\u0001\u0000\u0000\u0000X\u01d1"+
+		"\u0001\u0000\u0000\u0000Z\u01d3\u0001\u0000\u0000\u0000\\\u01d5\u0001"+
+		"\u0000\u0000\u0000^\u01e5\u0001\u0000\u0000\u0000`\u01eb\u0001\u0000\u0000"+
+		"\u0000b\u01ed\u0001\u0000\u0000\u0000d\u01f4\u0001\u0000\u0000\u0000f"+
+		"\u01f9\u0001\u0000\u0000\u0000h\u0201\u0001\u0000\u0000\u0000j\u0205\u0001"+
+		"\u0000\u0000\u0000l\u0207\u0001\u0000\u0000\u0000n\u0209\u0001\u0000\u0000"+
+		"\u0000p\u0212\u0001\u0000\u0000\u0000r\u021a\u0001\u0000\u0000\u0000t"+
+		"\u021c\u0001\u0000\u0000\u0000v\u0226\u0001\u0000\u0000\u0000x\u022a\u0001"+
+		"\u0000\u0000\u0000z\u022e\u0001\u0000\u0000\u0000|\u0232\u0001\u0000\u0000"+
+		"\u0000~\u0235\u0001\u0000\u0000\u0000\u0080\u0239\u0001\u0000\u0000\u0000"+
+		"\u0082\u023e\u0001\u0000\u0000\u0000\u0084\u0240\u0001\u0000\u0000\u0000"+
+		"\u0086\u0243\u0001\u0000\u0000\u0000\u0088\u0248\u0001\u0000\u0000\u0000"+
+		"\u008a\u024d\u0001\u0000\u0000\u0000\u008c\u0251\u0001\u0000\u0000\u0000"+
+		"\u008e\u025c\u0001\u0000\u0000\u0000\u0090\u0265\u0001\u0000\u0000\u0000"+
+		"\u0092\u0094\u0003\u0002\u0001\u0000\u0093\u0092\u0001\u0000\u0000\u0000"+
+		"\u0094\u0097\u0001\u0000\u0000\u0000\u0095\u0093\u0001\u0000\u0000\u0000"+
+		"\u0095\u0096\u0001\u0000\u0000\u0000\u0096\u0099\u0001\u0000\u0000\u0000"+
+		"\u0097\u0095\u0001\u0000\u0000\u0000\u0098\u009a\u0003\f\u0006\u0000\u0099"+
+		"\u0098\u0001\u0000\u0000\u0000\u0099\u009a\u0001\u0000\u0000\u0000\u009a"+
+		"\u009b\u0001\u0000\u0000\u0000\u009b\u009c\u0003b1\u0000\u009c\u009d\u0005"+
+		"\r\u0000\u0000\u009d\u009e\u0005\u0001\u0000\u0000\u009e\u009f\u0005\u0000"+
+		"\u0000\u0001\u009f\u0001\u0001\u0000\u0000\u0000\u00a0\u00a1\u0005#\u0000"+
+		"\u0000\u00a1\u00a2\u0003\u0004\u0002\u0000\u00a2\u00a3\u0005\u0001\u0000"+
+		"\u0000\u00a3\u0003\u0001\u0000\u0000\u0000\u00a4\u00a5\u0003\u0006\u0003"+
+		"\u0000\u00a5\u00a6\u0005\u0002\u0000\u0000\u00a6\u00a8\u0001\u0000\u0000"+
+		"\u0000\u00a7\u00a4\u0001\u0000\u0000\u0000\u00a8\u00ab\u0001\u0000\u0000"+
+		"\u0000\u00a9\u00a7\u0001\u0000\u0000\u0000\u00a9\u00aa\u0001\u0000\u0000"+
+		"\u0000\u00aa\u00ac\u0001\u0000\u0000\u0000\u00ab\u00a9\u0001\u0000\u0000"+
+		"\u0000\u00ac\u00ad\u0003\b\u0004\u0000\u00ad\u0005\u0001\u0000\u0000\u0000"+
+		"\u00ae\u00af\u00055\u0000\u0000\u00af\u0007\u0001\u0000\u0000\u0000\u00b0"+
+		"\u00b1\u00055\u0000\u0000\u00b1\u00b2\u0003\n\u0005\u0000\u00b2\t\u0001"+
+		"\u0000\u0000\u0000\u00b3\u00b4\u0007\u0000\u0000\u0000\u00b4\u000b\u0001"+
+		"\u0000\u0000\u0000\u00b5\u00b6\u0005\u001c\u0000\u0000\u00b6\u00b7\u0005"+
+		"-\u0000\u0000\u00b7\u00b8\u0003\u000e\u0007\u0000\u00b8\r\u0001\u0000"+
+		"\u0000\u0000\u00b9\u00bb\u0003\u0010\b\u0000\u00ba\u00b9\u0001\u0000\u0000"+
+		"\u0000\u00bb\u00be\u0001\u0000\u0000\u0000\u00bc\u00ba\u0001\u0000\u0000"+
+		"\u0000\u00bc\u00bd\u0001\u0000\u0000\u0000\u00bd\u000f\u0001\u0000\u0000"+
+		"\u0000\u00be\u00bc\u0001\u0000\u0000\u0000\u00bf\u00c3\u0003\u0012\t\u0000"+
+		"\u00c0\u00c3\u0003\"\u0011\u0000\u00c1\u00c3\u00036\u001b\u0000\u00c2"+
+		"\u00bf\u0001\u0000\u0000\u0000\u00c2\u00c0\u0001\u0000\u0000\u0000\u00c2"+
+		"\u00c1\u0001\u0000\u0000\u0000\u00c3\u0011\u0001\u0000\u0000\u0000\u00c4"+
+		"\u00c5\u0003\u0014\n\u0000\u00c5\u00c6\u0005\u0001\u0000\u0000\u00c6\u00ce"+
+		"\u0001\u0000\u0000\u0000\u00c7\u00c8\u0003\u0016\u000b\u0000\u00c8\u00c9"+
+		"\u0005\u0001\u0000\u0000\u00c9\u00ce\u0001\u0000\u0000\u0000\u00ca\u00cb"+
+		"\u0003\u0018\f\u0000\u00cb\u00cc\u0005\u0001\u0000\u0000\u00cc\u00ce\u0001"+
+		"\u0000\u0000\u0000\u00cd\u00c4\u0001\u0000\u0000\u0000\u00cd\u00c7\u0001"+
+		"\u0000\u0000\u0000\u00cd\u00ca\u0001\u0000\u0000\u0000\u00ce\u0013\u0001"+
+		"\u0000\u0000\u0000\u00cf\u00d0\u0005\u0012\u0000\u0000\u00d0\u00d1\u0005"+
+		"5\u0000\u0000\u00d1\u00d2\u0005\u0005\u0000\u0000\u00d2\u00d3\u0003\u001a"+
+		"\r\u0000\u00d3\u0015\u0001\u0000\u0000\u0000\u00d4\u00d5\u0005\u0013\u0000"+
+		"\u0000\u00d5\u00d6\u00055\u0000\u0000\u00d6\u00d7\u0003<\u001e\u0000\u00d7"+
+		"\u00d8\u0005\u0005\u0000\u0000\u00d8\u00d9\u0003\u001a\r\u0000\u00d9\u0017"+
+		"\u0001\u0000\u0000\u0000\u00da\u00db\u0005\u0012\u0000\u0000\u00db\u00dc"+
+		"\u00055\u0000\u0000\u00dc\u00dd\u0005\u0005\u0000\u0000\u00dd\u00de\u0003"+
+		"\u001e\u000f\u0000\u00de\u0019\u0001\u0000\u0000\u0000\u00df\u00e3\u0003"+
+		"\u001c\u000e\u0000\u00e0\u00e3\u0003\u001e\u000f\u0000\u00e1\u00e3\u0003"+
+		" \u0010\u0000\u00e2\u00df\u0001\u0000\u0000\u0000\u00e2\u00e0\u0001\u0000"+
+		"\u0000\u0000\u00e2\u00e1\u0001\u0000\u0000\u0000\u00e3\u001b\u0001\u0000"+
+		"\u0000\u0000\u00e4\u00e5\u0007\u0001\u0000\u0000\u00e5\u001d\u0001\u0000"+
+		"\u0000\u0000\u00e6\u00e7\u00055\u0000\u0000\u00e7\u001f\u0001\u0000\u0000"+
+		"\u0000\u00e8\u00e9\u00055\u0000\u0000\u00e9!\u0001\u0000\u0000\u0000\u00ea"+
+		"\u00eb\u0003$\u0012\u0000\u00eb\u00ec\u0005\u0001\u0000\u0000\u00ec\u00f7"+
+		"\u0001\u0000\u0000\u0000\u00ed\u00ee\u0003&\u0013\u0000\u00ee\u00ef\u0005"+
+		"\u0001\u0000\u0000\u00ef\u00f7\u0001\u0000\u0000\u0000\u00f0\u00f1\u0003"+
+		"*\u0015\u0000\u00f1\u00f2\u0005\u0001\u0000\u0000\u00f2\u00f7\u0001\u0000"+
+		"\u0000\u0000\u00f3\u00f4\u00034\u001a\u0000\u00f4\u00f5\u0005\u0001\u0000"+
+		"\u0000\u00f5\u00f7\u0001\u0000\u0000\u0000\u00f6\u00ea\u0001\u0000\u0000"+
+		"\u0000\u00f6\u00ed\u0001\u0000\u0000\u0000\u00f6\u00f0\u0001\u0000\u0000"+
+		"\u0000\u00f6\u00f3\u0001\u0000\u0000\u0000\u00f7#\u0001\u0000\u0000\u0000"+
+		"\u00f8\u00f9\u0003@ \u0000\u00f9\u00fa\u0003B!\u0000\u00fa\u00fd\u0001"+
+		"\u0000\u0000\u0000\u00fb\u00fd\u0003`0\u0000\u00fc\u00f8\u0001\u0000\u0000"+
+		"\u0000\u00fc\u00fb\u0001\u0000\u0000\u0000\u00fd%\u0001\u0000\u0000\u0000"+
+		"\u00fe\u00ff\u0003@ \u0000\u00ff\u0100\u0003(\u0014\u0000\u0100\u0107"+
+		"\u0001\u0000\u0000\u0000\u0101\u0102\u00055\u0000\u0000\u0102\u0103\u0003"+
+		"<\u001e\u0000\u0103\u0104\u00050\u0000\u0000\u0104\u0105\u0003B!\u0000"+
+		"\u0105\u0107\u0001\u0000\u0000\u0000\u0106\u00fe\u0001\u0000\u0000\u0000"+
+		"\u0106\u0101\u0001\u0000\u0000\u0000\u0107\'\u0001\u0000\u0000\u0000\u0108"+
+		"\u0109\u0005\u0006\u0000\u0000\u0109\u010e\u0003B!\u0000\u010a\u010b\u0005"+
+		"\u0007\u0000\u0000\u010b\u010d\u0003B!\u0000\u010c\u010a\u0001\u0000\u0000"+
+		"\u0000\u010d\u0110\u0001\u0000\u0000\u0000\u010e\u010c\u0001\u0000\u0000"+
+		"\u0000\u010e\u010f\u0001\u0000\u0000\u0000\u010f\u0111\u0001\u0000\u0000"+
+		"\u0000\u0110\u010e\u0001\u0000\u0000\u0000\u0111\u0112\u0005\b\u0000\u0000"+
+		"\u0112)\u0001\u0000\u0000\u0000\u0113\u0114\u0003@ \u0000\u0114\u0115"+
+		"\u0003\u001e\u000f\u0000\u0115\u011b\u0001\u0000\u0000\u0000\u0116\u0117"+
+		"\u0003@ \u0000\u0117\u0118\u0003,\u0016\u0000\u0118\u011b\u0001\u0000"+
+		"\u0000\u0000\u0119\u011b\u00032\u0019\u0000\u011a\u0113\u0001\u0000\u0000"+
+		"\u0000\u011a\u0116\u0001\u0000\u0000\u0000\u011a\u0119\u0001\u0000\u0000"+
+		"\u0000\u011b+\u0001\u0000\u0000\u0000\u011c\u011d\u0005\"\u0000\u0000"+
+		"\u011d\u011e\u0003\u001e\u000f\u0000\u011e\u0120\u0005\t\u0000\u0000\u011f"+
+		"\u0121\u0003.\u0017\u0000\u0120\u011f\u0001\u0000\u0000\u0000\u0120\u0121"+
+		"\u0001\u0000\u0000\u0000\u0121\u0122\u0001\u0000\u0000\u0000\u0122\u0123"+
+		"\u0005\n\u0000\u0000\u0123\u0124\u0005\u0005\u0000\u0000\u0124\u0125\u0003"+
+		"\u001e\u000f\u0000\u0125-\u0001\u0000\u0000\u0000\u0126\u0129\u0003B!"+
+		"\u0000\u0127\u0129\u00030\u0018\u0000\u0128\u0126\u0001\u0000\u0000\u0000"+
+		"\u0128\u0127\u0001\u0000\u0000\u0000\u0129\u0131\u0001\u0000\u0000\u0000"+
+		"\u012a\u012d\u0005\u0007\u0000\u0000\u012b\u012e\u0003B!\u0000\u012c\u012e"+
+		"\u00030\u0018\u0000\u012d\u012b\u0001\u0000\u0000\u0000\u012d\u012c\u0001"+
+		"\u0000\u0000\u0000\u012e\u0130\u0001\u0000\u0000\u0000\u012f\u012a\u0001"+
+		"\u0000\u0000\u0000\u0130\u0133\u0001\u0000\u0000\u0000\u0131\u012f\u0001"+
+		"\u0000\u0000\u0000\u0131\u0132\u0001\u0000\u0000\u0000\u0132/\u0001\u0000"+
+		"\u0000\u0000\u0133\u0131\u0001\u0000\u0000\u0000\u0134\u0135\u0005\"\u0000"+
+		"\u0000\u0135\u0136\u0003\u001e\u000f\u0000\u0136\u0138\u0005\t\u0000\u0000"+
+		"\u0137\u0139\u0003.\u0017\u0000\u0138\u0137\u0001\u0000\u0000\u0000\u0138"+
+		"\u0139\u0001\u0000\u0000\u0000\u0139\u013a\u0001\u0000\u0000\u0000\u013a"+
+		"\u013b\u0005\n\u0000\u0000\u013b1\u0001\u0000\u0000\u0000\u013c\u013d"+
+		"\u0003\\.\u0000\u013d\u013e\u00050\u0000\u0000\u013e\u013f\u0003B!\u0000"+
+		"\u013f3\u0001\u0000\u0000\u0000\u0140\u0141\u0005\u0012\u0000\u0000\u0141"+
+		"\u0142\u00055\u0000\u0000\u0142\u0143\u0005\u0005\u0000\u0000\u0143\u0144"+
+		"\u0003 \u0010\u0000\u0144\u0145\u0003(\u0014\u0000\u01455\u0001\u0000"+
+		"\u0000\u0000\u0146\u0147\u00038\u001c\u0000\u0147\u0148\u0005\u0001\u0000"+
+		"\u0000\u0148\u0150\u0001\u0000\u0000\u0000\u0149\u014a\u0003:\u001d\u0000"+
+		"\u014a\u014b\u0005\u0001\u0000\u0000\u014b\u0150\u0001\u0000\u0000\u0000"+
+		"\u014c\u014d\u0003>\u001f\u0000\u014d\u014e\u0005\u0001\u0000\u0000\u014e"+
+		"\u0150\u0001\u0000\u0000\u0000\u014f\u0146\u0001\u0000\u0000\u0000\u014f"+
+		"\u0149\u0001\u0000\u0000\u0000\u014f\u014c\u0001\u0000\u0000\u0000\u0150"+
+		"7\u0001\u0000\u0000\u0000\u0151\u0152\u0005\u0012\u0000\u0000\u0152\u0153"+
+		"\u00055\u0000\u0000\u0153\u0154\u0005\u0005\u0000\u0000\u0154\u0155\u0003"+
+		"\u001c\u000e\u0000\u0155\u0156\u0003B!\u0000\u01569\u0001\u0000\u0000"+
+		"\u0000\u0157\u0158\u0005\u0013\u0000\u0000\u0158\u0159\u00055\u0000\u0000"+
+		"\u0159\u015a\u0003<\u001e\u0000\u015a\u015b\u0005\u0005\u0000\u0000\u015b"+
+		"\u015c\u0003\u001a\r\u0000\u015c\u015d\u0003(\u0014\u0000\u015d;\u0001"+
+		"\u0000\u0000\u0000\u015e\u015f\u0005\u000b\u0000\u0000\u015f\u0160\u0003"+
+		"B!\u0000\u0160\u0167\u0005\f\u0000\u0000\u0161\u0162\u0005\u000b\u0000"+
+		"\u0000\u0162\u0163\u0003B!\u0000\u0163\u0164\u0005\f\u0000\u0000\u0164"+
+		"\u0166\u0001\u0000\u0000\u0000\u0165\u0161\u0001\u0000\u0000\u0000\u0166"+
+		"\u0169\u0001\u0000\u0000\u0000\u0167\u0165\u0001\u0000\u0000\u0000\u0167"+
+		"\u0168\u0001\u0000\u0000\u0000\u0168=\u0001\u0000\u0000\u0000\u0169\u0167"+
+		"\u0001\u0000\u0000\u0000\u016a\u016b\u0005\u0012\u0000\u0000\u016b\u016c"+
+		"\u00055\u0000\u0000\u016c\u016d\u0005\u0005\u0000\u0000\u016d\u016e\u0003"+
+		",\u0016\u0000\u016e?\u0001\u0000\u0000\u0000\u016f\u0170\u00055\u0000"+
+		"\u0000\u0170\u0171\u00050\u0000\u0000\u0171A\u0001\u0000\u0000\u0000\u0172"+
+		"\u0173\u0003D\"\u0000\u0173C\u0001\u0000\u0000\u0000\u0174\u0175\u0006"+
+		"\"\uffff\uffff\u0000\u0175\u0176\u0003F#\u0000\u0176\u017f\u0001\u0000"+
+		"\u0000\u0000\u0177\u0178\n\u0003\u0000\u0000\u0178\u0179\u00051\u0000"+
+		"\u0000\u0179\u017e\u0003D\"\u0004\u017a\u017b\n\u0002\u0000\u0000\u017b"+
+		"\u017c\u00052\u0000\u0000\u017c\u017e\u0003D\"\u0003\u017d\u0177\u0001"+
+		"\u0000\u0000\u0000\u017d\u017a\u0001\u0000\u0000\u0000\u017e\u0181\u0001"+
+		"\u0000\u0000\u0000\u017f\u017d\u0001\u0000\u0000\u0000\u017f\u0180\u0001"+
+		"\u0000\u0000\u0000\u0180E\u0001\u0000\u0000\u0000\u0181\u017f\u0001\u0000"+
+		"\u0000\u0000\u0182\u0183\u0006#\uffff\uffff\u0000\u0183\u0184\u0003H$"+
+		"\u0000\u0184\u0199\u0001\u0000\u0000\u0000\u0185\u0186\n\u0007\u0000\u0000"+
+		"\u0186\u0187\u0005*\u0000\u0000\u0187\u0198\u0003H$\u0000\u0188\u0189"+
+		"\n\u0006\u0000\u0000\u0189\u018a\u0005+\u0000\u0000\u018a\u0198\u0003"+
+		"H$\u0000\u018b\u018c\n\u0005\u0000\u0000\u018c\u018d\u0005-\u0000\u0000"+
+		"\u018d\u0198\u0003H$\u0000\u018e\u018f\n\u0004\u0000\u0000\u018f\u0190"+
+		"\u0005,\u0000\u0000\u0190\u0198\u0003H$\u0000\u0191\u0192\n\u0003\u0000"+
+		"\u0000\u0192\u0193\u0005.\u0000\u0000\u0193\u0198\u0003H$\u0000\u0194"+
+		"\u0195\n\u0002\u0000\u0000\u0195\u0196\u0005/\u0000\u0000\u0196\u0198"+
+		"\u0003H$\u0000\u0197\u0185\u0001\u0000\u0000\u0000\u0197\u0188\u0001\u0000"+
+		"\u0000\u0000\u0197\u018b\u0001\u0000\u0000\u0000\u0197\u018e\u0001\u0000"+
+		"\u0000\u0000\u0197\u0191\u0001\u0000\u0000\u0000\u0197\u0194\u0001\u0000"+
+		"\u0000\u0000\u0198\u019b\u0001\u0000\u0000\u0000\u0199\u0197\u0001\u0000"+
+		"\u0000\u0000\u0199\u019a\u0001\u0000\u0000\u0000\u019aG\u0001\u0000\u0000"+
+		"\u0000\u019b\u0199\u0001\u0000\u0000\u0000\u019c\u019d\u0006$\uffff\uffff"+
+		"\u0000\u019d\u019e\u0003J%\u0000\u019e\u01a4\u0001\u0000\u0000\u0000\u019f"+
+		"\u01a0\n\u0002\u0000\u0000\u01a0\u01a1\u0007\u0002\u0000\u0000\u01a1\u01a3"+
+		"\u0003J%\u0000\u01a2\u019f\u0001\u0000\u0000\u0000\u01a3\u01a6\u0001\u0000"+
+		"\u0000\u0000\u01a4\u01a2\u0001\u0000\u0000\u0000\u01a4\u01a5\u0001\u0000"+
+		"\u0000\u0000\u01a5I\u0001\u0000\u0000\u0000\u01a6\u01a4\u0001\u0000\u0000"+
+		"\u0000\u01a7\u01a8\u0006%\uffff\uffff\u0000\u01a8\u01a9\u0003L&\u0000"+
+		"\u01a9\u01af\u0001\u0000\u0000\u0000\u01aa\u01ab\n\u0002\u0000\u0000\u01ab"+
+		"\u01ac\u0007\u0003\u0000\u0000\u01ac\u01ae\u0003L&\u0000\u01ad\u01aa\u0001"+
+		"\u0000\u0000\u0000\u01ae\u01b1\u0001\u0000\u0000\u0000\u01af\u01ad\u0001"+
+		"\u0000\u0000\u0000\u01af\u01b0\u0001\u0000\u0000\u0000\u01b0K\u0001\u0000"+
+		"\u0000\u0000\u01b1\u01af\u0001\u0000\u0000\u0000\u01b2\u01b3\u0005\u001e"+
+		"\u0000\u0000\u01b3\u01bc\u0003L&\u0000\u01b4\u01b5\u0005%\u0000\u0000"+
+		"\u01b5\u01bc\u0003L&\u0000\u01b6\u01b7\u0005\t\u0000\u0000\u01b7\u01b8"+
+		"\u0003B!\u0000\u01b8\u01b9\u0005\n\u0000\u0000\u01b9\u01bc\u0001\u0000"+
+		"\u0000\u0000\u01ba\u01bc\u0003N\'\u0000\u01bb\u01b2\u0001\u0000\u0000"+
+		"\u0000\u01bb\u01b4\u0001\u0000\u0000\u0000\u01bb\u01b6\u0001\u0000\u0000"+
+		"\u0000\u01bb\u01ba\u0001\u0000\u0000\u0000\u01bcM\u0001\u0000\u0000\u0000"+
+		"\u01bd\u01c0\u0003P(\u0000\u01be\u01c0\u0003R)\u0000\u01bf\u01bd\u0001"+
+		"\u0000\u0000\u0000\u01bf\u01be\u0001\u0000\u0000\u0000\u01c0O\u0001\u0000"+
+		"\u0000\u0000\u01c1\u01c2\u0007\u0004\u0000\u0000\u01c2Q\u0001\u0000\u0000"+
+		"\u0000\u01c3\u01c9\u0003T*\u0000\u01c4\u01c9\u0003V+\u0000\u01c5\u01c9"+
+		"\u0003X,\u0000\u01c6\u01c9\u0003Z-\u0000\u01c7\u01c9\u0003\\.\u0000\u01c8"+
+		"\u01c3\u0001\u0000\u0000\u0000\u01c8\u01c4\u0001\u0000\u0000\u0000\u01c8"+
+		"\u01c5\u0001\u0000\u0000\u0000\u01c8\u01c6\u0001\u0000\u0000\u0000\u01c8"+
+		"\u01c7\u0001\u0000\u0000\u0000\u01c9S\u0001\u0000\u0000\u0000\u01ca\u01cb"+
+		"\u00055\u0000\u0000\u01cbU\u0001\u0000\u0000\u0000\u01cc\u01cd\u00055"+
+		"\u0000\u0000\u01cd\u01ce\u0005\u000b\u0000\u0000\u01ce\u01cf\u0003B!\u0000"+
+		"\u01cf\u01d0\u0005\f\u0000\u0000\u01d0W\u0001\u0000\u0000\u0000\u01d1"+
+		"\u01d2\u0003(\u0014\u0000\u01d2Y\u0001\u0000\u0000\u0000\u01d3\u01d4\u0003"+
+		",\u0016\u0000\u01d4[\u0001\u0000\u0000\u0000\u01d5\u01d7\u00055\u0000"+
+		"\u0000\u01d6\u01d8\u0003^/\u0000\u01d7\u01d6\u0001\u0000\u0000\u0000\u01d8"+
+		"\u01d9\u0001\u0000\u0000\u0000\u01d9\u01d7\u0001\u0000\u0000\u0000\u01d9"+
+		"\u01da\u0001\u0000\u0000\u0000\u01da]\u0001\u0000\u0000\u0000\u01db\u01dc"+
+		"\u0005\u0002\u0000\u0000\u01dc\u01e6\u00055\u0000\u0000\u01dd\u01de\u0005"+
+		"\u0002\u0000\u0000\u01de\u01df\u00055\u0000\u0000\u01df\u01e1\u0005\t"+
+		"\u0000\u0000\u01e0\u01e2\u0003.\u0017\u0000\u01e1\u01e0\u0001\u0000\u0000"+
+		"\u0000\u01e1\u01e2\u0001\u0000\u0000\u0000\u01e2\u01e3\u0001\u0000\u0000"+
+		"\u0000\u01e3\u01e6\u0005\n\u0000\u0000\u01e4\u01e6\u0003<\u001e\u0000"+
+		"\u01e5\u01db\u0001\u0000\u0000\u0000\u01e5\u01dd\u0001\u0000\u0000\u0000"+
+		"\u01e5\u01e4\u0001\u0000\u0000\u0000\u01e6_\u0001\u0000\u0000\u0000\u01e7"+
+		"\u01e8\u00055\u0000\u0000\u01e8\u01ec\u00053\u0000\u0000\u01e9\u01ea\u0005"+
+		"5\u0000\u0000\u01ea\u01ec\u00054\u0000\u0000\u01eb\u01e7\u0001\u0000\u0000"+
+		"\u0000\u01eb\u01e9\u0001\u0000\u0000\u0000\u01eca\u0001\u0000\u0000\u0000"+
+		"\u01ed\u01ee\u0005\u001d\u0000\u0000\u01ee\u01ef\u0005-\u0000\u0000\u01ef"+
+		"\u01f0\u0003d2\u0000\u01f0c\u0001\u0000\u0000\u0000\u01f1\u01f3\u0003"+
+		"f3\u0000\u01f2\u01f1\u0001\u0000\u0000\u0000\u01f3\u01f6\u0001\u0000\u0000"+
+		"\u0000\u01f4\u01f2\u0001\u0000\u0000\u0000\u01f4\u01f5\u0001\u0000\u0000"+
+		"\u0000\u01f5e\u0001\u0000\u0000\u0000\u01f6\u01f4\u0001\u0000\u0000\u0000"+
+		"\u01f7\u01fa\u0003h4\u0000\u01f8\u01fa\u0003r9\u0000\u01f9\u01f7\u0001"+
+		"\u0000\u0000\u0000\u01f9\u01f8\u0001\u0000\u0000\u0000\u01fag\u0001\u0000"+
+		"\u0000\u0000\u01fb\u01fc\u0003j5\u0000\u01fc\u01fd\u0005\u0001\u0000\u0000"+
+		"\u01fd\u0202\u0001\u0000\u0000\u0000\u01fe\u01ff\u0003p8\u0000\u01ff\u0200"+
+		"\u0005\u0001\u0000\u0000\u0200\u0202\u0001\u0000\u0000\u0000\u0201\u01fb"+
+		"\u0001\u0000\u0000\u0000\u0201\u01fe\u0001\u0000\u0000\u0000\u0202i\u0001"+
+		"\u0000\u0000\u0000\u0203\u0206\u0003l6\u0000\u0204\u0206\u0003n7\u0000"+
+		"\u0205\u0203\u0001\u0000\u0000\u0000\u0205\u0204\u0001\u0000\u0000\u0000"+
+		"\u0206k\u0001\u0000\u0000\u0000\u0207\u0208\u0005(\u0000\u0000\u0208m"+
+		"\u0001\u0000\u0000\u0000\u0209\u020a\u00055\u0000\u0000\u020a\u020b\u0005"+
+		"(\u0000\u0000\u020bo\u0001\u0000\u0000\u0000\u020c\u0210\u0005)\u0000"+
+		"\u0000\u020d\u0211\u00059\u0000\u0000\u020e\u0211\u00055\u0000\u0000\u020f"+
+		"\u0211\u0003\u0090H\u0000\u0210\u020d\u0001\u0000\u0000\u0000\u0210\u020e"+
+		"\u0001\u0000\u0000\u0000\u0210\u020f\u0001\u0000\u0000\u0000\u0211\u0213"+
+		"\u0001\u0000\u0000\u0000\u0212\u020c\u0001\u0000\u0000\u0000\u0213\u0214"+
+		"\u0001\u0000\u0000\u0000\u0214\u0212\u0001\u0000\u0000\u0000\u0214\u0215"+
+		"\u0001\u0000\u0000\u0000\u0215q\u0001\u0000\u0000\u0000\u0216\u021b\u0003"+
+		"t:\u0000\u0217\u021b\u0003\u0080@\u0000\u0218\u021b\u0003\u0082A\u0000"+
+		"\u0219\u021b\u0003\u008eG\u0000\u021a\u0216\u0001\u0000\u0000\u0000\u021a"+
+		"\u0217\u0001\u0000\u0000\u0000\u021a\u0218\u0001\u0000\u0000\u0000\u021a"+
+		"\u0219\u0001\u0000\u0000\u0000\u021bs\u0001\u0000\u0000\u0000\u021c\u0220"+
+		"\u0003v;\u0000\u021d\u021f\u0003z=\u0000\u021e\u021d\u0001\u0000\u0000"+
+		"\u0000\u021f\u0222\u0001\u0000\u0000\u0000\u0220\u021e\u0001\u0000\u0000"+
+		"\u0000\u0220\u0221\u0001\u0000\u0000\u0000\u0221\u0224\u0001\u0000\u0000"+
+		"\u0000\u0222\u0220\u0001\u0000\u0000\u0000\u0223\u0225\u0003|>\u0000\u0224"+
+		"\u0223\u0001\u0000\u0000\u0000\u0224\u0225\u0001\u0000\u0000\u0000\u0225"+
+		"u\u0001\u0000\u0000\u0000\u0226\u0227\u0005\u0016\u0000\u0000\u0227\u0228"+
+		"\u0003x<\u0000\u0228\u0229\u0003~?\u0000\u0229w\u0001\u0000\u0000\u0000"+
+		"\u022a\u022b\u0005\t\u0000\u0000\u022b\u022c\u0003B!\u0000\u022c\u022d"+
+		"\u0005\n\u0000\u0000\u022dy\u0001\u0000\u0000\u0000\u022e\u022f\u0005"+
+		"\u0018\u0000\u0000\u022f\u0230\u0003x<\u0000\u0230\u0231\u0003~?\u0000"+
+		"\u0231{\u0001\u0000\u0000\u0000\u0232\u0233\u0005\u0018\u0000\u0000\u0233"+
+		"\u0234\u0003~?\u0000\u0234}\u0001\u0000\u0000\u0000\u0235\u0236\u0005"+
+		"\u0006\u0000\u0000\u0236\u0237\u0003d2\u0000\u0237\u0238\u0005\b\u0000"+
+		"\u0000\u0238\u007f\u0001\u0000\u0000\u0000\u0239\u023a\u0003\"\u0011\u0000"+
+		"\u023a\u0081\u0001\u0000\u0000\u0000\u023b\u023f\u0003\u0084B\u0000\u023c"+
+		"\u023f\u0003\u0088D\u0000\u023d\u023f\u0003\u008aE\u0000\u023e\u023b\u0001"+
+		"\u0000\u0000\u0000\u023e\u023c\u0001\u0000\u0000\u0000\u023e\u023d\u0001"+
+		"\u0000\u0000\u0000\u023f\u0083\u0001\u0000\u0000\u0000\u0240\u0241\u0003"+
+		"\u0086C\u0000\u0241\u0242\u0003~?\u0000\u0242\u0085\u0001\u0000\u0000"+
+		"\u0000\u0243\u0244\u0005\u0019\u0000\u0000\u0244\u0245\u0005\t\u0000\u0000"+
+		"\u0245\u0246\u0003B!\u0000\u0246\u0247\u0005\n\u0000\u0000\u0247\u0087"+
+		"\u0001\u0000\u0000\u0000\u0248\u0249\u0005\u001a\u0000\u0000\u0249\u024a"+
+		"\u0003~?\u0000\u024a\u024b\u0003\u0086C\u0000\u024b\u024c\u0005\u0001"+
+		"\u0000\u0000\u024c\u0089\u0001\u0000\u0000\u0000\u024d\u024e\u0005\u001b"+
+		"\u0000\u0000\u024e\u024f\u0003\u008cF\u0000\u024f\u0250\u0003~?\u0000"+
+		"\u0250\u008b\u0001\u0000\u0000\u0000\u0251\u0254\u0005\t\u0000\u0000\u0252"+
+		"\u0255\u0003$\u0012\u0000\u0253\u0255\u00038\u001c\u0000\u0254\u0252\u0001"+
+		"\u0000\u0000\u0000\u0254\u0253\u0001\u0000\u0000\u0000\u0255\u0256\u0001"+
+		"\u0000\u0000\u0000\u0256\u0257\u0005\u0001\u0000\u0000\u0257\u0258\u0003"+
+		"B!\u0000\u0258\u0259\u0005\u0001\u0000\u0000\u0259\u025a\u0003`0\u0000"+
+		"\u025a\u025b\u0005\n\u0000\u0000\u025b\u008d\u0001\u0000\u0000\u0000\u025c"+
+		"\u025d\u0003\u0090H\u0000\u025d\u025e\u0005\u0001\u0000\u0000\u025e\u008f"+
+		"\u0001\u0000\u0000\u0000\u025f\u0266\u0003\\.\u0000\u0260\u0261\u0005"+
+		"5\u0000\u0000\u0261\u0262\u0005\t\u0000\u0000\u0262\u0263\u0003.\u0017"+
+		"\u0000\u0263\u0264\u0005\n\u0000\u0000\u0264\u0266\u0001\u0000\u0000\u0000"+
+		"\u0265\u025f\u0001\u0000\u0000\u0000\u0265\u0260\u0001\u0000\u0000\u0000"+
+		"\u0266\u0091\u0001\u0000\u0000\u0000,\u0095\u0099\u00a9\u00bc\u00c2\u00cd"+
+		"\u00e2\u00f6\u00fc\u0106\u010e\u011a\u0120\u0128\u012d\u0131\u0138\u014f"+
+		"\u0167\u017d\u017f\u0197\u0199\u01a4\u01af\u01bb\u01bf\u01c8\u01d9\u01e1"+
+		"\u01e5\u01eb\u01f4\u01f9\u0201\u0205\u0210\u0214\u021a\u0220\u0224\u023e"+
+		"\u0254\u0265";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

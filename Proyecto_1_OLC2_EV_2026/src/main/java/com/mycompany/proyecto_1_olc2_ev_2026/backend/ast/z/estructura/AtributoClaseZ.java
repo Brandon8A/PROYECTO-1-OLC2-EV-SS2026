@@ -5,16 +5,17 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class AtributoClaseZ extends MiembroClaseZ{
-    
+public class AtributoClaseZ extends MiembroClaseZ {
+
     private String modificadorAcceso;
     private ASTNodo declaracion;
-    
+
     public AtributoClaseZ(int linea, int columna, String modificadorAcceso, ASTNodo declaracion) {
         super(linea, columna);
         this.modificadorAcceso = modificadorAcceso;
@@ -28,7 +29,10 @@ public class AtributoClaseZ extends MiembroClaseZ{
     public ASTNodo getDeclaracion() {
         return declaracion;
     }
-    
-    
-    
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarAtributoClase(this);
+    }
+
 }

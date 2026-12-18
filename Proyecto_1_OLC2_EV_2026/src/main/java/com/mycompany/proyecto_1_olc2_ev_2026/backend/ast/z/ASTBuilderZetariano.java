@@ -12,7 +12,6 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.MiembroCla
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.PaqueteZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ProgramaZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
-import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.AccesoMiembroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ArregloLiteralZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
@@ -23,6 +22,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.OperacionBi
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.OperacionUnariaZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.TernarioZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoIndiceZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoMiembroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoPropiedadZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.LlamadaMetodoZ;
@@ -36,6 +36,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaraci
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ConstructorZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.funcion_especial.ImprimirZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.ContinuarZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.RetornoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.do_while.DoWhileZ;
@@ -142,8 +143,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitDefClase(
-            ZetarianoParser.DefClaseContext ctx) {
+    public ASTNodo visitDefClase(ZetarianoParser.DefClaseContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -176,8 +176,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitAtributoClase(
-            ZetarianoParser.AtributoClaseContext ctx) {
+    public ASTNodo visitAtributoClase(ZetarianoParser.AtributoClaseContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -212,8 +211,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitCrearVariable(
-            ZetarianoParser.CrearVariableContext ctx) {
+    public ASTNodo visitCrearVariable(ZetarianoParser.CrearVariableContext ctx) {
 
         if (ctx.declararVariable() != null) {
             return visit(ctx.declararVariable());
@@ -249,8 +247,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitVariable(
-            ZetarianoParser.VariableContext ctx) {
+    public ASTNodo visitVariable(ZetarianoParser.VariableContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -267,8 +264,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitArreglo(
-            ZetarianoParser.ArregloContext ctx) {
+    public ASTNodo visitArreglo(ZetarianoParser.ArregloContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -288,8 +284,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitObjeto(
-            ZetarianoParser.ObjetoContext ctx) {
+    public ASTNodo visitObjeto(ZetarianoParser.ObjetoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -306,8 +301,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitTipoDato(
-            ZetarianoParser.TipoDatoContext ctx) {
+    public ASTNodo visitTipoDato(ZetarianoParser.TipoDatoContext ctx) {
 
         if (ctx.tipoPrimitivo() != null) {
             return visit(ctx.tipoPrimitivo());
@@ -321,8 +315,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitTipoPrimitivo(
-            ZetarianoParser.TipoPrimitivoContext ctx) {
+    public ASTNodo visitTipoPrimitivo(ZetarianoParser.TipoPrimitivoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -337,8 +330,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitTipoObjeto(
-            ZetarianoParser.TipoObjetoContext ctx) {
+    public ASTNodo visitTipoObjeto(ZetarianoParser.TipoObjetoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -352,8 +344,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private List<ParametroZ> construirParametros(
-            ZetarianoParser.ParametroContext ctx) {
+    private List<ParametroZ> construirParametros(ZetarianoParser.ParametroContext ctx) {
 
         List<ParametroZ> parametros = new ArrayList<>();
 
@@ -369,13 +360,12 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
             String nombre = variableCtx.ID().getText();
 
-            parametros.add(
-                    new ParametroZ(
-                            linea(token),
-                            columna(token),
-                            tipo,
-                            nombre
-                    )
+            parametros.add(new ParametroZ(
+                    linea(token),
+                    columna(token),
+                    tipo,
+                    nombre
+            )
             );
         }
 
@@ -383,8 +373,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitConstructor(
-            ZetarianoParser.ConstructorContext ctx) {
+    public ASTNodo visitConstructor(ZetarianoParser.ConstructorContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -412,8 +401,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitFuncion(
-            ZetarianoParser.FuncionContext ctx) {
+    public ASTNodo visitFuncion(ZetarianoParser.FuncionContext ctx) {
 
         String modificadorAcceso = null;
 
@@ -444,21 +432,15 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         return null;
     }
 
-    private FuncionZ construirFuncionSinRetorno(
-            ZetarianoParser.FuncionSinRetornoContext ctx,
-            String modificadorAcceso,
-            boolean sobrescribe) {
+    private FuncionZ construirFuncionSinRetorno(ZetarianoParser.FuncionSinRetornoContext ctx, String modificadorAcceso, boolean sobrescribe) {
 
         Token token = ctx.getStart();
 
         String nombre = ctx.ID().getText();
 
-        List<ParametroZ> parametros
-                = construirParametros(ctx.parametro());
+        List<ParametroZ> parametros = construirParametros(ctx.parametro());
 
-        BloqueZ cuerpo = construirBloque(
-                ctx.seccionInstrucciones()
-        );
+        BloqueZ cuerpo = construirBloque(ctx.seccionInstrucciones());
 
         return new FuncionZ(
                 linea(token),
@@ -473,10 +455,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private FuncionZ construirFuncionConRetorno(
-            ZetarianoParser.FuncionConRetornoContext ctx,
-            String modificadorAcceso,
-            boolean sobrescribe) {
+    private FuncionZ construirFuncionConRetorno(ZetarianoParser.FuncionConRetornoContext ctx, String modificadorAcceso, boolean sobrescribe) {
 
         Token token = ctx.getStart();
 
@@ -503,8 +482,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private BloqueZ construirBloque(
-            ZetarianoParser.SeccionInstruccionesContext ctx) {
+    private BloqueZ construirBloque(ZetarianoParser.SeccionInstruccionesContext ctx) {
 
         if (ctx == null) {
             return null;
@@ -513,9 +491,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         return construirBloque(ctx.instrucciones(), ctx.getStart());
     }
 
-    private BloqueZ construirBloque(
-            List<ZetarianoParser.InstruccionesContext> instrucciones,
-            Token token) {
+    private BloqueZ construirBloque(List<ZetarianoParser.InstruccionesContext> instrucciones, Token token) {
 
         List<InstruccionZ> lista = new ArrayList<>();
 
@@ -536,8 +512,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitInstrucciones(
-            ZetarianoParser.InstruccionesContext ctx) {
+    public ASTNodo visitInstrucciones(ZetarianoParser.InstruccionesContext ctx) {
 
         if (ctx.crearVariable() != null) {
             return visit(ctx.crearVariable());
@@ -550,8 +525,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         return null;
     }
 
-    private List<ExpresionZ> construirArgumentos(
-            ZetarianoParser.ArgumentoContext ctx) {
+    private List<ExpresionZ> construirArgumentos(ZetarianoParser.ArgumentoContext ctx) {
 
         List<ExpresionZ> argumentos = new ArrayList<>();
 
@@ -733,8 +707,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         // NEGACIÓN LÓGICA
         if (ctx.NEGACION() != null) {
 
-            ExpresionZ expresion
-                    = (ExpresionZ) visit(ctx.factor());
+            ExpresionZ expresion = (ExpresionZ) visit(ctx.factor());
 
             return new OperacionUnariaZ(
                     linea(token),
@@ -747,8 +720,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         // NEGACIÓN ARITMÉTICA
         if (ctx.RESTA() != null) {
 
-            ExpresionZ expresion
-                    = (ExpresionZ) visit(ctx.factor());
+            ExpresionZ expresion = (ExpresionZ) visit(ctx.factor());
 
             return new OperacionUnariaZ(
                     linea(token),
@@ -772,8 +744,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitValor(
-            ZetarianoParser.ValorContext ctx) {
+    public ASTNodo visitValor(ZetarianoParser.ValorContext ctx) {
 
         if (ctx.valorPrimitivo() != null) {
             return visit(ctx.valorPrimitivo());
@@ -855,8 +826,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitValorTernario(
-            ZetarianoParser.ValorTernarioContext ctx) {
+    public ASTNodo visitValorTernario(ZetarianoParser.ValorTernarioContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -882,8 +852,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitAsignarVariable(
-            ZetarianoParser.AsignarVariableContext ctx) {
+    public ASTNodo visitAsignarVariable(ZetarianoParser.AsignarVariableContext ctx) {
 
         if (ctx.asignarVariablePrimitiva() != null) {
             return visit(ctx.asignarVariablePrimitiva());
@@ -901,8 +870,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitAsignarVariablePrimitiva(
-            ZetarianoParser.AsignarVariablePrimitivaContext ctx) {
+    public ASTNodo visitAsignarVariablePrimitiva(ZetarianoParser.AsignarVariablePrimitivaContext ctx) {
 
         if (ctx.idAsignacion() != null) {
 
@@ -969,8 +937,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private ExpresionZ construirReferenciaAsignable(
-            ZetarianoParser.ReferenciaAsignableContext ctx) {
+    private ExpresionZ construirReferenciaAsignable(ZetarianoParser.ReferenciaAsignableContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1038,12 +1005,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private ExpresionZ construirReferencia(
-            boolean esThis,
-            List<String> nombres,
-            List<ExpresionZ> indices,
-            Token token) {
-
+    private ExpresionZ construirReferencia(boolean esThis, List<String> nombres, List<ExpresionZ> indices, Token token) {
         String nombreBase;
 
         int inicioPropiedades;
@@ -1099,14 +1061,11 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitAsignarVariableArreglo(
-            ZetarianoParser.AsignarVariableArregloContext ctx) {
+    public ASTNodo visitAsignarVariableArreglo(ZetarianoParser.AsignarVariableArregloContext ctx) {
 
         Token token = ctx.getStart();
 
-        ExpresionZ destino = construirReferenciaAsignable(
-                ctx.idAsignacion().referenciaAsignable()
-        );
+        ExpresionZ destino = construirReferenciaAsignable(ctx.idAsignacion().referenciaAsignable());
 
         ExpresionZ valor;
 
@@ -1135,8 +1094,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private ExpresionZ construirValorArreglo(
-            ZetarianoParser.ValorArregloContext ctx) {
+    private ExpresionZ construirValorArreglo(ZetarianoParser.ValorArregloContext ctx) {
 
         List<ExpresionZ> elementos = new ArrayList<>();
 
@@ -1153,8 +1111,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private ExpresionZ construirInstanciaArreglo(
-            ZetarianoParser.InstanciaArregloContext ctx) {
+    private ExpresionZ construirInstanciaArreglo(ZetarianoParser.InstanciaArregloContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1175,8 +1132,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitAsignarVaribaleObjeto(
-            ZetarianoParser.AsignarVaribaleObjetoContext ctx) {
+    public ASTNodo visitAsignarVaribaleObjeto(ZetarianoParser.AsignarVaribaleObjetoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1188,9 +1144,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         if (ctx.instanciarObjeto() != null) {
 
-            valor = construirInstanciaObjeto(
-                    ctx.instanciarObjeto()
-            );
+            valor = construirInstanciaObjeto(ctx.instanciarObjeto());
 
         } else {
 
@@ -1210,8 +1164,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private ExpresionZ construirInstanciaObjeto(
-            ZetarianoParser.InstanciarObjetoContext ctx) {
+    private ExpresionZ construirInstanciaObjeto(ZetarianoParser.InstanciarObjetoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1232,8 +1185,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitDeclAsignVariable(
-            ZetarianoParser.DeclAsignVariableContext ctx) {
+    public ASTNodo visitDeclAsignVariable(ZetarianoParser.DeclAsignVariableContext ctx) {
 
         if (ctx.declAsignPrimitivo() != null) {
             return visit(ctx.declAsignPrimitivo());
@@ -1275,8 +1227,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitDeclAsignArreglo(
-            ZetarianoParser.DeclAsignArregloContext ctx) {
+    public ASTNodo visitDeclAsignArreglo(ZetarianoParser.DeclAsignArregloContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1327,8 +1278,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitDeclAsignObjeto(
-            ZetarianoParser.DeclAsignObjetoContext ctx) {
+    public ASTNodo visitDeclAsignObjeto(ZetarianoParser.DeclAsignObjetoContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1415,10 +1365,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private BloqueZ construirBloqueCondicional(
-            ZetarianoParser.SeccionInstruccionesContext seccion,
-            ZetarianoParser.InstruccionesContext instruccion,
-            Token token) {
+    private BloqueZ construirBloqueCondicional(ZetarianoParser.SeccionInstruccionesContext seccion, ZetarianoParser.InstruccionesContext instruccion, Token token) {
 
         // Cuando existe una sección de instrucciones
         if (seccion != null) {
@@ -1564,8 +1511,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitSentenciaInterrupcion(
-            ZetarianoParser.SentenciaInterrupcionContext ctx) {
+    public ASTNodo visitSentenciaInterrupcion(ZetarianoParser.SentenciaInterrupcionContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1596,8 +1542,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitSentenciaCiclo(
-            ZetarianoParser.SentenciaCicloContext ctx) {
+    public ASTNodo visitSentenciaCiclo(ZetarianoParser.SentenciaCicloContext ctx) {
 
         if (ctx.cicloFor() != null) {
             return visit(ctx.cicloFor());
@@ -1615,8 +1560,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitCicloFor(
-            ZetarianoParser.CicloForContext ctx) {
+    public ASTNodo visitCicloFor(ZetarianoParser.CicloForContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1670,8 +1614,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     @Override
-    public ASTNodo visitCicloWhile(
-            ZetarianoParser.CicloWhileContext ctx) {
+    public ASTNodo visitCicloWhile(ZetarianoParser.CicloWhileContext ctx) {
 
         Token token = ctx.getStart();
 
@@ -1690,27 +1633,92 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
                 cuerpo
         );
     }
-    
+
     @Override
-public ASTNodo visitCicloDoWhile(
-        ZetarianoParser.CicloDoWhileContext ctx) {
+    public ASTNodo visitCicloDoWhile(ZetarianoParser.CicloDoWhileContext ctx) {
 
-    Token token = ctx.getStart();
+        Token token = ctx.getStart();
 
-    BloqueZ cuerpo = construirBloque(
-            ctx.instruccionesDoWhile().seccionInstrucciones()
-    );
+        BloqueZ cuerpo = construirBloque(
+                ctx.instruccionesDoWhile().seccionInstrucciones()
+        );
 
-    ExpresionZ condicion = (ExpresionZ) visit(
-            ctx.condicionalWhile().condicional().expresion()
-    );
+        ExpresionZ condicion = (ExpresionZ) visit(
+                ctx.condicionalWhile().condicional().expresion()
+        );
 
-    return new DoWhileZ(
-            linea(token),
-            columna(token),
-            cuerpo,
-            condicion
-    );
-}
+        return new DoWhileZ(
+                linea(token),
+                columna(token),
+                cuerpo,
+                condicion
+        );
+    }
+
+    @Override
+    public ASTNodo visitImprimirConSaltoLinea(ZetarianoParser.ImprimirConSaltoLineaContext ctx) {
+
+        Token token = ctx.getStart();
+
+        ExpresionZ expresion = (ExpresionZ) visit(ctx.expresion());
+
+        return new ImprimirZ(
+                linea(token),
+                columna(token),
+                expresion,
+                true
+        );
+    }
+
+    @Override
+    public ASTNodo visitImprimiSinSaltoLinea(ZetarianoParser.ImprimiSinSaltoLineaContext ctx) {
+
+        Token token = ctx.getStart();
+
+        ExpresionZ expresion = (ExpresionZ) visit(ctx.expresion());
+
+        return new ImprimirZ(
+                linea(token),
+                columna(token),
+                expresion,
+                false
+        );
+    }
+
+    @Override
+    public ASTNodo visitSentencia(ZetarianoParser.SentenciaContext ctx) {
+
+        if (ctx.sentenciaFuncionEspecial() != null) {
+            return visit(ctx.sentenciaFuncionEspecial());
+        }
+
+        if (ctx.sentenciaInstruccion() != null) {
+            return visit(ctx.sentenciaInstruccion());
+        }
+
+        if (ctx.sentenciaInterrupcion() != null) {
+            return visit(ctx.sentenciaInterrupcion());
+        }
+
+        return null;
+    }
+
+    @Override
+    public ASTNodo visitSentenciaFuncionEspecial(ZetarianoParser.SentenciaFuncionEspecialContext ctx) {
+
+        if (ctx.imprimirConSaltoLinea() != null) {
+            return visit(ctx.imprimirConSaltoLinea());
+        }
+
+        if (ctx.imprimiSinSaltoLinea() != null) {
+            return visit(ctx.imprimiSinSaltoLinea());
+        }
+
+        if (ctx.leerEntrada() != null) {
+            return visit(ctx.leerEntrada());
+        }
+
+        return null;
+    }
 
 }

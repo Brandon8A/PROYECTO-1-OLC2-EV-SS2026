@@ -6,6 +6,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentenci
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaControlZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
 /**
@@ -41,6 +42,11 @@ public class SwitchZ extends SentenciaControlZ{
 
     public DefaultZ getDefecto() {
         return defecto;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
 }

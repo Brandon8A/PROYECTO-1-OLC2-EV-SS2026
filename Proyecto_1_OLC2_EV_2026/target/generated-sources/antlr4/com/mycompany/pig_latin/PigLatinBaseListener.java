@@ -305,6 +305,18 @@ public class PigLatinBaseListener implements PigLatinListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterAsignarAtributoObjeto(PigLatinParser.AsignarAtributoObjetoContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -852,6 +864,30 @@ public class PigLatinBaseListener implements PigLatinListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitCondicionalPer(PigLatinParser.CondicionalPerContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSentenciaLlamarFuncion(PigLatinParser.SentenciaLlamarFuncionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSentenciaLlamarFuncion(PigLatinParser.SentenciaLlamarFuncionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterFuncion(PigLatinParser.FuncionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFuncion(PigLatinParser.FuncionContext ctx) { }
 
 	/**
 	 * {@inheritDoc}

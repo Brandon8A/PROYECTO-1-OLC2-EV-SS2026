@@ -1,5 +1,7 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
+
 public class AccesoPropiedadZ extends AccesoZ {
 
     private String nombre;
@@ -11,5 +13,10 @@ public class AccesoPropiedadZ extends AccesoZ {
 
     public String getNombre() {
         return nombre;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarAccesoPropiedad(this);
     }
 }

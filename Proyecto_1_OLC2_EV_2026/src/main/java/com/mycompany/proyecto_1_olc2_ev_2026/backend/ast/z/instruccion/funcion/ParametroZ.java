@@ -6,27 +6,33 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class ParametroZ extends ASTNodo{
-    
+public class ParametroZ extends ASTNodo {
+
     private TipoDatoZ tipo;
     private String nombre;
-    
+
     public ParametroZ(int linea, int columna, TipoDatoZ tipo, String nombre) {
         super(linea, columna);
         this.tipo = tipo;
         this.nombre = nombre;
     }
-    
+
     public TipoDatoZ getTipo() {
         return tipo;
     }
 
     public String getNombre() {
         return nombre;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarParametro(this);
     }
 }

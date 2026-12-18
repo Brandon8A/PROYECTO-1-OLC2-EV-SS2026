@@ -7,6 +7,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicio
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
@@ -34,6 +35,11 @@ public class ElseIfZ extends ASTNodo{
 
     public BloqueZ getBloque() {
         return bloque;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     

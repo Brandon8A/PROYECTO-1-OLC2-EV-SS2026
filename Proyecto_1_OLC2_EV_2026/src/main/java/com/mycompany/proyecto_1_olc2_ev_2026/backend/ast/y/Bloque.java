@@ -6,6 +6,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion.Instruccion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
 /**
@@ -25,6 +26,11 @@ public class Bloque extends ASTNodo{
 
     public List<Instruccion> getInstrucciones() {
         return instrucciones;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
     

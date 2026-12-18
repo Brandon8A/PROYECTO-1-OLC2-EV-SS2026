@@ -5,6 +5,7 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.instruccion;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.Expresion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
@@ -27,6 +28,11 @@ public class Asignacion extends Instruccion{
 
     public Expresion getValor() {
         return valor;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
     

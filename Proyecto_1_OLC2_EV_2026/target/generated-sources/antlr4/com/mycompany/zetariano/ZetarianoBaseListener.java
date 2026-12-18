@@ -761,6 +761,18 @@ public class ZetarianoBaseListener implements ZetarianoListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterSentenciaLlamadaMiembro(ZetarianoParser.SentenciaLlamadaMiembroContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSentenciaLlamadaMiembro(ZetarianoParser.SentenciaLlamadaMiembroContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterSentenciaIf(ZetarianoParser.SentenciaIfContext ctx) { }
 	/**
 	 * {@inheritDoc}

@@ -5,6 +5,7 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
@@ -15,5 +16,6 @@ public abstract class InstruccionZ extends ASTNodo{
     public InstruccionZ(int linea, int columna) {
         super(linea, columna);
     }
+
     
 }

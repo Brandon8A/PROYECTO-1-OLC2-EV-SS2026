@@ -6,6 +6,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.estructura;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.expresion.Expresion;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
 /**
@@ -35,6 +36,11 @@ public class AtributoArreglo extends ASTNodo{
 
     public List<Expresion> getDimensiones() {
         return dimensiones;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
     

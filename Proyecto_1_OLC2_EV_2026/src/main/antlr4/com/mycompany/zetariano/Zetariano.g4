@@ -156,10 +156,6 @@ valorPrimitivo:     ENTERO
               |     NULL
               ;
 
-//valorPosicionArreglo:   ID('[' expresion ']')+;
-
-//valorObjeto:    tipoObjeto;
-
 tipoDato:       tipoPrimitivo
         |       tipoObjeto
         ;
@@ -176,16 +172,6 @@ tipoObjeto:     ID;
 valorDatoObjeto:    accesoMiembro;
 
 accesoMiembro:      (THIS | ID) ('.' ID | '(' argumento? ')' | '[' expresion ']')*;
-
-/*
-valorDatoObjeto:    accesoDatoObjeto
-               |    accesoMetodo
-               ;
-
-accesoDatoObjeto:     ID '.' ID;
-
-accesoMetodo:       accesoDatoObjeto '(' argumento? ')';
-*/
 
 valorTernario:      condicional TERNARIO datoTernario;
 
@@ -224,7 +210,10 @@ funcion:        modificadorSobrescritura? modificadorAcceso? (funcionConRetorno 
 sentenciaInstruccion:   sentenciaIf
                     |   sentenciaSwitch
                     |   sentenciaCiclo
+                    |   sentenciaLlamadaMiembro
                     ;
+
+sentenciaLlamadaMiembro:    accesoMiembro ';';
 
 sentenciaIf:    condicionalIf condicionalElseIf* condicionalElse?;
 

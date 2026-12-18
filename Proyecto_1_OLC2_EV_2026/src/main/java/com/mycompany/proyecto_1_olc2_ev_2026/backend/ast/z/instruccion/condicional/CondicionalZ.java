@@ -7,6 +7,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicio
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaControlZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
 /**
@@ -49,7 +50,10 @@ public class CondicionalZ extends SentenciaControlZ {
 
     public BloqueZ getBloqueElse() {
         return bloqueElse;
-    }
+    }   
 
-    
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

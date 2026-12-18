@@ -5,16 +5,17 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class TipoDatoZ extends ASTNodo{
-    
+public class TipoDatoZ extends ASTNodo {
+
     private String nombre;
     private boolean primitivo;
-    
+
     public TipoDatoZ(int linea, int columna, String nombre, boolean primitivo) {
         super(linea, columna);
         this.nombre = nombre;
@@ -28,7 +29,9 @@ public class TipoDatoZ extends ASTNodo{
     public boolean isPrimitivo() {
         return primitivo;
     }
-    
-    
-    
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarTipoDato(this);
+    }
 }

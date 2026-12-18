@@ -6,6 +6,7 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentenci
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
@@ -26,5 +27,10 @@ public class RetornoZ extends InstruccionZ {
 
     public ExpresionZ getExpresion() {
         return expresion;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        
     }
 }

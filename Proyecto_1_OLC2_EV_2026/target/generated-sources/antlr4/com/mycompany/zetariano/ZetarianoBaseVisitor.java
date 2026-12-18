@@ -452,6 +452,13 @@ public class ZetarianoBaseVisitor<T> extends AbstractParseTreeVisitor<T> impleme
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
+	@Override public T visitSentenciaLlamadaMiembro(ZetarianoParser.SentenciaLlamadaMiembroContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
 	@Override public T visitSentenciaIf(ZetarianoParser.SentenciaIfContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}

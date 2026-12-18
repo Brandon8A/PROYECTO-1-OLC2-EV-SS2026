@@ -1,5 +1,7 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
+
 public class LiteralZ extends ExpresionZ {
 
     private Object valor;
@@ -17,5 +19,10 @@ public class LiteralZ extends ExpresionZ {
 
     public String getTipo() {
         return tipo;
+    }
+
+    @Override
+    public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarLiteral(this);
     }
 }

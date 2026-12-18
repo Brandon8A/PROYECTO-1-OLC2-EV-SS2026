@@ -628,6 +628,16 @@ public interface ZetarianoListener extends ParseTreeListener {
 	 */
 	void exitSentenciaInstruccion(ZetarianoParser.SentenciaInstruccionContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link ZetarianoParser#sentenciaLlamadaMiembro}.
+	 * @param ctx the parse tree
+	 */
+	void enterSentenciaLlamadaMiembro(ZetarianoParser.SentenciaLlamadaMiembroContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link ZetarianoParser#sentenciaLlamadaMiembro}.
+	 * @param ctx the parse tree
+	 */
+	void exitSentenciaLlamadaMiembro(ZetarianoParser.SentenciaLlamadaMiembroContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link ZetarianoParser#sentenciaIf}.
 	 * @param ctx the parse tree
 	 */
