@@ -117,6 +117,7 @@ com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/declaracion/Decl
 com/mycompany/proyecto_1_olc2_ev_2026/frontend/ide/PanelArbolCarpetas$ArbolRenderer.class
 com/mycompany/pig_latin/PigLatinParser$AsignarVariableContext.class
 com/mycompany/y/yParser$DeclVariableContext.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/SentenciaLlamadaMiembroZ.class
 com/mycompany/zetariano/ZetarianoParser$DefClaseContext.class
 com/mycompany/y/yParser$ParametroArregloContext.class
 com/mycompany/zetariano/ZetarianoParser$DeclAsignArregloContext.class

@@ -32,9 +32,7 @@ public class Proyecto_1_OLC2_EV_2026 {
         /*
         CompiladorIDE ide = new CompiladorIDE();
         ide.iniciarVisual();
-*/
-
-
+         */
     }
 
     public static void pruebas() {
@@ -42,10 +40,13 @@ public class Proyecto_1_OLC2_EV_2026 {
         String codigo = """
                     public class Estudiante {
                     
-                        String nombre;
+                        public void evaluar() {
                     
-                        public Estudiante() {
-                            this.edad;
+                            if (true) {
+                                int resultado = 10;
+                            }
+                    
+                            resultado = 20;
                         }
                     }
                     """;

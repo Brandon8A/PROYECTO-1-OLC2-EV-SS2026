@@ -44,9 +44,7 @@ public class TablaSimbolosZ {
 
     // COMPROBAR SI DOS SIMBOLOS PERTENECEN AL MISMO AMBITO
     // Y TIENEN EL MISMO NOMBRE
-    private boolean mismoAmbitoYNombre(
-            SimboloZ primero,
-            SimboloZ segundo) {
+    private boolean mismoAmbitoYNombre(SimboloZ primero, SimboloZ segundo) {
 
         return Objects.equals(primero.getAmbito(), segundo.getAmbito())
                 && Objects.equals(primero.getNombre(), segundo.getNombre());
@@ -121,9 +119,7 @@ public class TablaSimbolosZ {
     }
 
     // BUSCAR SIMBOLOS POR NOMBRE Y AMBITO
-    public List<SimboloZ> buscarEnAmbito(
-            String nombre,
-            String ambito) {
+    public List<SimboloZ> buscarEnAmbito(String nombre, String ambito) {
 
         List<SimboloZ> resultado = new ArrayList<>();
 
@@ -140,10 +136,7 @@ public class TablaSimbolosZ {
     }
 
     // BUSCAR UN SIMBOLO POR NOMBRE, AMBITO Y CATEGORIA
-    public List<SimboloZ> buscarPorCategoria(
-            String nombre,
-            String ambito,
-            Categoria categoria) {
+    public List<SimboloZ> buscarPorCategoria(String nombre, String ambito, Categoria categoria) {
 
         List<SimboloZ> resultado = new ArrayList<>();
 
@@ -161,11 +154,7 @@ public class TablaSimbolosZ {
     }
 
     // BUSCAR UN METODO O CONSTRUCTOR POR SU FIRMA
-    public SimboloZ buscarPorFirma(
-            String nombre,
-            String ambito,
-            Categoria categoria,
-            List<com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.tipos.TipoSemanticoZ> parametros) {
+    public SimboloZ buscarPorFirma(String nombre, String ambito, Categoria categoria, List<com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.tipos.TipoSemanticoZ> parametros) {
 
         for (SimboloZ simbolo : simbolos) {
 

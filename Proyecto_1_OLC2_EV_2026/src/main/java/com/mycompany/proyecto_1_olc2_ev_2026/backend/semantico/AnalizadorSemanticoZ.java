@@ -24,7 +24,10 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.Acce
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoPropiedadZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.LlamadaMetodoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.AsignacionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.CondicionalZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.ElseIfZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionArregloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionObjetoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionVariableZ;
@@ -32,6 +35,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.C
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.funcion_especial.ImprimirZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaLlamadaMiembroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.entorno.EntornoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.errores.GestorErroresSemanticosZ;
@@ -66,6 +70,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     private String claseActual = null;
     private boolean dentroDeInstancia = false;
+    private int contadorAmbitos = 0;
 
     public AnalizadorSemanticoZ() {
 
@@ -93,16 +98,13 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     // INICIAR UN NUEVO ANALISIS
     public void iniciarAnalisis(ProgramaZ programa) {
-
+        contadorAmbitos = 0;
         this.raiz = programa;
-
         inicializarComponentes();//Reinicio de valores de la clase
-
         if (programa == null) {
             agregarError(0, 0, "No se proporcionó un programa para analizar.");
             return;
         }
-
         programa.accept(this);
     }
 
@@ -111,7 +113,17 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         entornoActual = entornoActual.crearHijo(nombre);
     }
 
-    // SALIR DEL AMBITO ACTUAL
+// CREAR Y ENTRAR A UN AMBITO CON IDENTIFICADOR UNICO
+    public void entrarAmbitoUnico(String nombre) {
+
+        contadorAmbitos++;
+
+        String nombreUnico = nombre + "_" + contadorAmbitos;
+
+        entornoActual = entornoActual.crearHijo(nombreUnico);
+    }
+
+// SALIR DEL AMBITO ACTUAL
     public void salirAmbito() {
         if (entornoActual.getPadre() != null) {
             entornoActual = entornoActual.getPadre();
@@ -212,18 +224,39 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             }
         }
 
-        // Recorrer la clase principal
-        if (programa.getClase() != null) {
-
-            programa.getClase().accept(this);
-
-        } else {
+        // Validar que existan clases
+        if (programa.getClases() == null || programa.getClases().isEmpty()) {
 
             agregarError(
                     programa.getLinea(),
                     programa.getColumna(),
-                    "El programa no contiene una clase principal."
+                    "El programa no contiene clases."
             );
+
+            return;
+        }
+
+        // Lista de clases registradas correctamente
+        List<ClaseZ> clasesRegistradas = new ArrayList<>();
+
+        // PRIMERA FASE: Registrar todas las clases
+        for (ClaseZ clase : programa.getClases()) {
+
+            if (clase != null && registrarClase(clase)) {
+                clasesRegistradas.add(clase);
+            }
+        }
+
+        // SEGUNDA FASE: Registrar los miembros de todas las clases
+        for (ClaseZ clase : clasesRegistradas) {
+
+            registrarMiembrosClase(clase);
+        }
+
+        // TERCERA FASE: Analizar los cuerpos de todas las clases
+        for (ClaseZ clase : clasesRegistradas) {
+
+            analizarCuerposClase(clase);
         }
     }
 
@@ -242,82 +275,22 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     @Override
     public void visitarClase(ClaseZ clase) {
 
-        // Registrar el tipo de la clase
-        boolean tipoRegistrado = tablaTipos.registrarTipo(clase.getNombre(), false);
-
-        if (!tipoRegistrado) {
-            agregarError(
-                    clase.getLinea(),
-                    clase.getColumna(),
-                    "El tipo '" + clase.getNombre() + "' ya existe."
-            );
+        if (clase == null) {
             return;
         }
 
-        //Crear el símbolo de la clase
-        SimboloZ simboloClase = new SimboloZ(
-                clase.getNombre(),
-                SimboloZ.Categoria.CLASE,
-                null,
-                entornoGlobal.getIdentificador(),
-                "PUBLIC"
-        );
-
-        String claseAnterior = claseActual;
-        claseActual = clase.getNombre();
-        simboloClase.setClasePadre(clase.getClasePadre());
-
-        // Registrar el símbolo
-        if (!entornoGlobal.registrarSimbolo(simboloClase)) {
-
-            agregarError(
-                    clase.getLinea(),
-                    clase.getColumna(),
-                    "La clase '" + clase.getNombre()
-                    + "' ya está declarada."
-            );
-
-            return;
-        }
-
-        // Entrar al ámbito de la clase
-        entrarAmbito(clase.getNombre());
-
-        try {
-
-            // Recorrer los miembros de la clase
-            if (clase.getMiembros() != null) {
-
-                for (MiembroClaseZ miembro : clase.getMiembros()) {
-
-                    if (miembro != null) {
-                        miembro.accept(this);
-                    }
-                }
-            }
-
-        } finally {
-
-            //Garantizamos que salga del ámbito de la clase
-            salirAmbito();
-            claseActual = claseAnterior;
-        }
+        analizarMiembrosClase(clase);
     }
 
     @Override
     public void visitarAtributoClase(AtributoClaseZ atributo) {
-
         // Guardar el contexto anterior
         SimboloZ.Categoria categoriaAnterior = categoriaDeclaracionActual;
-
         String modificadorAnterior = modificadorAccesoActual;
-
         try {
-
             // Establecer el contexto de atributo
             categoriaDeclaracionActual = SimboloZ.Categoria.ATRIBUTO;
             modificadorAccesoActual = atributo.getModificadorAcceso();
-
             // Obtener la declaracion contenida
             if (atributo.getDeclaracion() == null) {
                 agregarError(
@@ -327,12 +300,9 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 );
                 return;
             }
-
             // Delegar el analisis al nodo de declaración
             atributo.getDeclaracion().accept(this);
-
         } finally {
-
             // Restaurar el contexto anterior
             categoriaDeclaracionActual = categoriaAnterior;
             modificadorAccesoActual = modificadorAnterior;
@@ -621,17 +591,12 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
      * @return
      */
     private SimboloZ buscarIdentificador(String nombre) {
-
+        // Buscar primero en el ámbito actual y sus padres
         EntornoZ actual = entornoActual;
-
         while (actual != null) {
-
             List<SimboloZ> encontrados = actual.buscarLocal(nombre);
-
             for (SimboloZ simbolo : encontrados) {
-
                 SimboloZ.Categoria categoria = simbolo.getCategoria();
-
                 if (categoria == SimboloZ.Categoria.VARIABLE
                         || categoria == SimboloZ.Categoria.PARAMETRO
                         || categoria == SimboloZ.Categoria.ATRIBUTO) {
@@ -639,10 +604,20 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                     return simbolo;
                 }
             }
-
             actual = actual.getPadre();
         }
-
+        // Si no se encontró, buscar como atributo de la clase actual
+        if (claseActual != null) {
+            String ambitoClase = entornoGlobal.getIdentificador() + "." + claseActual;
+            List<SimboloZ> atributos = tablaSimbolos.buscarPorCategoria(
+                    nombre,
+                    ambitoClase,
+                    SimboloZ.Categoria.ATRIBUTO
+            );
+            if (!atributos.isEmpty()) {
+                return atributos.get(0);
+            }
+        }
         return null;
     }
 
@@ -1118,70 +1093,110 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarAccesoMiembro(AccesoMiembroZ acceso) {
-
         if (acceso == null || acceso.getBase() == null) {
             tipoExpresionActual = null;
             return;
         }
+        // CASO ESPECIAL: llamada a un método independiente
+        if (acceso.getBase() instanceof IdentificadorZ identificador
+                && !identificador.getNombre().equals("this")
+                && acceso.getAccesos() != null
+                && !acceso.getAccesos().isEmpty()
+                && acceso.getAccesos().get(0) instanceof LlamadaMetodoZ llamada) {
 
-        // Identificar si la expresión base es this.
-        if (acceso.getBase() instanceof IdentificadorZ identificador && identificador.getNombre().equals("this")) {
-
-            // Validar el contexto de instancia.
-            if (!dentroDeInstancia || claseActual == null) {
-                agregarError(
-                        acceso.getLinea(),
-                        acceso.getColumna(),
-                        "'this' solamente puede utilizarse "
-                        + "dentro de constructores y métodos de instancia."
-                );
+            if (claseActual == null) {
                 tipoExpresionActual = null;
                 return;
             }
 
-            // Obtener el ámbito de la clase actual.
-            String ambitoClase = entornoGlobal.getIdentificador() + "." + claseActual;
+            // Obtener el ámbito de la clase actual
+            String ambitoClase = entornoGlobal.getIdentificador()
+                    + "." + claseActual;
 
-            TipoSemanticoZ tipoResultado = tablaTipos.obtenerTipo(claseActual);
+            // Analizar los argumentos
+            List<TipoSemanticoZ> tiposArgumentos = new ArrayList<>();
 
-            // Resolver los accesos encadenados.
-            if (acceso.getAccesos() != null) {
-                for (AccesoZ accesoActual : acceso.getAccesos()) {
-                    if (accesoActual instanceof AccesoPropiedadZ propiedad) {
-                        List<SimboloZ> encontrados = tablaSimbolos.buscarPorCategoria(
-                                propiedad.getNombre(),
-                                ambitoClase,
-                                SimboloZ.Categoria.ATRIBUTO
-                        );
-                        if (encontrados.isEmpty()) {
-                            agregarError(
-                                    propiedad.getLinea(),
-                                    propiedad.getColumna(),
-                                    "El atributo '" + propiedad.getNombre()
-                                    + "' no existe en la clase '"
-                                    + claseActual + "'."
-                            );
-                            tipoExpresionActual = null;
-                            return;
-                        }
-                        tipoResultado = encontrados.get(0).getTipo();
-                    } else {
-                        // Otros tipos de acceso se implementarán después.
-                        agregarError(
-                                accesoActual.getLinea(),
-                                accesoActual.getColumna(),
-                                "Este tipo de acceso todavía no está implementado."
-                        );
+            if (llamada.getArgumentos() != null) {
+
+                for (ExpresionZ argumento : llamada.getArgumentos()) {
+
+                    TipoSemanticoZ tipoArgumento = analizarExpresion(argumento);
+
+                    if (tipoArgumento == null) {
                         tipoExpresionActual = null;
                         return;
                     }
+
+                    tiposArgumentos.add(tipoArgumento);
                 }
             }
-            tipoExpresionActual = tipoResultado;
+
+            // Buscar el método en la clase actual
+            SimboloZ metodo = tablaSimbolos.buscarPorFirma(
+                    identificador.getNombre(),
+                    ambitoClase,
+                    SimboloZ.Categoria.METODO,
+                    tiposArgumentos
+            );
+
+            if (metodo == null) {
+
+                agregarError(
+                        identificador.getLinea(),
+                        identificador.getColumna(),
+                        "No existe un método '" + identificador.getNombre()
+                        + "' con los argumentos proporcionados "
+                        + "en la clase '" + claseActual + "'."
+                );
+
+                tipoExpresionActual = null;
+                return;
+            }
+
+            // Verificar si el método devuelve void
+            if (metodo.isVoid()) {
+
+                // Una llamada void no puede tener accesos posteriores
+                if (acceso.getAccesos().size() > 1) {
+
+                    AccesoZ siguienteAcceso = acceso.getAccesos().get(1);
+
+                    agregarError(
+                            siguienteAcceso.getLinea(),
+                            siguienteAcceso.getColumna(),
+                            "No se puede acceder a un atributo o método "
+                            + "sobre el resultado de una llamada void."
+                    );
+                }
+
+                tipoExpresionActual = null;
+                return;
+            }
+
+            // Verificar que el método tenga un tipo de retorno
+            if (metodo.getTipo() == null) {
+
+                agregarError(
+                        identificador.getLinea(),
+                        identificador.getColumna(),
+                        "No se pudo determinar el tipo de retorno "
+                        + "del método '" + identificador.getNombre() + "'."
+                );
+
+                tipoExpresionActual = null;
+                return;
+            }
+
+            // Resolver los accesos posteriores utilizando el tipo retornado
+            tipoExpresionActual = resolverAccesosMiembro(
+                    metodo.getTipo(),
+                    acceso.getAccesos().subList(1, acceso.getAccesos().size())
+            );
+
             return;
         }
 
-        // Comportamiento anterior para otras expresiones base.
+        // FLUJO ORIGINAL: resolver el tipo de la expresión base
         TipoSemanticoZ tipoBase = analizarExpresion(acceso.getBase());
 
         if (tipoBase == null) {
@@ -1189,19 +1204,8 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
-        if (acceso.getAccesos() == null || acceso.getAccesos().isEmpty()) {
-            tipoExpresionActual = tipoBase;
-            return;
-        }
-
-        agregarError(
-                acceso.getLinea(),
-                acceso.getColumna(),
-                "No se ha implementado todavía la resolución "
-                + "de accesos a propiedades, índices y métodos."
-        );
-
-        tipoExpresionActual = null;
+        // Resolver los accesos encadenados
+        tipoExpresionActual = resolverAccesosMiembro(tipoBase, acceso.getAccesos());
     }
 
     @Override
@@ -1261,6 +1265,93 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     }
 
     @Override
+    public void visitarSentenciaLlamadaMiembro(SentenciaLlamadaMiembroZ sentencia) {
+        if (sentencia == null || sentencia.getAcceso() == null) {
+            return;
+        }
+        sentencia.getAcceso().accept(this);
+    }
+
+    private void analizarMiembrosClase(ClaseZ clase) {
+
+        String claseAnterior = claseActual;
+        claseActual = clase.getNombre();
+
+        entrarAmbito(clase.getNombre());
+
+        try {
+
+            if (clase.getMiembros() != null) {
+
+                for (MiembroClaseZ miembro : clase.getMiembros()) {
+
+                    if (miembro != null) {
+                        miembro.accept(this);
+                    }
+                }
+            }
+
+        } finally {
+
+            salirAmbito();
+            claseActual = claseAnterior;
+        }
+    }
+
+    private boolean registrarClase(ClaseZ clase) {
+
+        // Validar que el tipo no exista
+        if (tablaTipos.existeTipo(clase.getNombre())) {
+
+            agregarError(
+                    clase.getLinea(),
+                    clase.getColumna(),
+                    "El tipo '" + clase.getNombre() + "' ya existe."
+            );
+
+            return false;
+        }
+
+        // Crear el símbolo de la clase
+        SimboloZ simboloClase = new SimboloZ(
+                clase.getNombre(),
+                SimboloZ.Categoria.CLASE,
+                null,
+                entornoGlobal.getIdentificador(),
+                "PUBLIC"
+        );
+
+        simboloClase.setClasePadre(clase.getClasePadre());
+
+        // Registrar el símbolo
+        if (!entornoGlobal.registrarSimbolo(simboloClase)) {
+
+            agregarError(
+                    clase.getLinea(),
+                    clase.getColumna(),
+                    "La clase '" + clase.getNombre()
+                    + "' ya está declarada."
+            );
+
+            return false;
+        }
+
+        // Registrar el tipo
+        if (!tablaTipos.registrarTipo(clase.getNombre(), false)) {
+
+            agregarError(
+                    clase.getLinea(),
+                    clase.getColumna(),
+                    "El tipo '" + clase.getNombre() + "' ya existe."
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
+    @Override
     public void visitarInstanciaObjeto(InstanciaObjetoZ instancia) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
@@ -1277,6 +1368,699 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarLlamadaMetodo(LlamadaMetodoZ llamada) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
+    }
+
+    private void registrarFirmaMetodo(FuncionZ funcion) {
+
+        List<TipoSemanticoZ> tiposParametros = new ArrayList<>();
+
+        // Validar el tipo de retorno
+        TipoSemanticoZ tipoRetorno = null;
+
+        if (!funcion.isVoid()) {
+
+            if (funcion.getTipoRetorno() == null) {
+
+                agregarError(
+                        funcion.getLinea(),
+                        funcion.getColumna(),
+                        "El método '" + funcion.getNombre()
+                        + "' no tiene un tipo de retorno definido."
+                );
+
+                return;
+            }
+
+            tipoRetorno = tablaTipos.obtenerTipo(
+                    funcion.getTipoRetorno().getNombre()
+            );
+
+            if (tipoRetorno == null) {
+
+                agregarError(
+                        funcion.getLinea(),
+                        funcion.getColumna(),
+                        "El tipo de retorno '"
+                        + funcion.getTipoRetorno().getNombre()
+                        + "' no está declarado."
+                );
+
+                return;
+            }
+        }
+
+        // Validar los tipos de los parámetros
+        if (funcion.getParametros() != null) {
+
+            for (ParametroZ parametro : funcion.getParametros()) {
+
+                if (parametro == null) {
+                    continue;
+                }
+
+                TipoSemanticoZ tipo = resolverTipoParametro(parametro);
+
+                if (tipo == null) {
+                    return;
+                }
+
+                tiposParametros.add(tipo);
+            }
+        }
+
+        // Crear el símbolo del método
+        SimboloZ simboloMetodo = new SimboloZ(
+                funcion.getNombre(),
+                SimboloZ.Categoria.METODO,
+                tipoRetorno,
+                entornoActual.getIdentificador(),
+                funcion.getModificadorAcceso()
+        );
+
+        simboloMetodo.setParametros(tiposParametros);
+        simboloMetodo.setSobrescribe(funcion.isSobrescribe());
+        simboloMetodo.setVoid(funcion.isVoid());
+
+        // Registrar la firma del método
+        if (!entornoActual.registrarSimbolo(simboloMetodo)) {
+
+            agregarError(
+                    funcion.getLinea(),
+                    funcion.getColumna(),
+                    "El método '" + simboloMetodo.getFirma()
+                    + "' ya está declarado en la clase."
+            );
+        }
+    }
+
+    private void registrarFirmaConstructor(ConstructorZ constructor) {
+
+        List<TipoSemanticoZ> tiposParametros = new ArrayList<>();
+
+        // Validar los tipos de los parámetros
+        if (constructor.getParametros() != null) {
+
+            for (ParametroZ parametro : constructor.getParametros()) {
+
+                if (parametro == null) {
+                    continue;
+                }
+
+                TipoSemanticoZ tipo = resolverTipoParametro(parametro);
+
+                if (tipo == null) {
+                    return;
+                }
+
+                tiposParametros.add(tipo);
+            }
+        }
+
+        // Crear el símbolo del constructor
+        SimboloZ simboloConstructor = new SimboloZ(
+                constructor.getNombre(),
+                SimboloZ.Categoria.CONSTRUCTOR,
+                null,
+                entornoActual.getIdentificador(),
+                constructor.getModificadorAcceso()
+        );
+
+        simboloConstructor.setParametros(tiposParametros);
+
+        // Registrar la firma del constructor
+        if (!entornoActual.registrarSimbolo(simboloConstructor)) {
+
+            agregarError(
+                    constructor.getLinea(),
+                    constructor.getColumna(),
+                    "El constructor '" + simboloConstructor.getFirma()
+                    + "' ya está declarado en la clase."
+            );
+        }
+    }
+
+    private void registrarMiembrosClase(ClaseZ clase) {
+
+        // Guardar el contexto anterior
+        String claseAnterior = claseActual;
+
+        claseActual = clase.getNombre();
+
+        // Entrar al ámbito de la clase
+        entrarAmbito(clase.getNombre());
+
+        try {
+
+            // Recorrer los miembros de la clase
+            if (clase.getMiembros() != null) {
+
+                for (MiembroClaseZ miembro : clase.getMiembros()) {
+
+                    if (miembro == null) {
+                        continue;
+                    }
+
+                    // Registrar atributos
+                    if (miembro instanceof AtributoClaseZ atributo) {
+
+                        atributo.accept(this);
+
+                        // Registrar firmas de métodos
+                    } else if (miembro instanceof FuncionZ funcion) {
+
+                        registrarFirmaMetodo(funcion);
+
+                        // Registrar firmas de constructores
+                    } else if (miembro instanceof ConstructorZ constructor) {
+
+                        registrarFirmaConstructor(constructor);
+                    }
+                }
+            }
+
+        } finally {
+
+            // Restaurar el ámbito y la clase anterior
+            salirAmbito();
+            claseActual = claseAnterior;
+        }
+    }
+
+    private void analizarCuerposClase(ClaseZ clase) {
+
+        // Guardar el contexto anterior
+        String claseAnterior = claseActual;
+
+        claseActual = clase.getNombre();
+
+        // Entrar al ámbito de la clase
+        entrarAmbito(clase.getNombre());
+
+        try {
+
+            // Recorrer los miembros de la clase
+            if (clase.getMiembros() != null) {
+
+                for (MiembroClaseZ miembro : clase.getMiembros()) {
+
+                    if (miembro == null) {
+                        continue;
+                    }
+
+                    // Analizar el cuerpo de los métodos
+                    if (miembro instanceof FuncionZ funcion) {
+
+                        analizarCuerpoMetodo(funcion);
+
+                        // Analizar el cuerpo de los constructores
+                    } else if (miembro instanceof ConstructorZ constructor) {
+
+                        analizarCuerpoConstructor(constructor);
+                    }
+                }
+            }
+
+        } finally {
+
+            // Restaurar el ámbito y la clase anterior
+            salirAmbito();
+            claseActual = claseAnterior;
+        }
+    }
+
+    private void analizarCuerpoMetodo(FuncionZ funcion) {
+
+        // Obtener los tipos de los parámetros
+        List<TipoSemanticoZ> tiposParametros = new ArrayList<>();
+
+        if (funcion.getParametros() != null) {
+
+            for (ParametroZ parametro : funcion.getParametros()) {
+
+                if (parametro == null) {
+                    continue;
+                }
+
+                TipoSemanticoZ tipo = resolverTipoParametro(parametro);
+
+                if (tipo == null) {
+                    return;
+                }
+
+                tiposParametros.add(tipo);
+            }
+        }
+
+        // Obtener la firma del método
+        SimboloZ simboloMetodo = tablaSimbolos.buscarPorFirma(
+                funcion.getNombre(),
+                entornoActual.getIdentificador(),
+                SimboloZ.Categoria.METODO,
+                tiposParametros
+        );
+
+        if (simboloMetodo == null) {
+            return;
+        }
+
+        // Entrar al ámbito del método
+        entrarAmbito(simboloMetodo.getFirma());
+
+        boolean contextoAnterior = dentroDeInstancia;
+        dentroDeInstancia = true;
+
+        try {
+
+            // Registrar los parámetros
+            if (funcion.getParametros() != null) {
+
+                for (ParametroZ parametro : funcion.getParametros()) {
+
+                    if (parametro != null) {
+                        parametro.accept(this);
+                    }
+                }
+            }
+
+            // Analizar el cuerpo
+            if (funcion.getCuerpo() != null) {
+                funcion.getCuerpo().accept(this);
+            }
+
+        } finally {
+
+            dentroDeInstancia = contextoAnterior;
+            salirAmbito();
+        }
+    }
+
+    private void analizarCuerpoConstructor(ConstructorZ constructor) {
+
+        // Obtener los tipos de los parámetros
+        List<TipoSemanticoZ> tiposParametros = new ArrayList<>();
+
+        if (constructor.getParametros() != null) {
+
+            for (ParametroZ parametro : constructor.getParametros()) {
+
+                if (parametro == null) {
+                    continue;
+                }
+
+                TipoSemanticoZ tipo = resolverTipoParametro(parametro);
+
+                if (tipo == null) {
+                    return;
+                }
+
+                tiposParametros.add(tipo);
+            }
+        }
+
+        // Obtener la firma del constructor
+        SimboloZ simboloConstructor = tablaSimbolos.buscarPorFirma(
+                constructor.getNombre(),
+                entornoActual.getIdentificador(),
+                SimboloZ.Categoria.CONSTRUCTOR,
+                tiposParametros
+        );
+
+        if (simboloConstructor == null) {
+            return;
+        }
+
+        // Entrar al ámbito del constructor
+        entrarAmbito(simboloConstructor.getFirma());
+
+        boolean contextoAnterior = dentroDeInstancia;
+        dentroDeInstancia = true;
+
+        try {
+
+            // Registrar los parámetros
+            if (constructor.getParametros() != null) {
+
+                for (ParametroZ parametro : constructor.getParametros()) {
+
+                    if (parametro != null) {
+                        parametro.accept(this);
+                    }
+                }
+            }
+
+            // Analizar el cuerpo
+            if (constructor.getCuerpo() != null) {
+                constructor.getCuerpo().accept(this);
+            }
+
+        } finally {
+
+            dentroDeInstancia = contextoAnterior;
+            salirAmbito();
+        }
+    }
+
+    private TipoSemanticoZ resolverAccesosMiembro(TipoSemanticoZ tipoInicial, List<AccesoZ> accesos) {
+        if (tipoInicial == null) {
+            return null;
+        }
+        if (accesos == null || accesos.isEmpty()) {
+            return tipoInicial;
+        }
+        TipoSemanticoZ tipoResultado = tipoInicial;
+        boolean resultadoVoid = false;
+        // Recorrer los accesos encadenados
+        for (int i = 0; i < accesos.size(); i++) {
+            AccesoZ accesoActual = accesos.get(i);
+            // No se puede continuar después de una llamada void
+            if (resultadoVoid) {
+                agregarError(
+                        accesoActual.getLinea(),
+                        accesoActual.getColumna(),
+                        "No se puede acceder a un atributo o método "
+                        + "sobre el resultado de una llamada void."
+                );
+                return null;
+            }
+
+            // Resolver acceso mediante índice
+            if (accesoActual instanceof AccesoIndiceZ indice) {
+
+                // Comprobar que el tipo actual sea un arreglo
+                if (!tipoResultado.esArreglo()) {
+
+                    agregarError(
+                            indice.getLinea(),
+                            indice.getColumna(),
+                            "No se puede acceder mediante un índice "
+                            + "a un valor de tipo '"
+                            + tipoResultado.getNombreCompleto() + "'."
+                    );
+
+                    return null;
+                }
+
+                // Analizar la expresión del índice
+                TipoSemanticoZ tipoIndice = analizarExpresion(
+                        indice.getIndice()
+                );
+
+                if (tipoIndice == null) {
+                    return null;
+                }
+
+                // Comprobar que el índice sea de tipo int
+                if (!tipoIndice.isPrimitivo()
+                        || tipoIndice.esArreglo()
+                        || !tipoIndice.getNombre().equals("int")) {
+
+                    agregarError(
+                            indice.getLinea(),
+                            indice.getColumna(),
+                            "El índice de un arreglo debe ser de tipo 'int'."
+                    );
+
+                    return null;
+                }
+
+                // Reducir una dimensión del arreglo
+                tipoResultado = new TipoSemanticoZ(
+                        tipoResultado.getNombre(),
+                        tipoResultado.isPrimitivo(),
+                        tipoResultado.getDimensiones() - 1
+                );
+
+                // Continuar con el siguiente acceso
+                continue;
+            }
+
+            // Validar el tipo del objeto receptor
+            if (tipoResultado.isPrimitivo() || tipoResultado.esArreglo()) {
+                agregarError(
+                        accesoActual.getLinea(),
+                        accesoActual.getColumna(),
+                        "No se pueden acceder a miembros de un valor "
+                        + "de tipo '" + tipoResultado.getNombreCompleto() + "'."
+                );
+                return null;
+            }
+
+            // Determinar la clase del objeto receptor
+            String claseReceptora = tipoResultado.getNombre();
+
+            if (!tablaTipos.existeTipo(claseReceptora)) {
+                agregarError(
+                        accesoActual.getLinea(),
+                        accesoActual.getColumna(),
+                        "El tipo '" + claseReceptora
+                        + "' no está registrado."
+                );
+                return null;
+            }
+
+            // Obtener el ámbito de la clase receptora
+            String ambitoClase = entornoGlobal.getIdentificador() + "." + claseReceptora;
+
+            // Resolver el acceso a propiedad
+            if (accesoActual instanceof AccesoPropiedadZ propiedad) {
+                String nombre = propiedad.getNombre();
+                boolean esLlamadaMetodo = i + 1 < accesos.size() && accesos.get(i + 1) instanceof LlamadaMetodoZ;
+                if (esLlamadaMetodo) {
+                    LlamadaMetodoZ llamada = (LlamadaMetodoZ) accesos.get(i + 1);
+                    List<TipoSemanticoZ> tiposArgumentos = new ArrayList<>();
+                    if (llamada.getArgumentos() != null) {
+                        for (ExpresionZ argumento : llamada.getArgumentos()) {
+                            TipoSemanticoZ tipoArgumento = analizarExpresion(argumento);
+                            if (tipoArgumento == null) {
+                                return null;
+                            }
+                            tiposArgumentos.add(tipoArgumento);
+                        }
+                    }
+                    SimboloZ metodo = tablaSimbolos.buscarPorFirma(
+                            nombre,
+                            ambitoClase,
+                            SimboloZ.Categoria.METODO,
+                            tiposArgumentos
+                    );
+                    if (metodo == null) {
+                        agregarError(
+                                propiedad.getLinea(),
+                                propiedad.getColumna(),
+                                "No existe un método '" + nombre
+                                + "' con los argumentos proporcionados "
+                                + "en la clase '" + claseReceptora + "'."
+                        );
+                        return null;
+                    }
+                    tipoResultado = metodo.getTipo();
+                    resultadoVoid = metodo.isVoid();
+                    if (!resultadoVoid && tipoResultado == null) {
+                        agregarError(
+                                propiedad.getLinea(),
+                                propiedad.getColumna(),
+                                "El método '" + nombre
+                                + "' no tiene un tipo de retorno válido."
+                        );
+                        return null;
+                    }
+                    i++;
+                } else {
+                    List<SimboloZ> encontrados
+                            = tablaSimbolos.buscarPorCategoria(
+                                    nombre,
+                                    ambitoClase,
+                                    SimboloZ.Categoria.ATRIBUTO
+                            );
+                    if (encontrados.isEmpty()) {
+                        agregarError(
+                                propiedad.getLinea(),
+                                propiedad.getColumna(),
+                                "El atributo '" + nombre
+                                + "' no existe en la clase '"
+                                + claseReceptora + "'."
+                        );
+                        return null;
+                    }
+                    tipoResultado = encontrados.get(0).getTipo();
+                    resultadoVoid = false;
+                }
+            } else {
+                agregarError(
+                        accesoActual.getLinea(),
+                        accesoActual.getColumna(),
+                        "Este tipo de acceso todavía no está implementado."
+                );
+                return null;
+            }
+        }
+        return tipoResultado;
+    }
+
+    @Override
+    public void visitarCondicional(CondicionalZ condicional) {
+
+        if (condicional == null) {
+            return;
+        }
+
+        // VALIDAR LA CONDICION DEL IF
+        validarCondicion(condicional.getCondicion(), condicional.getLinea(), condicional.getColumna());
+
+        // ANALIZAR EL BLOQUE IF
+        if (condicional.getBloqueIf() != null) {
+
+            //entrarAmbito("IF");
+            entrarAmbitoUnico("IF");
+
+            try {
+                condicional.getBloqueIf().accept(this);
+            } finally {
+                salirAmbito();
+            }
+        }
+
+        // ANALIZAR LAS RAMAS ELSE IF
+        if (condicional.getRamasElseIf() != null) {
+
+            for (ElseIfZ elseIf : condicional.getRamasElseIf()) {
+
+                if (elseIf != null) {
+                    elseIf.accept(this);
+                }
+            }
+        }
+
+        // ANALIZAR EL BLOQUE ELSE
+        if (condicional.getBloqueElse() != null) {
+
+            //entrarAmbito("ELSE");
+            entrarAmbitoUnico("ELSE");
+
+            try {
+                condicional.getBloqueElse().accept(this);
+            } finally {
+                salirAmbito();
+            }
+        }
+    }
+
+    @Override
+    public void visitarElseIf(ElseIfZ elseIf) {
+
+        if (elseIf == null) {
+            return;
+        }
+
+        // VALIDAR LA CONDICION DEL ELSE IF
+        validarCondicion(elseIf.getCondicion(), elseIf.getLinea(), elseIf.getColumna());
+
+        // ANALIZAR SU BLOQUE
+        if (elseIf.getBloque() != null) {
+
+            entrarAmbitoUnico("ELSE_IF");
+
+            try {
+                elseIf.getBloque().accept(this);
+            } finally {
+                salirAmbito();
+            }
+        }
+    }
+
+    private boolean validarCondicion(ExpresionZ condicion, int linea, int columna) {
+
+        if (condicion == null) {
+            agregarError(
+                    linea,
+                    columna,
+                    "La condición del condicional no puede estar vacía."
+            );
+            return false;
+        }
+        TipoSemanticoZ tipo = analizarExpresion(condicion);
+        if (tipo == null) {
+            return false;
+        }
+
+        if (!tipo.isPrimitivo() || tipo.esArreglo() || !tipo.getNombre().equals("boolean")) {
+            agregarError(
+                    linea,
+                    columna,
+                    "La condición debe ser de tipo 'boolean', "
+                    + "pero se obtuvo '" + tipo.getNombreCompleto() + "'."
+            );
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public void visitarAsignacion(AsignacionZ asignacion) {
+
+        if (asignacion == null || asignacion.getDestino() == null) {
+            return;
+        }
+
+        // Analizar el destino de la asignación.
+        TipoSemanticoZ tipoDestino = analizarExpresion(
+                asignacion.getDestino()
+        );
+
+        if (tipoDestino == null) {
+            return;
+        }
+
+        // Analizar el valor que se desea asignar.
+        TipoSemanticoZ tipoValor = analizarExpresion(
+                asignacion.getValor()
+        );
+
+        if (tipoValor == null) {
+            return;
+        }
+
+        // Comprobar compatibilidad de tipos.
+        if (!tiposCompatiblesAsignacion(tipoDestino, tipoValor)) {
+
+            agregarError(
+                    asignacion.getLinea(),
+                    asignacion.getColumna(),
+                    "No se puede asignar un valor de tipo '"
+                    + tipoValor.getNombreCompleto()
+                    + "' a un destino de tipo '"
+                    + tipoDestino.getNombreCompleto() + "'."
+            );
+        }
+    }
+
+    private boolean tiposCompatiblesAsignacion(
+            TipoSemanticoZ destino,
+            TipoSemanticoZ valor) {
+
+        if (destino == null || valor == null) {
+            return false;
+        }
+
+        // Los tipos deben tener las mismas dimensiones.
+        if (destino.getDimensiones() != valor.getDimensiones()) {
+            return false;
+        }
+
+        // Los tipos deben pertenecer a la misma categoría.
+        if (destino.isPrimitivo() != valor.isPrimitivo()) {
+            return false;
+        }
+
+        // Permitir asignaciones numéricas entre int y double.
+        if (destino.getDimensiones() == 0
+                && esTipoNumerico(destino)
+                && esTipoNumerico(valor)) {
+            return true;
+        }
+
+        // Comparar los tipos completos.
+        return destino.equals(valor);
     }
 }

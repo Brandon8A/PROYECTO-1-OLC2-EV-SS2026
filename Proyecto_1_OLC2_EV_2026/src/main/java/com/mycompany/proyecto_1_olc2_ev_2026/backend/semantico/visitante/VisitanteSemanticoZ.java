@@ -21,6 +21,9 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.Acce
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoMiembroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.AccesoPropiedadZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.acceso.LlamadaMetodoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.AsignacionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.CondicionalZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicional.ElseIfZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionArregloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionObjetoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionVariableZ;
@@ -28,6 +31,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.C
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.funcion_especial.ImprimirZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaLlamadaMiembroZ;
 
 /**
  *
@@ -82,5 +86,13 @@ public interface VisitanteSemanticoZ {
     void visitarImprimir(ImprimirZ imprimir);
     
     void visitarTernario(TernarioZ ternario);
+    
+    void visitarSentenciaLlamadaMiembro(SentenciaLlamadaMiembroZ sentencia);
+    
+    void visitarCondicional(CondicionalZ condicional);
+    
+    void visitarElseIf(ElseIfZ elseIf);
+    
+    void visitarAsignacion(AsignacionZ asignacion);
 
 }

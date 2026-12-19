@@ -261,8 +261,14 @@ public class ASTGraphviz {
                 agregarHijo(importacion, id);
             }
 
-            if (programa.getClase() != null) {
-                agregarHijo(programa.getClase(), id);
+            if (programa.getClases() != null) {
+
+                for (ClaseZ clase : programa.getClases()) {
+
+                    if (clase != null) {
+                        agregarHijo(clase, id);
+                    }
+                }
             }
 
         } else if (nodo instanceof ClaseZ clase) {

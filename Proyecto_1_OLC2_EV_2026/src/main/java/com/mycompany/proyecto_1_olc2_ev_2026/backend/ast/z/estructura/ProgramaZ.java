@@ -11,17 +11,24 @@ import java.util.List;
  *
  * @author brandon
  */
-public class ProgramaZ extends EstructuraZ{
-    
+public class ProgramaZ extends EstructuraZ {
+
     private List<PaqueteZ> paquetes;
     private List<ImportacionZ> importaciones;
-    private ClaseZ clase;
-    
-    public ProgramaZ(int linea, int columna, List<PaqueteZ> paquetes, List<ImportacionZ> importaciones, ClaseZ clase) {
+    private List<ClaseZ> clases;
+
+    public ProgramaZ(
+            int linea,
+            int columna,
+            List<PaqueteZ> paquetes,
+            List<ImportacionZ> importaciones,
+            List<ClaseZ> clases) {
+
         super(linea, columna);
+
         this.paquetes = paquetes;
         this.importaciones = importaciones;
-        this.clase = clase;
+        this.clases = clases;
     }
 
     public List<PaqueteZ> getPaquetes() {
@@ -32,15 +39,12 @@ public class ProgramaZ extends EstructuraZ{
         return importaciones;
     }
 
-    public ClaseZ getClase() {
-        return clase;
+    public List<ClaseZ> getClases() {
+        return clases;
     }
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
         visitante.visitarPrograma(this);
     }
-    
-    
-    
 }

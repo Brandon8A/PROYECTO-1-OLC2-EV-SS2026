@@ -39,6 +39,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.P
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.funcion_especial.ImprimirZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.ContinuarZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.RetornoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaLlamadaMiembroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.do_while.DoWhileZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.forZ.ForZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.CasoZ;
@@ -71,12 +72,12 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitPrograma(ZetarianoParser.ProgramaContext ctx) {
+
         Token token = ctx.getStart();
 
         List<PaqueteZ> paquetes = new ArrayList<>();
         List<ImportacionZ> importaciones = new ArrayList<>();
-
-        ClaseZ clase = null;
+        List<ClaseZ> clases = new ArrayList<>();
 
         // PAQUETES
         for (var paqueteCtx : ctx.defPackage()) {
@@ -98,11 +99,14 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
             }
         }
 
-        // CLASE
-        ASTNodo nodoClase = visit(ctx.defClase());
+        // CLASES
+        for (var claseCtx : ctx.defClase()) {
 
-        if (nodoClase instanceof ClaseZ claseZ) {
-            clase = claseZ;
+            ASTNodo nodoClase = visit(claseCtx);
+
+            if (nodoClase instanceof ClaseZ clase) {
+                clases.add(clase);
+            }
         }
 
         return new ProgramaZ(
@@ -110,7 +114,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
                 columna(token),
                 paquetes,
                 importaciones,
-                clase
+                clases
         );
     }
 
@@ -874,9 +878,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         if (ctx.idAsignacion() != null) {
 
-            ExpresionZ destino = construirReferenciaAsignable(
-                    ctx.idAsignacion().referenciaAsignable()
-            );
+            ExpresionZ destino = construirReferenciaAsignable(ctx.idAsignacion().referenciaAsignable());
 
             ExpresionZ valor = (ExpresionZ) visit(ctx.expresion());
 
@@ -1062,29 +1064,16 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitAsignarVariableArreglo(ZetarianoParser.AsignarVariableArregloContext ctx) {
-
         Token token = ctx.getStart();
-
         ExpresionZ destino = construirReferenciaAsignable(ctx.idAsignacion().referenciaAsignable());
-
         ExpresionZ valor;
-
         if (ctx.valorArreglo() != null) {
-
-            valor = construirValorArreglo(
-                    ctx.valorArreglo()
-            );
-
+            valor = construirValorArreglo(ctx.valorArreglo());
         } else if (ctx.instanciaArreglo() != null) {
-
-            valor = construirInstanciaArreglo(
-                    ctx.instanciaArreglo()
-            );
-
+            valor = construirInstanciaArreglo(ctx.instanciaArreglo());
         } else {
             return null;
         }
-
         return new AsignacionZ(
                 linea(token),
                 columna(token),
@@ -1720,5 +1709,39 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         return null;
     }
+
+    @Override
+    public ASTNodo visitSentenciaLlamadaMiembro(ZetarianoParser.SentenciaLlamadaMiembroContext ctx) {
+        Token token = ctx.getStart();
+        AccesoMiembroZ acceso = (AccesoMiembroZ) visit(ctx.accesoMiembro());
+        return new SentenciaLlamadaMiembroZ(
+                linea(token),
+                columna(token),
+                acceso
+        );
+    }
+
+    @Override
+    public ASTNodo visitSentenciaInstruccion(ZetarianoParser.SentenciaInstruccionContext ctx) {
+        if (ctx.sentenciaIf() != null) {
+            return visit(ctx.sentenciaIf());
+        }
+
+        if (ctx.sentenciaSwitch() != null) {
+            return visit(ctx.sentenciaSwitch());
+        }
+
+        if (ctx.sentenciaCiclo() != null) {
+            return visit(ctx.sentenciaCiclo());
+        }
+
+        if (ctx.sentenciaLlamadaMiembro() != null) {
+            return visit(ctx.sentenciaLlamadaMiembro());
+        }
+
+        return null;
+    }
+
+    
 
 }

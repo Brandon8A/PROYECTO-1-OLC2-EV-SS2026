@@ -1,7 +1,7 @@
 grammar Zetariano;
 
 //GRAMATICA
-programa:   defPackage* defImport* defClase EOF;
+programa:   defPackage* defImport* defClase+ EOF;
 
 defPackage: PACKAGE pathPackage ';';
 

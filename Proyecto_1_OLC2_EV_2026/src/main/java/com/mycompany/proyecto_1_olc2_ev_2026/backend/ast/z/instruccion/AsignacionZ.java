@@ -36,6 +36,6 @@ public class AsignacionZ extends InstruccionZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
-        
+        visitante.visitarAsignacion(this);
     }
 }

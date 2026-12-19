@@ -72,6 +72,7 @@
 /home/brandon/Documentos/SAN CARLOS/CUNOC/EV/COMPI 2/PROYECTO 1/PROYECTO-1-OLC2-EV-SS2026/Proyecto_1_OLC2_EV_2026/src/main/java/com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/ContinuarZ.java
 /home/brandon/Documentos/SAN CARLOS/CUNOC/EV/COMPI 2/PROYECTO 1/PROYECTO-1-OLC2-EV-SS2026/Proyecto_1_OLC2_EV_2026/src/main/java/com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/RetornoZ.java
 /home/brandon/Documentos/SAN CARLOS/CUNOC/EV/COMPI 2/PROYECTO 1/PROYECTO-1-OLC2-EV-SS2026/Proyecto_1_OLC2_EV_2026/src/main/java/com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/SentenciaControlZ.java
+/home/brandon/Documentos/SAN CARLOS/CUNOC/EV/COMPI 2/PROYECTO 1/PROYECTO-1-OLC2-EV-SS2026/Proyecto_1_OLC2_EV_2026/src/main/java/com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/SentenciaLlamadaMiembroZ.java
 /home/brandon/Documentos/SAN CARLOS/CUNOC/EV/COMPI 2/PROYECTO 1/PROYECTO-1-OLC2-EV-SS2026/Proyecto_1_OLC2_EV_2026/src/main/java/com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/do_while/DoWhileZ.java
 /home/brandon/Documentos/SAN CARLOS/CUNOC/EV/COMPI 2/PROYECTO 1/PROYECTO-1-OLC2-EV-SS2026/Proyecto_1_OLC2_EV_2026/src/main/java/com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/forZ/ForZ.java
 /home/brandon/Documentos/SAN CARLOS/CUNOC/EV/COMPI 2/PROYECTO 1/PROYECTO-1-OLC2-EV-SS2026/Proyecto_1_OLC2_EV_2026/src/main/java/com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/switchz/CasoZ.java

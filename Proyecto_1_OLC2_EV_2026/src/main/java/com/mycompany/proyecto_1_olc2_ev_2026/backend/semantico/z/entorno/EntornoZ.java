@@ -76,16 +76,12 @@ public class EntornoZ {
 
     // BUSCAR UN SIMBOLO EN EL AMBITO ACTUAL
     public List<SimboloZ> buscarLocal(String nombre) {
-
         List<SimboloZ> resultado = new ArrayList<>();
-
         for (SimboloZ simbolo : simbolosLocales) {
-
             if (simbolo.getNombre().equals(nombre)) {
                 resultado.add(simbolo);
             }
         }
-
         return resultado;
     }
 
