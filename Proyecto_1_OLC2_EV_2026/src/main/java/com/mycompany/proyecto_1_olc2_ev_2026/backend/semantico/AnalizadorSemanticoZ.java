@@ -833,11 +833,9 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     }
 
     private boolean esTipoNumerico(TipoSemanticoZ tipo) {
-
         if (tipo == null) {
             return false;
         }
-
         return tipo.getNombre().equals("int") || tipo.getNombre().equals("double");
     }
 
@@ -2012,7 +2010,26 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
-        // Analizar el valor que se desea asignar.
+        String operador = asignacion.getOperador();
+
+        // Operadores de incremento y decremento.
+        if ("++".equals(operador) || "--".equals(operador)) {
+
+            if (!esTipoNumerico(tipoDestino)
+                    || tipoDestino.esArreglo()) {
+
+                agregarError(
+                        asignacion.getLinea(),
+                        asignacion.getColumna(),
+                        "El operador '" + operador
+                        + "' solamente puede utilizarse con tipos numéricos."
+                );
+            }
+
+            return;
+        }
+
+        // Analizar el valor de la asignación.
         TipoSemanticoZ tipoValor = analizarExpresion(
                 asignacion.getValor()
         );
@@ -2021,7 +2038,28 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
-        // Comprobar compatibilidad de tipos.
+        // Operadores de asignación compuesta.
+        if ("+=".equals(operador)
+                || "-=".equals(operador)
+                || "*=".equals(operador)) {
+
+            if (!esTipoNumerico(tipoDestino)
+                    || !esTipoNumerico(tipoValor)
+                    || tipoDestino.esArreglo()
+                    || tipoValor.esArreglo()) {
+
+                agregarError(
+                        asignacion.getLinea(),
+                        asignacion.getColumna(),
+                        "El operador '" + operador
+                        + "' solamente puede utilizarse con tipos numéricos."
+                );
+            }
+
+            return;
+        }
+
+        // Asignación simple.
         if (!tiposCompatiblesAsignacion(tipoDestino, tipoValor)) {
 
             agregarError(
@@ -2035,9 +2073,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         }
     }
 
-    private boolean tiposCompatiblesAsignacion(
-            TipoSemanticoZ destino,
-            TipoSemanticoZ valor) {
+    private boolean tiposCompatiblesAsignacion(TipoSemanticoZ destino, TipoSemanticoZ valor) {
 
         if (destino == null || valor == null) {
             return false;

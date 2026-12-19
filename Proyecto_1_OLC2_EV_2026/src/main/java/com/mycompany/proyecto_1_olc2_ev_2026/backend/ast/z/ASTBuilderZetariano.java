@@ -1007,61 +1007,6 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
-    private ExpresionZ construirReferencia(boolean esThis, List<String> nombres, List<ExpresionZ> indices, Token token) {
-        String nombreBase;
-
-        int inicioPropiedades;
-
-        if (esThis) {
-            nombreBase = "this";
-            inicioPropiedades = 0;
-        } else {
-            if (nombres.isEmpty()) {
-                return null;
-            }
-
-            nombreBase = nombres.get(0);
-            inicioPropiedades = 1;
-        }
-
-        ExpresionZ base = new IdentificadorZ(
-                linea(token),
-                columna(token),
-                nombreBase
-        );
-
-        List<AccesoZ> accesos = new ArrayList<>();
-
-        for (int i = inicioPropiedades; i < nombres.size(); i++) {
-
-            accesos.add(new AccesoPropiedadZ(
-                    linea(token),
-                    columna(token),
-                    nombres.get(i)
-            ));
-        }
-
-        for (ExpresionZ indice : indices) {
-
-            accesos.add(new AccesoIndiceZ(
-                    indice.getLinea(),
-                    indice.getColumna(),
-                    indice
-            ));
-        }
-
-        if (accesos.isEmpty()) {
-            return base;
-        }
-
-        return new AccesoMiembroZ(
-                linea(token),
-                columna(token),
-                base,
-                accesos
-        );
-    }
-
     @Override
     public ASTNodo visitAsignarVariableArreglo(ZetarianoParser.AsignarVariableArregloContext ctx) {
         Token token = ctx.getStart();
