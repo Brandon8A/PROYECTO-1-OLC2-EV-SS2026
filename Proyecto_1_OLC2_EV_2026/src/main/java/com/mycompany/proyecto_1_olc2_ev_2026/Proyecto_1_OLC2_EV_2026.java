@@ -39,17 +39,15 @@ public class Proyecto_1_OLC2_EV_2026 {
 
         String codigo = """
                     public class Departamento {
-                            public void obtenerNombre() {
-                                int[][] matriz;
-                                
-                                matriz = {
-                                    {1, 2, 3},
-                                    {4, 5}
-                                };
-                            }
+                        public void obtenerNombre() {
+                            Estudiante estudiante1 = new Persona();
+                            Estudiante estudiante2 = new int();
                         }
-                        
-                    public class Estudiante{}
+                    }
+                    
+                    public class Estudiante {
+                        public Estudiante() {}
+                    }
                     """;
 
         CharStream entrada = CharStreams.fromString(codigo);

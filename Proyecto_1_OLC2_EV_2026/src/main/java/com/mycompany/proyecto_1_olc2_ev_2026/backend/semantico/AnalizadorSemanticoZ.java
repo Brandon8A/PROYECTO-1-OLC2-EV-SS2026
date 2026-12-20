@@ -38,6 +38,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.F
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.funcion_especial.ImprimirZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaLlamadaMiembroZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.whileZ.WhileZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.entorno.EntornoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.errores.GestorErroresSemanticosZ;
@@ -324,47 +325,34 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     }
 
     private void registrarDeclaracion(int linea, int columna, TipoDatoZ tipoDato, String nombre, int dimensiones) {
-
         // Comprobar que exista un tipo declarado
         if (tipoDato == null) {
-
             agregarError(
                     linea,
                     columna,
                     "La declaración de '" + nombre + "' no tiene un tipo definido."
             );
-
             return;
         }
-
         //Visitar el nodo del tipo
         tipoDato.accept(this);
-
         //Buscar el tipo 
         TipoSemanticoZ tipoSemantico;
-
         if (dimensiones == 0) {
-
             tipoSemantico = tablaTipos.obtenerTipo(tipoDato.getNombre());
-
         } else {
-
             tipoSemantico = tablaTipos.obtenerTipoArreglo(tipoDato.getNombre(), dimensiones);
         }
-
         // Comprobar que el tipo exista
         if (tipoSemantico == null) {
-
             agregarError(
                     linea,
                     columna,
                     "El tipo '" + tipoDato.getNombre()
                     + "' no está declarado."
             );
-
             return;
         }
-
         // Crear el símbolo
         SimboloZ simbolo = new SimboloZ(
                 nombre,
@@ -373,10 +361,8 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 entornoActual.getIdentificador(),
                 modificadorAccesoActual
         );
-
         // Registrar el símbolo en el ámbito actual
         if (!entornoActual.registrarSimbolo(simbolo)) {
-
             agregarError(
                     linea,
                     columna,
@@ -388,6 +374,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     @Override
     public void visitarDeclaracionObjeto(DeclaracionObjetoZ declaracion) {
 
+        // Registrar la variable.
         registrarDeclaracion(
                 declaracion.getLinea(),
                 declaracion.getColumna(),
@@ -395,6 +382,41 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 declaracion.getNombre(),
                 0
         );
+
+        // Si no existe inicializador, finalizar.
+        if (declaracion.getInicializador() == null) {
+            return;
+        }
+
+        // Obtener el tipo declarado.
+        TipoSemanticoZ tipoDeclarado = tablaTipos.obtenerTipo(declaracion.getTipo().getNombre());
+
+        if (tipoDeclarado == null) {
+            return;
+        }
+
+        // Analizar la expresión inicializadora.
+        TipoSemanticoZ tipoInicializador = analizarExpresion(declaracion.getInicializador());
+
+        if (tipoInicializador == null) {
+            return;
+        }
+
+        // Comprobar compatibilidad entre ambos tipos.
+        if (!tiposCompatiblesAsignacion(tipoDeclarado, tipoInicializador)) {
+
+            agregarError(
+                    declaracion.getLinea(),
+                    declaracion.getColumna(),
+                    "No se puede inicializar la variable '"
+                    + declaracion.getNombre()
+                    + "' de tipo '"
+                    + tipoDeclarado.getNombreCompleto()
+                    + "' con un valor de tipo '"
+                    + tipoInicializador.getNombreCompleto()
+                    + "'."
+            );
+        }
     }
 
     @Override
@@ -1388,7 +1410,71 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarInstanciaObjeto(InstanciaObjetoZ instancia) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
+        if (instancia == null || instancia.getTipo() == null) {
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Validar que el tipo exista.
+        TipoSemanticoZ tipoObjeto = convertirTipo(instancia.getTipo());
+
+        if (tipoObjeto == null) {
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // No permitir instanciar tipos primitivos.
+        if (tipoObjeto.isPrimitivo()) {
+
+            agregarError(
+                    instancia.getLinea(),
+                    instancia.getColumna(),
+                    "No se puede instanciar el tipo primitivo '"
+                    + tipoObjeto.getNombre() + "'."
+            );
+
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Obtener los constructores de la clase.
+        List<SimboloZ> constructores = obtenerConstructoresClase(
+                tipoObjeto.getNombre()
+        );
+
+        // Obtener los tipos de los argumentos.
+        List<TipoSemanticoZ> tiposArgumentos = obtenerTiposArgumentos(
+                instancia.getArgumentos()
+        );
+
+        if (tiposArgumentos == null) {
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Buscar un constructor compatible.
+        SimboloZ constructor = buscarConstructorCompatible(
+                constructores,
+                tiposArgumentos
+        );
+
+        if (constructor == null) {
+
+            agregarError(
+                    instancia.getLinea(),
+                    instancia.getColumna(),
+                    "No existe un constructor compatible para la clase '"
+                    + tipoObjeto.getNombre()
+                    + "' con los argumentos proporcionados."
+            );
+
+            tipoExpresionActual = null;
+            return;
+        }
+
+        //La expresión representa una instancia de la clase.
+        tipoExpresionActual = tipoObjeto;
     }
 
     @Override
@@ -2051,9 +2137,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         }
 
         // Analizar el destino.
-        TipoSemanticoZ tipoDestino = analizarExpresion(
-                asignacion.getDestino()
-        );
+        TipoSemanticoZ tipoDestino = analizarExpresion(asignacion.getDestino());
 
         if (tipoDestino == null) {
             return;
@@ -2322,5 +2406,119 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 tipoBase.isPrimitivo(),
                 dimensiones.size()
         );
+    }
+
+    private List<SimboloZ> obtenerConstructoresClase(String nombreClase) {
+
+        if (nombreClase == null || entornoActual == null) {
+            return new ArrayList<>();
+        }
+
+        // Buscar el símbolo de la clase en la tabla global.
+        List<SimboloZ> clases = tablaSimbolos.buscarPorCategoria(
+                nombreClase,
+                "GLOBAL",
+                SimboloZ.Categoria.CLASE
+        );
+
+        if (clases.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        // Obtener el ámbito donde se registraron sus constructores.
+        String ambitoClase = clases.get(0).getAmbito()
+                + "." + nombreClase;
+
+        // Recuperar todos sus constructores.
+        return tablaSimbolos.buscarPorCategoria(
+                nombreClase,
+                ambitoClase,
+                SimboloZ.Categoria.CONSTRUCTOR
+        );
+    }
+
+    private List<TipoSemanticoZ> obtenerTiposArgumentos(List<ExpresionZ> argumentos) {
+
+        List<TipoSemanticoZ> tipos = new ArrayList<>();
+
+        if (argumentos == null) {
+            return tipos;
+        }
+
+        for (ExpresionZ argumento : argumentos) {
+
+            TipoSemanticoZ tipo = analizarExpresion(argumento);
+
+            if (tipo == null) {
+                return null;
+            }
+
+            tipos.add(tipo);
+        }
+
+        return tipos;
+    }
+
+    private SimboloZ buscarConstructorCompatible(List<SimboloZ> constructores, List<TipoSemanticoZ> tiposArgumentos) {
+
+        if (constructores == null || tiposArgumentos == null) {
+            return null;
+        }
+
+        for (SimboloZ constructor : constructores) {
+
+            List<TipoSemanticoZ> parametros = constructor.getParametros();
+
+            // Debe coincidir la cantidad de argumentos.
+            if (parametros.size() != tiposArgumentos.size()) {
+                continue;
+            }
+
+            boolean compatible = true;
+
+            for (int i = 0; i < parametros.size(); i++) {
+
+                if (!tiposCompatiblesAsignacion(
+                        parametros.get(i),
+                        tiposArgumentos.get(i))) {
+
+                    compatible = false;
+                    break;
+                }
+            }
+
+            if (compatible) {
+                return constructor;
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public void visitarWhile(WhileZ ciclo) {
+
+        if (ciclo == null) {
+            return;
+        }
+
+        // VALIDAR LA CONDICION DEL WHILE
+        validarCondicion(
+                ciclo.getCondicion(),
+                ciclo.getLinea(),
+                ciclo.getColumna()
+        );
+
+        // ANALIZAR EL CUERPO DEL WHILE
+        if (ciclo.getCuerpo() != null) {
+
+            entrarAmbitoUnico("WHILE");
+
+            try {
+                ciclo.getCuerpo().accept(this);
+            } finally {
+                salirAmbito();
+            }
+        }
     }
 }

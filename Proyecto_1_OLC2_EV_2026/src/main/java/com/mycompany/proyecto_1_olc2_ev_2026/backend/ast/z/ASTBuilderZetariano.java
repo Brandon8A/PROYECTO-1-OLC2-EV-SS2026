@@ -336,6 +336,10 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     @Override
     public ASTNodo visitTipoObjeto(ZetarianoParser.TipoObjetoContext ctx) {
 
+        if (ctx == null || ctx.ID() == null) {
+            return null;
+        }
+
         Token token = ctx.getStart();
 
         String nombre = ctx.ID().getText();
@@ -1051,9 +1055,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         Token token = ctx.getStart();
 
-        ExpresionZ destino = construirReferenciaAsignable(
-                ctx.idAsignacion().referenciaAsignable()
-        );
+        ExpresionZ destino = construirReferenciaAsignable(ctx.idAsignacion().referenciaAsignable());
 
         ExpresionZ valor;
 
@@ -1185,9 +1187,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         String nombre = objeto.ID().getText();
 
-        ExpresionZ inicializador = construirInstanciaObjeto(
-                ctx.instanciarObjeto()
-        );
+        ExpresionZ inicializador = construirInstanciaObjeto(ctx.instanciarObjeto());
 
         return new DeclaracionObjetoZ(
                 linea(token),
