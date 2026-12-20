@@ -38,6 +38,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.F
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.funcion_especial.ImprimirZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaLlamadaMiembroZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.do_while.DoWhileZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.whileZ.WhileZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.entorno.EntornoZ;
@@ -2520,5 +2521,32 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 salirAmbito();
             }
         }
+    }
+
+    @Override
+    public void visitarDoWhile(DoWhileZ ciclo) {
+
+        if (ciclo == null) {
+            return;
+        }
+
+        // ANALIZAR EL CUERPO DEL DO-WHILE
+        if (ciclo.getCuerpo() != null) {
+
+            entrarAmbitoUnico("DO_WHILE");
+
+            try {
+                ciclo.getCuerpo().accept(this);
+            } finally {
+                salirAmbito();
+            }
+        }
+
+        // VALIDAR LA CONDICION DEL DO-WHILE
+        validarCondicion(
+                ciclo.getCondicion(),
+                ciclo.getLinea(),
+                ciclo.getColumna()
+        );
     }
 }

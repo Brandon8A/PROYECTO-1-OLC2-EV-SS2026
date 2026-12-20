@@ -1204,11 +1204,9 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         Token token = ctx.getStart();
 
         // Condición y bloque del IF
-        ZetarianoParser.CondicionalIfContext ifCtx
-                = ctx.condicionalIf();
+        ZetarianoParser.CondicionalIfContext ifCtx = ctx.condicionalIf();
 
-        ExpresionZ condicionIf
-                = (ExpresionZ) visit(ifCtx.condicional());
+        ExpresionZ condicionIf = (ExpresionZ) visit(ifCtx.condicional());
 
         BloqueZ bloqueIf = construirBloqueCondicional(
                 ifCtx.seccionInstrucciones(),
@@ -1536,13 +1534,9 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         Token token = ctx.getStart();
 
-        BloqueZ cuerpo = construirBloque(
-                ctx.instruccionesDoWhile().seccionInstrucciones()
-        );
+        BloqueZ cuerpo = construirBloque(ctx.instruccionesDoWhile().seccionInstrucciones());
 
-        ExpresionZ condicion = (ExpresionZ) visit(
-                ctx.condicionalWhile().condicional().expresion()
-        );
+        ExpresionZ condicion = (ExpresionZ) visit(ctx.condicionalWhile().condicional().expresion());
 
         return new DoWhileZ(
                 linea(token),

@@ -38,15 +38,18 @@ public class Proyecto_1_OLC2_EV_2026 {
     public static void pruebas() {
 
         String codigo = """
-                    public class Departamento {
-                        public void obtenerNombre() {
-                            Estudiante estudiante1 = new Persona();
-                            Estudiante estudiante2 = new int();
-                        }
-                    }
-                    
                     public class Estudiante {
-                        public Estudiante() {}
+                    
+                        public void evaluar() {
+                    
+                            do {
+                                int resultado = 10;
+                            } while (true);
+                    
+                            do {
+                                int resultado = 20;
+                            } while (true);
+                        }
                     }
                     """;
 
