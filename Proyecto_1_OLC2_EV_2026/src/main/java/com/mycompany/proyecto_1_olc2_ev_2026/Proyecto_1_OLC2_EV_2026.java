@@ -38,37 +38,21 @@ public class Proyecto_1_OLC2_EV_2026 {
     public static void pruebas() {
 
         String codigo = """
+                    public class Departamento {
+                    
+                        public String nombre;
+                    
+                        public String obtenerNombre() {
+                            return nombre;
+                        }
+                    }
+                    
                     public class Estudiante {
                     
-                        public int edad;
-                        public double promedio;
-                        public String nombre;
-                        public boolean activo;
+                        public Departamento departamento;
                     
                         public void evaluar() {
-                    
-                            // Incremento y decremento válidos.
-                            edad++;
-                            edad--;
-                            promedio++;
-                            promedio--;
-                    
-                            // Asignaciones compuestas válidas.
-                            edad += 5;
-                            edad -= 2;
-                            edad *= 3;
-                    
-                            promedio += 1.5;
-                            promedio -= edad;
-                            promedio *= 2;
-                    
-                            // Operaciones inválidas.
-                            nombre++;
-                            activo--;
-                    
-                            nombre += "Hola";
-                            activo *= 2;
-                            nombre -= 5;
+                            departamento.obtenerNombre() = "Sistemas";
                         }
                     }
                     """;

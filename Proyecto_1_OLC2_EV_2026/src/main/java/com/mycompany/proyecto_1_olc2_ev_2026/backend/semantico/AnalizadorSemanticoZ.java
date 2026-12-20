@@ -2001,7 +2001,19 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
-        // Analizar el destino de la asignación.
+        // Verificar que el destino sea modificable.
+        if (!esDestinoAsignable(asignacion.getDestino())) {
+
+            agregarError(
+                    asignacion.getLinea(),
+                    asignacion.getColumna(),
+                    "El destino de la asignación no es modificable."
+            );
+
+            return;
+        }
+
+        // Analizar el destino.
         TipoSemanticoZ tipoDestino = analizarExpresion(
                 asignacion.getDestino()
         );
@@ -2029,7 +2041,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
-        // Analizar el valor de la asignación.
+        // Analizar el valor.
         TipoSemanticoZ tipoValor = analizarExpresion(
                 asignacion.getValor()
         );
@@ -2038,7 +2050,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
-        // Operadores de asignación compuesta.
+        // Operadores compuestos.
         if ("+=".equals(operador)
                 || "-=".equals(operador)
                 || "*=".equals(operador)) {
@@ -2099,4 +2111,29 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         // Comparar los tipos completos.
         return destino.equals(valor);
     }
+
+    private boolean esDestinoAsignable(ExpresionZ destino) {
+
+        if (destino instanceof IdentificadorZ identificador) {
+
+            return !identificador.getNombre().equals("this");
+        }
+
+        if (destino instanceof AccesoMiembroZ acceso) {
+
+            List<AccesoZ> accesos = acceso.getAccesos();
+
+            if (accesos == null || accesos.isEmpty()) {
+                return esDestinoAsignable(acceso.getBase());
+            }
+
+            AccesoZ ultimoAcceso = accesos.get(accesos.size() - 1);
+
+            return ultimoAcceso instanceof AccesoPropiedadZ
+                    || ultimoAcceso instanceof AccesoIndiceZ;
+        }
+
+        return false;
+    }
+
 }
