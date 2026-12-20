@@ -74,7 +74,7 @@ referenciaAsignable:    (THIS | ID) accesoAsignable*;
 
 accesoAsignable:        '.' ID | '[' expresion ']';
 
-valorArreglo:       '{'expresion (',' expresion)*'}';
+valorArreglo:           '{' (expresion | valorArreglo) (',' (expresion | valorArreglo))* '}';
 
 instanciaArreglo:      NEW tipoDato tamanioArreglo;
 

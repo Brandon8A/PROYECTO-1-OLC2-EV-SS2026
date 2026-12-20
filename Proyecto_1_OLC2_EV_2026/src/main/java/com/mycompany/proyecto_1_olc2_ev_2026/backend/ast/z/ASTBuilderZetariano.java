@@ -659,7 +659,6 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitExpresion(ZetarianoParser.ExpresionContext ctx) {
-
         return visit(ctx.exprLogica());
     }
 
@@ -776,51 +775,33 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitValorPrimitivo(ZetarianoParser.ValorPrimitivoContext ctx) {
-
         Token token = ctx.getStart();
-
         Object valor;
         String tipo;
-
         if (ctx.ENTERO() != null) {
-
             valor = Integer.valueOf(ctx.ENTERO().getText());
             tipo = "entero";
-
         } else if (ctx.DECIMAL() != null) {
-
             valor = Double.valueOf(ctx.DECIMAL().getText());
             tipo = "decimal";
-
         } else if (ctx.CADENA() != null) {
-
             valor = quitarDelimitadores(ctx.CADENA().getText());
             tipo = "cadena";
-
         } else if (ctx.CARACTER() != null) {
-
             valor = quitarDelimitadores(ctx.CARACTER().getText());
             tipo = "caracter";
-
         } else if (ctx.TRUE() != null) {
-
             valor = true;
             tipo = "booleano";
-
         } else if (ctx.FALSE() != null) {
-
             valor = false;
             tipo = "booleano";
-
         } else if (ctx.NULL() != null) {
-
             valor = null;
             tipo = "null";
-
         } else {
             return null;
         }
-
         return new LiteralZ(
                 linea(token),
                 columna(token),
@@ -1029,15 +1010,15 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
     }
 
     private ExpresionZ construirValorArreglo(ZetarianoParser.ValorArregloContext ctx) {
-
         List<ExpresionZ> elementos = new ArrayList<>();
-
-        for (var expresion : ctx.expresion()) {
-            elementos.add((ExpresionZ) visit(expresion));
+        for (var hijo : ctx.children) {
+            if (hijo instanceof ZetarianoParser.ExpresionContext expresion) {
+                elementos.add((ExpresionZ) visit(expresion));
+            } else if (hijo instanceof ZetarianoParser.ValorArregloContext arreglo) {
+                elementos.add(construirValorArreglo(arreglo));
+            }
         }
-
         Token token = ctx.getStart();
-
         return new ArregloLiteralZ(
                 linea(token),
                 columna(token),
@@ -1162,37 +1143,20 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitDeclAsignArreglo(ZetarianoParser.DeclAsignArregloContext ctx) {
-
         Token token = ctx.getStart();
-
         var arreglo = ctx.arreglo();
-
         TipoDatoZ tipo = (TipoDatoZ) visit(arreglo.tipoDato());
-
         String nombre = arreglo.ID().getText();
-
         int dimensiones = arreglo.dimensionArreglo().size();
-
         ExpresionZ inicializador;
-
         if (ctx.valorArreglo() != null) {
-
-            inicializador = construirValorArreglo(
-                    ctx.valorArreglo()
-            );
-
+            inicializador = construirValorArreglo(ctx.valorArreglo());
         } else {
-
-            TipoDatoZ tipoInstancia = (TipoDatoZ) visit(
-                    ctx.tipoDato()
-            );
-
+            TipoDatoZ tipoInstancia = (TipoDatoZ) visit(ctx.tipoDato());
             List<ExpresionZ> dimensionesIniciales = new ArrayList<>();
-
             for (var expresion : ctx.tamanioArreglo().expresion()) {
                 dimensionesIniciales.add((ExpresionZ) visit(expresion));
             }
-
             inicializador = new InstanciaArregloZ(
                     linea(token),
                     columna(token),
@@ -1200,7 +1164,6 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
                     dimensionesIniciales
             );
         }
-
         return new DeclaracionArregloZ(
                 linea(token),
                 columna(token),
@@ -1686,7 +1649,5 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         return null;
     }
-
-    
 
 }

@@ -12,8 +12,10 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.MiembroCla
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.PaqueteZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ProgramaZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ArregloLiteralZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.InstanciaArregloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.InstanciaObjetoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.LiteralZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.OperacionBinariaZ;
@@ -397,7 +399,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarDeclaracionArreglo(DeclaracionArregloZ declaracion) {
-
+        // Registrar la variable en el ámbito actual.
         registrarDeclaracion(
                 declaracion.getLinea(),
                 declaracion.getColumna(),
@@ -405,6 +407,51 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 declaracion.getNombre(),
                 declaracion.getDimensiones()
         );
+        // Si no existe inicializador, no hay nada más que analizar.
+        if (declaracion.getInicializador() == null) {
+            return;
+        }
+        // Obtener el tipo declarado del arreglo.
+        TipoSemanticoZ tipoDeclarado = tablaTipos.obtenerTipoArreglo(
+                declaracion.getTipo().getNombre(),
+                declaracion.getDimensiones()
+        );
+        if (tipoDeclarado == null) {
+            return;
+        }
+        // Analizar el inicializador.
+        TipoSemanticoZ tipoInicializador = analizarExpresion(
+                declaracion.getInicializador()
+        );
+        if (tipoInicializador == null) {
+            return;
+        }
+        // Validar que la instancia tenga la misma cantidad de dimensiones.
+        if (declaracion.getInicializador() instanceof InstanciaArregloZ) {
+            if (tipoDeclarado.getDimensiones() != tipoInicializador.getDimensiones()) {
+                agregarError(
+                        declaracion.getLinea(),
+                        declaracion.getColumna(),
+                        "El arreglo '" + declaracion.getNombre()
+                        + "' declara " + tipoDeclarado.getDimensiones()
+                        + " dimensiones, pero su instancia tiene "
+                        + tipoInicializador.getDimensiones() + "."
+                );
+                return;
+            }
+        }
+        // Comprobar compatibilidad.
+        if (!tiposCompatiblesAsignacion(tipoDeclarado, tipoInicializador)) {
+
+            agregarError(
+                    declaracion.getLinea(),
+                    declaracion.getColumna(),
+                    "No se puede inicializar el arreglo '" + declaracion.getNombre()
+                    + "' de tipo '" + tipoDeclarado.getNombreCompleto()
+                    + "' con un valor de tipo '"
+                    + tipoInicializador.getNombreCompleto() + "'."
+            );
+        }
     }
 
     @Override
@@ -661,33 +708,23 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     }
 
     private TipoSemanticoZ resolverTipoLiteral(LiteralZ literal) {
-
         String tipo = literal.getTipo();
-
         if (tipo == null) {
             return null;
         }
-
         return switch (tipo) {
-
             case "entero" ->
                 tablaTipos.obtenerTipo("int");
-
             case "decimal" ->
                 tablaTipos.obtenerTipo("double");
-
             case "cadena" ->
                 tablaTipos.obtenerTipo("String");
-
             case "caracter" ->
                 tablaTipos.obtenerTipo("char");
-
             case "booleano" ->
                 tablaTipos.obtenerTipo("boolean");
-
             case "null" ->
                 new TipoSemanticoZ("null", false, 0);
-
             default ->
                 null;
         };
@@ -2051,15 +2088,8 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         }
 
         // Operadores compuestos.
-        if ("+=".equals(operador)
-                || "-=".equals(operador)
-                || "*=".equals(operador)) {
-
-            if (!esTipoNumerico(tipoDestino)
-                    || !esTipoNumerico(tipoValor)
-                    || tipoDestino.esArreglo()
-                    || tipoValor.esArreglo()) {
-
+        if ("+=".equals(operador) || "-=".equals(operador) || "*=".equals(operador)) {
+            if (!esTipoNumerico(tipoDestino) || !esTipoNumerico(tipoValor) || tipoDestino.esArreglo() || tipoValor.esArreglo()) {
                 agregarError(
                         asignacion.getLinea(),
                         asignacion.getColumna(),
@@ -2067,10 +2097,8 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                         + "' solamente puede utilizarse con tipos numéricos."
                 );
             }
-
             return;
         }
-
         // Asignación simple.
         if (!tiposCompatiblesAsignacion(tipoDestino, tipoValor)) {
 
@@ -2136,4 +2164,163 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         return false;
     }
 
+    private TipoSemanticoZ convertirTipo(TipoDatoZ tipoDato) {
+
+        if (tipoDato == null) {
+            return null;
+        }
+
+        TipoSemanticoZ tipo = tablaTipos.obtenerTipo(tipoDato.getNombre());
+
+        if (tipo == null) {
+
+            agregarError(
+                    tipoDato.getLinea(),
+                    tipoDato.getColumna(),
+                    "El tipo '" + tipoDato.getNombre() + "' no está declarado."
+            );
+
+            return null;
+        }
+
+        return tipo;
+    }
+
+    @Override
+    public void visitarArregloLiteral(ArregloLiteralZ arreglo) {
+        if (arreglo == null || arreglo.getElementos() == null || arreglo.getElementos().isEmpty()) {
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Analizar el primer elemento.
+        TipoSemanticoZ tipoElemento = analizarExpresion(arreglo.getElementos().get(0));
+
+        if (tipoElemento == null) {
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Obtener la longitud del primer subarreglo, si corresponde.
+        int longitudSubarreglo = -1;
+
+        if (arreglo.getElementos().get(0) instanceof ArregloLiteralZ primerArreglo) {
+            longitudSubarreglo = primerArreglo.getElementos().size();
+        }
+
+        // Verificar que todos los elementos tengan la misma estructura de tipo.
+        for (int i = 1; i < arreglo.getElementos().size(); i++) {
+
+            TipoSemanticoZ tipoActual = analizarExpresion(
+                    arreglo.getElementos().get(i)
+            );
+
+            if (tipoActual == null) {
+                tipoExpresionActual = null;
+                return;
+            }
+            // Verificar que los subarreglos tengan la misma longitud.
+            if (arreglo.getElementos().get(i) instanceof ArregloLiteralZ subarreglo) {
+                if (longitudSubarreglo == -1) {
+                    agregarError(
+                            arreglo.getLinea(),
+                            arreglo.getColumna(),
+                            "Todos los elementos del arreglo deben tener la misma estructura."
+                    );
+                    tipoExpresionActual = null;
+                    return;
+                }
+                if (subarreglo.getElementos().size() != longitudSubarreglo) {
+                    agregarError(
+                            arreglo.getLinea(),
+                            arreglo.getColumna(),
+                            "El arreglo multidimensional debe ser rectangular. "
+                            + "Se esperaba una longitud de " + longitudSubarreglo
+                            + ", pero se obtuvo " + subarreglo.getElementos().size() + "."
+                    );
+                    tipoExpresionActual = null;
+                    return;
+                }
+            }
+            if (!tipoElemento.equals(tipoActual)) {
+                agregarError(
+                        arreglo.getLinea(),
+                        arreglo.getColumna(),
+                        "Todos los elementos del arreglo deben tener el mismo tipo y dimensiones. "
+                        + "Se esperaba '" + tipoElemento.getNombreCompleto()
+                        + "', pero se obtuvo '" + tipoActual.getNombreCompleto() + "'."
+                );
+                tipoExpresionActual = null;
+                return;
+            }
+        }
+        // El arreglo agrega una dimensión al tipo de sus elementos.
+        tipoExpresionActual = new TipoSemanticoZ(
+                tipoElemento.getNombre(),
+                tipoElemento.isPrimitivo(),
+                tipoElemento.getDimensiones() + 1
+        );
+    }
+
+    @Override
+    public void visitarInstanciaArreglo(InstanciaArregloZ instancia) {
+
+        if (instancia == null || instancia.getTipo() == null) {
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Resolver el tipo base del arreglo.
+        TipoSemanticoZ tipoBase = convertirTipo(instancia.getTipo());
+
+        if (tipoBase == null) {
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Obtener las dimensiones.
+        List<ExpresionZ> dimensiones = instancia.getDimensiones();
+
+        if (dimensiones == null || dimensiones.isEmpty()) {
+
+            agregarError(
+                    instancia.getLinea(),
+                    instancia.getColumna(),
+                    "La instancia de un arreglo debe especificar al menos una dimensión."
+            );
+
+            tipoExpresionActual = null;
+            return;
+        }
+
+        // Validar cada dimensión.
+        for (ExpresionZ dimension : dimensiones) {
+
+            TipoSemanticoZ tipoDimension = analizarExpresion(dimension);
+
+            if (tipoDimension == null) {
+                tipoExpresionActual = null;
+                return;
+            }
+
+            if (!tipoDimension.getNombre().equals("int") || !tipoDimension.isPrimitivo() || tipoDimension.esArreglo()) {
+
+                agregarError(
+                        instancia.getLinea(),
+                        instancia.getColumna(),
+                        "Las dimensiones de un arreglo deben ser expresiones de tipo 'int'."
+                );
+
+                tipoExpresionActual = null;
+                return;
+            }
+        }
+
+        // Construir el tipo semántico del arreglo.
+        tipoExpresionActual = new TipoSemanticoZ(
+                tipoBase.getNombre(),
+                tipoBase.isPrimitivo(),
+                dimensiones.size()
+        );
+    }
 }

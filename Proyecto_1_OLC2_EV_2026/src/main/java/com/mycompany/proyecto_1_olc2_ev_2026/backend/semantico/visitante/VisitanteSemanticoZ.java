@@ -11,7 +11,9 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.Importacio
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.PaqueteZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ProgramaZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ArregloLiteralZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.InstanciaArregloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.InstanciaObjetoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.LiteralZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.OperacionBinariaZ;
@@ -73,6 +75,10 @@ public interface VisitanteSemanticoZ {
 
     void visitarAccesoMiembro(AccesoMiembroZ acceso);
 
+    void visitarArregloLiteral(ArregloLiteralZ arreglo);
+
+    void visitarInstanciaArreglo(InstanciaArregloZ instancia);
+
     void visitarInstanciaObjeto(InstanciaObjetoZ instancia);
 
     void visitarAccesoPropiedad(AccesoPropiedadZ acceso);
@@ -80,19 +86,19 @@ public interface VisitanteSemanticoZ {
     void visitarAccesoIndice(AccesoIndiceZ acceso);
 
     void visitarLlamadaMetodo(LlamadaMetodoZ llamada);
-    
+
     void visitarFuncion(FuncionZ funcion);
-    
+
     void visitarImprimir(ImprimirZ imprimir);
-    
+
     void visitarTernario(TernarioZ ternario);
-    
+
     void visitarSentenciaLlamadaMiembro(SentenciaLlamadaMiembroZ sentencia);
-    
+
     void visitarCondicional(CondicionalZ condicional);
-    
+
     void visitarElseIf(ElseIfZ elseIf);
-    
+
     void visitarAsignacion(AsignacionZ asignacion);
 
 }
