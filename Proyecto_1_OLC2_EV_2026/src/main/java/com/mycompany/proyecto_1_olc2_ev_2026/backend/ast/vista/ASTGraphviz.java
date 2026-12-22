@@ -406,7 +406,7 @@ public class ASTGraphviz {
             agregarHijo(rama.getBloque(), id);
         } else if (nodo instanceof SwitchZ switchZ) {
 
-            agregarHijo(switchZ.getVariable(), id);
+            agregarHijo(switchZ.getExpresion(), id);
 
             for (CasoZ caso : switchZ.getCasos()) {
                 agregarHijo(caso, id);

@@ -37,8 +37,15 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.C
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.funcion_especial.ImprimirZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.ContinuarZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.RetornoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaLlamadaMiembroZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.do_while.DoWhileZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.forZ.ForZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.CasoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.DefaultZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.RomperZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz.SwitchZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.whileZ.WhileZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.entorno.EntornoZ;
@@ -48,7 +55,9 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.simbolos.TablaS
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.tipos.TablaTiposZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.tipos.TipoSemanticoZ;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  *
@@ -75,6 +84,17 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     private String claseActual = null;
     private boolean dentroDeInstancia = false;
     private int contadorAmbitos = 0;
+    private int contadorCiclos;
+    private int contadorSwitch;
+
+    private TipoSemanticoZ tipoRetornoActual;//tipo que debe devolver el método
+    private boolean metodoVoidActual; //Indica si el metodo es void
+    private boolean dentroMetodoActual;//Identifica si esta dentro de un metodo
+    private boolean dentroConstructorActual; // identifica si esta dentro de un constructor
+
+    private TipoSemanticoZ tipoSwitchActual;
+
+    private Set<Object> valoresCaseActuales;
 
     public AnalizadorSemanticoZ() {
 
@@ -98,6 +118,11 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         );
 
         entornoActual = entornoGlobal;
+
+        contadorCiclos = 0;
+        contadorSwitch = 0;
+        tipoSwitchActual = null;
+        valoresCaseActuales = null;
     }
 
     // INICIAR UN NUEVO ANALISIS
@@ -205,61 +230,45 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarPrograma(ProgramaZ programa) {
-
         // Recorrer los paquetes
         if (programa.getPaquetes() != null) {
-
             for (PaqueteZ paquete : programa.getPaquetes()) {
-
                 if (paquete != null) {
                     paquete.accept(this);
                 }
             }
         }
-
         // Recorrer las importaciones
         if (programa.getImportaciones() != null) {
-
             for (ImportacionZ importacion : programa.getImportaciones()) {
-
                 if (importacion != null) {
                     importacion.accept(this);
                 }
             }
         }
-
         // Validar que existan clases
         if (programa.getClases() == null || programa.getClases().isEmpty()) {
-
             agregarError(
                     programa.getLinea(),
                     programa.getColumna(),
                     "El programa no contiene clases."
             );
-
             return;
         }
-
         // Lista de clases registradas correctamente
         List<ClaseZ> clasesRegistradas = new ArrayList<>();
-
         // PRIMERA FASE: Registrar todas las clases
         for (ClaseZ clase : programa.getClases()) {
-
             if (clase != null && registrarClase(clase)) {
                 clasesRegistradas.add(clase);
             }
         }
-
         // SEGUNDA FASE: Registrar los miembros de todas las clases
         for (ClaseZ clase : clasesRegistradas) {
-
             registrarMiembrosClase(clase);
         }
-
         // TERCERA FASE: Analizar los cuerpos de todas las clases
         for (ClaseZ clase : clasesRegistradas) {
-
             analizarCuerposClase(clase);
         }
     }
@@ -522,11 +531,21 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
+        TipoSemanticoZ tipoRetornoAnterior = tipoRetornoActual;
+        boolean metodoVoidAnterior = metodoVoidActual;
+        boolean dentroMetodoAnterior = dentroMetodoActual;
+        boolean dentroConstructorAnterior = dentroConstructorActual;
+
         // Crear un ámbito independiente usando su firma
         entrarAmbito(simboloConstructor.getFirma());
 
         boolean contextoAnterior = dentroDeInstancia;
         dentroDeInstancia = true;
+
+        tipoRetornoActual = null;
+        metodoVoidActual = false;
+        dentroMetodoActual = false;
+        dentroConstructorActual = true;
 
         try {
 
@@ -546,6 +565,10 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
         } finally {
             dentroDeInstancia = contextoAnterior;
+            tipoRetornoActual = tipoRetornoAnterior;
+            metodoVoidActual = metodoVoidAnterior;
+            dentroMetodoActual = dentroMetodoAnterior;
+            dentroConstructorActual = dentroConstructorAnterior;
             salirAmbito();
         }
     }
@@ -610,13 +633,10 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarBloque(BloqueZ bloque) {
-
         if (bloque == null || bloque.getInstrucciones() == null) {
             return;
         }
-
         for (InstruccionZ instruccion : bloque.getInstrucciones()) {
-
             if (instruccion != null) {
                 instruccion.accept(this);
             }
@@ -693,21 +713,16 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarLiteral(LiteralZ literal) {
-
         TipoSemanticoZ tipo = resolverTipoLiteral(literal);
-
         if (tipo == null) {
-
             agregarError(
                     literal.getLinea(),
                     literal.getColumna(),
                     "No se reconoce el tipo de literal '"
                     + literal.getTipo() + "'."
             );
-
             return;
         }
-
         tipoExpresionActual = tipo;
     }
 
@@ -756,10 +771,8 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     @Override
     public void visitarFuncion(FuncionZ funcion) {
         List<TipoSemanticoZ> tiposParametros = new ArrayList<>();
-
         // Validar el tipo de retorno
         TipoSemanticoZ tipoRetorno = null;
-
         if (!funcion.isVoid()) {
             if (funcion.getTipoRetorno() == null) {
                 agregarError(
@@ -770,9 +783,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 return;
             }
             tipoRetorno = tablaTipos.obtenerTipo(funcion.getTipoRetorno().getNombre());
-
             if (tipoRetorno == null) {
-
                 agregarError(
                         funcion.getLinea(),
                         funcion.getColumna(),
@@ -780,27 +791,22 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                         + funcion.getTipoRetorno().getNombre()
                         + "' no está declarado."
                 );
-
                 return;
             }
         }
-
         // Validar los tipos de los parámetros
         if (funcion.getParametros() != null) {
             for (ParametroZ parametro : funcion.getParametros()) {
                 if (parametro == null) {
                     continue;
                 }
-
                 TipoSemanticoZ tipo = resolverTipoParametro(parametro);
                 if (tipo == null) {
                     return;
                 }
-
                 tiposParametros.add(tipo);
             }
         }
-
         // Crear el símbolo del método
         SimboloZ simboloMetodo = new SimboloZ(
                 funcion.getNombre(),
@@ -809,14 +815,11 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 entornoActual.getIdentificador(),
                 funcion.getModificadorAcceso()
         );
-
         simboloMetodo.setParametros(tiposParametros);
         simboloMetodo.setSobrescribe(funcion.isSobrescribe());
         simboloMetodo.setVoid(funcion.isVoid());
-
         // Registrar el método en el ámbito de la clase
         if (!entornoActual.registrarSimbolo(simboloMetodo)) {
-
             agregarError(
                     funcion.getLinea(),
                     funcion.getColumna(),
@@ -826,12 +829,15 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
 
+        TipoSemanticoZ tipoRetornoAnterior = tipoRetornoActual;
+        boolean metodoVoidAnterior = metodoVoidActual;
+        boolean dentroMetodoAnterior = dentroMetodoActual;
+        boolean dentroConstructorAnterior = dentroConstructorActual;
+
         // Crear ámbito independiente para el método
         entrarAmbito(simboloMetodo.getFirma());
-
         boolean contextoAnterior = dentroDeInstancia;
         dentroDeInstancia = true;
-
         try {
             // Registrar parámetros
             if (funcion.getParametros() != null) {
@@ -842,14 +848,23 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 }
             }
 
+            tipoRetornoActual = tipoRetorno;
+            metodoVoidActual = funcion.isVoid();
+            dentroMetodoActual = true;
+            dentroConstructorActual = false;
+
             // Analizar cuerpo del método
             if (funcion.getCuerpo() != null) {
                 funcion.getCuerpo().accept(this);
             }
-
         } finally {
             dentroDeInstancia = contextoAnterior;
+            tipoRetornoActual = tipoRetornoAnterior;
+            metodoVoidActual = metodoVoidAnterior;
+            dentroMetodoActual = dentroMetodoAnterior;
+            dentroConstructorActual = dentroConstructorAnterior;
             salirAmbito();
+
         }
     }
 
@@ -1331,26 +1346,18 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     }
 
     private void analizarMiembrosClase(ClaseZ clase) {
-
         String claseAnterior = claseActual;
         claseActual = clase.getNombre();
-
         entrarAmbito(clase.getNombre());
-
         try {
-
             if (clase.getMiembros() != null) {
-
                 for (MiembroClaseZ miembro : clase.getMiembros()) {
-
                     if (miembro != null) {
                         miembro.accept(this);
                     }
                 }
             }
-
         } finally {
-
             salirAmbito();
             claseActual = claseAnterior;
         }
@@ -1752,6 +1759,16 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         boolean contextoAnterior = dentroDeInstancia;
         dentroDeInstancia = true;
 
+        TipoSemanticoZ tipoRetornoAnterior = tipoRetornoActual;
+        boolean metodoVoidAnterior = metodoVoidActual;
+        boolean dentroMetodoAnterior = dentroMetodoActual;
+        boolean dentroConstructorAnterior = dentroConstructorActual;
+
+        tipoRetornoActual = simboloMetodo.getTipo();
+        metodoVoidActual = simboloMetodo.isVoid();
+        dentroMetodoActual = true;
+        dentroConstructorActual = false;
+
         try {
 
             // Registrar los parámetros
@@ -1772,30 +1789,28 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
         } finally {
 
+            tipoRetornoActual = tipoRetornoAnterior;
+            metodoVoidActual = metodoVoidAnterior;
+            dentroMetodoActual = dentroMetodoAnterior;
+            dentroConstructorActual = dentroConstructorAnterior;
+
             dentroDeInstancia = contextoAnterior;
             salirAmbito();
         }
     }
 
     private void analizarCuerpoConstructor(ConstructorZ constructor) {
-
         // Obtener los tipos de los parámetros
         List<TipoSemanticoZ> tiposParametros = new ArrayList<>();
-
         if (constructor.getParametros() != null) {
-
             for (ParametroZ parametro : constructor.getParametros()) {
-
                 if (parametro == null) {
                     continue;
                 }
-
                 TipoSemanticoZ tipo = resolverTipoParametro(parametro);
-
                 if (tipo == null) {
                     return;
                 }
-
                 tiposParametros.add(tipo);
             }
         }
@@ -1807,24 +1822,29 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 SimboloZ.Categoria.CONSTRUCTOR,
                 tiposParametros
         );
-
         if (simboloConstructor == null) {
             return;
         }
-
         // Entrar al ámbito del constructor
         entrarAmbito(simboloConstructor.getFirma());
 
         boolean contextoAnterior = dentroDeInstancia;
         dentroDeInstancia = true;
 
-        try {
+        TipoSemanticoZ tipoRetornoAnterior = tipoRetornoActual;
+        boolean metodoVoidAnterior = metodoVoidActual;
+        boolean dentroMetodoAnterior = dentroMetodoActual;
+        boolean dentroConstructorAnterior = dentroConstructorActual;
 
+        tipoRetornoActual = null;
+        metodoVoidActual = false;
+        dentroMetodoActual = false;
+        dentroConstructorActual = true;
+
+        try {
             // Registrar los parámetros
             if (constructor.getParametros() != null) {
-
                 for (ParametroZ parametro : constructor.getParametros()) {
-
                     if (parametro != null) {
                         parametro.accept(this);
                     }
@@ -1839,6 +1859,11 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         } finally {
 
             dentroDeInstancia = contextoAnterior;
+            tipoRetornoActual = tipoRetornoAnterior;
+            metodoVoidActual = metodoVoidAnterior;
+            dentroMetodoActual = dentroMetodoAnterior;
+            dentroConstructorActual = dentroConstructorAnterior;
+
             salirAmbito();
         }
     }
@@ -2498,26 +2523,21 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarWhile(WhileZ ciclo) {
-
         if (ciclo == null) {
             return;
         }
-
-        // VALIDAR LA CONDICION DEL WHILE
         validarCondicion(
                 ciclo.getCondicion(),
                 ciclo.getLinea(),
                 ciclo.getColumna()
         );
-
-        // ANALIZAR EL CUERPO DEL WHILE
         if (ciclo.getCuerpo() != null) {
-
             entrarAmbitoUnico("WHILE");
-
+            contadorCiclos++;
             try {
                 ciclo.getCuerpo().accept(this);
             } finally {
+                contadorCiclos--;
                 salirAmbito();
             }
         }
@@ -2525,28 +2545,267 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarDoWhile(DoWhileZ ciclo) {
-
         if (ciclo == null) {
             return;
         }
-
-        // ANALIZAR EL CUERPO DEL DO-WHILE
         if (ciclo.getCuerpo() != null) {
-
             entrarAmbitoUnico("DO_WHILE");
-
+            contadorCiclos++;
             try {
                 ciclo.getCuerpo().accept(this);
             } finally {
+                contadorCiclos--;
                 salirAmbito();
             }
         }
-
-        // VALIDAR LA CONDICION DEL DO-WHILE
         validarCondicion(
                 ciclo.getCondicion(),
                 ciclo.getLinea(),
                 ciclo.getColumna()
         );
     }
+
+    @Override
+    public void visitarFor(ForZ ciclo) {
+        if (ciclo == null) {
+            return;
+        }
+        entrarAmbitoUnico("FOR");
+        contadorCiclos++;
+        try {
+            //  Inicialización
+            if (ciclo.getInicializacion() != null) {
+                ciclo.getInicializacion().accept(this);
+            }
+            //  Condición
+            if (ciclo.getCondicion() != null) {
+                validarCondicion(
+                        ciclo.getCondicion(),
+                        ciclo.getLinea(),
+                        ciclo.getColumna()
+                );
+            }
+            //  Cuerpo
+            if (ciclo.getCuerpo() != null) {
+                ciclo.getCuerpo().accept(this);
+            }
+            //  Incremento
+            if (ciclo.getIncremento() != null) {
+                ciclo.getIncremento().accept(this);
+            }
+        } finally {
+            contadorCiclos--;
+            salirAmbito();
+        }
+    }
+
+    @Override
+    public void visitarRomper(RomperZ sentencia) {
+        if (sentencia == null) {
+            return;
+        }
+        if (contadorCiclos == 0 && contadorSwitch == 0) {
+            gestorErrores.agregarError(
+                    sentencia.getLinea(),
+                    sentencia.getColumna(),
+                    "La sentencia 'break' solamente puede utilizarse dentro de un ciclo o una sentencia 'switch'."
+            );
+        }
+    }
+
+    @Override
+    public void visitarContinuar(ContinuarZ sentencia) {
+        if (sentencia == null) {
+            return;
+        }
+        if (contadorCiclos == 0) {
+            gestorErrores.agregarError(
+                    sentencia.getLinea(),
+                    sentencia.getColumna(),
+                    "La sentencia 'continue' solamente puede utilizarse dentro de un ciclo."
+            );
+        }
+    }
+
+    @Override
+    public void visitarRetorno(RetornoZ sentencia) {
+
+        if (sentencia == null) {
+            return;
+        }
+
+        ExpresionZ expresion = sentencia.getExpresion();
+
+        // Validar que return esté dentro de un método o constructor
+        if (!dentroMetodoActual && !dentroConstructorActual) {
+            agregarError(
+                    sentencia.getLinea(),
+                    sentencia.getColumna(),
+                    "La sentencia 'return' solamente puede utilizarse dentro de un método o constructor."
+            );
+            return;
+        }
+
+        // Validar return sin expresión
+        if (expresion == null) {
+
+            // Un método no void debe retornar un valor
+            if (dentroMetodoActual && !metodoVoidActual) {
+                agregarError(
+                        sentencia.getLinea(),
+                        sentencia.getColumna(),
+                        "Un método que retorna '" + tipoRetornoActual.getNombreCompleto()
+                        + "' debe retornar un valor."
+                );
+            }
+
+            return;
+        }
+
+        // Analizar la expresión retornada
+        TipoSemanticoZ tipoValor = analizarExpresion(expresion);
+
+        if (tipoValor == null) {
+            return;
+        }
+
+        // Un constructor no puede retornar valores
+        if (dentroConstructorActual) {
+            agregarError(
+                    sentencia.getLinea(),
+                    sentencia.getColumna(),
+                    "Un constructor no puede retornar un valor."
+            );
+            return;
+        }
+
+        // Un método void no puede retornar valores
+        if (metodoVoidActual) {
+            agregarError(
+                    sentencia.getLinea(),
+                    sentencia.getColumna(),
+                    "Un método 'void' no puede retornar un valor."
+            );
+            return;
+        }
+
+        // Validar compatibilidad entre el tipo esperado y el retornado
+        if (!tiposCompatiblesAsignacion(tipoRetornoActual, tipoValor)) {
+            agregarError(
+                    sentencia.getLinea(),
+                    sentencia.getColumna(),
+                    "El valor retornado debe ser de tipo '"
+                    + tipoRetornoActual.getNombreCompleto()
+                    + "', pero se obtuvo '"
+                    + tipoValor.getNombreCompleto()
+                    + "'."
+            );
+        }
+    }
+
+    @Override
+    public void visitarSwitch(SwitchZ sentencia) {
+        if (sentencia == null) {
+            return;
+        }
+        // Analizar la expresión del SWITCH
+        TipoSemanticoZ tipoExpresion = analizarExpresion(sentencia.getExpresion());
+        boolean tipoValido = false;
+        // Validar que el tipo sea int, char o String
+        if (tipoExpresion != null) {
+            String nombreTipo = tipoExpresion.getNombre();
+            tipoValido = tipoExpresion.getDimensiones() == 0
+                    && (nombreTipo.equals("int")
+                    || nombreTipo.equals("char")
+                    || nombreTipo.equals("String"));
+
+            if (!tipoValido) {
+                agregarError(
+                        sentencia.getLinea(),
+                        sentencia.getColumna(),
+                        "La expresión de 'switch' debe ser de tipo 'int', 'char' o 'String', pero se obtuvo '"
+                        + tipoExpresion.getNombreCompleto() + "'."
+                );
+            }
+        }
+
+        // Guardar los contextos anteriores para permitir SWITCH anidados
+        TipoSemanticoZ tipoAnterior = tipoSwitchActual;
+        Set<Object> valoresAnteriores = valoresCaseActuales;
+
+        // Establecer los contextos del SWITCH actual
+        tipoSwitchActual = tipoValido ? tipoExpresion : null;
+        valoresCaseActuales = new HashSet<>();
+        entrarAmbitoUnico("SWITCH");
+        contadorSwitch++;
+        try {
+            // Analizar los CASE
+            if (sentencia.getCasos() != null) {
+                for (CasoZ caso : sentencia.getCasos()) {
+                    if (caso != null) {
+                        caso.accept(this);
+                    }
+                }
+            }
+            // Analizar DEFAULT
+            if (sentencia.getDefecto() != null) {
+                sentencia.getDefecto().accept(this);
+            }
+        } finally {
+            contadorSwitch--;
+            tipoSwitchActual = tipoAnterior;
+            valoresCaseActuales = valoresAnteriores;
+            salirAmbito();
+        }
+    }
+
+    @Override
+    public void visitarCaso(CasoZ caso) {
+
+        if (caso == null) {
+            return;
+        }
+        // Analizar el valor del CASE
+        TipoSemanticoZ tipoCaso = analizarExpresion(caso.getValor());
+        if (tipoCaso != null && tipoSwitchActual != null) {
+            if (!tipoSwitchActual.equals(tipoCaso)) {
+                agregarError(
+                        caso.getLinea(),
+                        caso.getColumna(),
+                        "El valor del 'case' debe ser de tipo '"
+                        + tipoSwitchActual.getNombreCompleto()
+                        + "', pero se obtuvo '"
+                        + tipoCaso.getNombreCompleto() + "'."
+                );
+            } else if (caso.getValor() instanceof LiteralZ literal) {
+                Object valor = literal.getValor();
+                if (!valoresCaseActuales.add(valor)) {
+                    agregarError(
+                            caso.getLinea(),
+                            caso.getColumna(),
+                            "El valor '" + valor
+                            + "' está duplicado en 'switch'."
+                    );
+                }
+            }
+        }
+        // Analizar las instrucciones del CASE
+        if (caso.getBloque() != null) {
+            entrarAmbitoUnico("CASE");
+            try {
+                caso.getBloque().accept(this);
+            } finally {
+                salirAmbito();
+            }
+        }
+        // Validar BREAK si existe
+        if (caso.getRomper() != null) {
+            caso.getRomper().accept(this);
+        }
+    }
+
+    @Override
+    public void visitarDefault(DefaultZ defecto) {
+    }
+
 }

@@ -1,7 +1,7 @@
 grammar Zetariano;
 
 //GRAMATICA
-programa:   defPackage* defImport* defClase+ EOF;
+programa:   defPackage* defImport* defClase EOF;
 
 defPackage: PACKAGE pathPackage ';';
 
@@ -230,7 +230,7 @@ condicionalElse:    ELSE seccionInstrucciones
                |    ELSE instrucciones
                ;
 
-sentenciaSwitch:    SWITCH '(' ID ')' '{' instruccionesSwitch '}';
+sentenciaSwitch:    SWITCH '(' expresion ')' '{' instruccionesSwitch '}';
 
 instruccionesSwitch:    caso+ default?;
 
@@ -262,9 +262,9 @@ cicloDoWhile:       instruccionesDoWhile condicionalWhile';';
 
 instruccionesDoWhile:   DO seccionInstrucciones;
 
-funcionSinRetorno:  VOID ID '('parametro?')' seccionInstrucciones;
+funcionSinRetorno:      VOID ID '('parametro?')' seccionInstrucciones;
 
-funcionConRetorno:  tipoDato ID '('parametro?')' '{' instrucciones* RETURN expresion ';''}';
+funcionConRetorno:      tipoDato ID '(' parametro? ')' seccionInstrucciones;
 
 modificadorSobrescritura:       OVERRIDE;
 

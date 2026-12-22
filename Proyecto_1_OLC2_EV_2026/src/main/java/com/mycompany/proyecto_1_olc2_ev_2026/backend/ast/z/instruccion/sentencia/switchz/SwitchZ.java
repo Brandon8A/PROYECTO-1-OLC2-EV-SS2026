@@ -4,6 +4,7 @@
  */
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaControlZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
@@ -13,27 +14,27 @@ import java.util.List;
  *
  * @author brandon
  */
-public class SwitchZ extends SentenciaControlZ{
-    
-    private IdentificadorZ variable;
+public class SwitchZ extends SentenciaControlZ {
+
+    private ExpresionZ expresion;
     private List<CasoZ> casos;
     private DefaultZ defecto;
 
     public SwitchZ(
             int linea,
             int columna,
-            IdentificadorZ variable,
+            ExpresionZ expresion,
             List<CasoZ> casos,
             DefaultZ defecto) {
 
         super(linea, columna);
-        this.variable = variable;
+        this.expresion = expresion;
         this.casos = casos;
         this.defecto = defecto;
     }
 
-    public IdentificadorZ getVariable() {
-        return variable;
+    public ExpresionZ getExpresion() {
+        return expresion;
     }
 
     public List<CasoZ> getCasos() {
@@ -46,7 +47,7 @@ public class SwitchZ extends SentenciaControlZ{
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        visitante.visitarSwitch(this);
     }
-    
+
 }

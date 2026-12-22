@@ -40,15 +40,20 @@ public class Proyecto_1_OLC2_EV_2026 {
         String codigo = """
                     public class Estudiante {
                     
-                        public void evaluar() {
+                        public void obtenerEdad() {
                     
-                            do {
-                                int resultado = 10;
-                            } while (true);
+                            int opcion = 1;
                     
-                            do {
-                                int resultado = 20;
-                            } while (true);
+                            while (opcion > 0) {
+                    
+                                switch (opcion) {
+                                    case 1:
+                                        continue;
+                                        break;
+                                }
+                    
+                                break;
+                            }
                         }
                     }
                     """;

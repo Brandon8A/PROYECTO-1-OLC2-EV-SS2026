@@ -31,6 +31,6 @@ public class RetornoZ extends InstruccionZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
-        
+        visitante.visitarRetorno(this);
     }
 }
