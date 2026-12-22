@@ -5,6 +5,8 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.CargadorArchivosZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.ContextoArchivoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.AtributoClaseZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ClaseZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ImportacionZ;
@@ -54,6 +56,10 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.simbolos.Simbol
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.simbolos.TablaSimbolosZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.tipos.TablaTiposZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.tipos.TipoSemanticoZ;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -96,6 +102,9 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     private Set<Object> valoresCaseActuales;
 
+    private ContextoArchivoZ contextoArchivo;
+    private List<ProgramaZ> programasImportados = new ArrayList<>();
+
     public AnalizadorSemanticoZ() {
 
         inicializarComponentes();
@@ -103,26 +112,21 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     // INICIALIZAR LOS COMPONENTES DEL ANALIZADOR
     private void inicializarComponentes() {
-
         tablaTipos = new TablaTiposZ();
-
         tablaSimbolos = new TablaSimbolosZ();
-
         gestorErrores = new GestorErroresSemanticosZ();
-
         entornoGlobal = new EntornoZ(
                 "GLOBAL",
                 "GLOBAL",
                 null,
                 tablaSimbolos
         );
-
         entornoActual = entornoGlobal;
-
         contadorCiclos = 0;
         contadorSwitch = 0;
         tipoSwitchActual = null;
         valoresCaseActuales = null;
+        programasImportados = new ArrayList<>();
     }
 
     // INICIAR UN NUEVO ANALISIS
@@ -135,6 +139,69 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             return;
         }
         programa.accept(this);
+    }
+
+    // INICIAR UN NUEVO ANÁLISIS CON CONTEXTO DE ARCHIVO
+    public void iniciarAnalisis(ProgramaZ programa, ContextoArchivoZ contextoArchivo) {
+
+        contadorAmbitos = 0;
+        this.raiz = programa;
+        this.contextoArchivo = contextoArchivo;
+
+        inicializarComponentes();
+
+        if (programa == null) {
+            agregarError(0, 0, "No se proporcionó un programa para analizar.");
+            return;
+        }
+
+        if (contextoArchivo == null) {
+            agregarError(0, 0, "No se proporcionó el contexto del archivo Zetariano.");
+            return;
+        }
+
+        programa.accept(this);
+    }
+
+    private void validarNombreArchivo(ClaseZ clase) {
+
+        if (contextoArchivo == null || clase == null) {
+            return;
+        }
+
+        Path rutaArchivo = contextoArchivo.getRutaArchivo();
+
+        String nombreArchivo = rutaArchivo.getFileName().toString();
+
+        // Validar extensión
+        if (!nombreArchivo.endsWith(".z")) {
+
+            agregarError(
+                    clase.getLinea(),
+                    clase.getColumna(),
+                    "Los archivos Zetariano deben tener extensión '.z'."
+            );
+
+            return;
+        }
+
+        // Obtener nombre del archivo sin extensión
+        String nombreClaseArchivo = nombreArchivo.substring(
+                0,
+                nombreArchivo.length() - 2
+        );
+
+        // Comparar con el nombre de la clase
+        if (!nombreClaseArchivo.equals(clase.getNombre())) {
+
+            agregarError(
+                    clase.getLinea(),
+                    clase.getColumna(),
+                    "El nombre del archivo '" + nombreArchivo
+                    + "' no coincide con el nombre de la clase '"
+                    + clase.getNombre() + "'."
+            );
+        }
     }
 
     // CREAR Y ENTRAR A UN NUEVO AMBITO
@@ -230,6 +297,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarPrograma(ProgramaZ programa) {
+
         // Recorrer los paquetes
         if (programa.getPaquetes() != null) {
             for (PaqueteZ paquete : programa.getPaquetes()) {
@@ -238,6 +306,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 }
             }
         }
+
         // Recorrer las importaciones
         if (programa.getImportaciones() != null) {
             for (ImportacionZ importacion : programa.getImportaciones()) {
@@ -246,6 +315,7 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 }
             }
         }
+
         // Validar que existan clases
         if (programa.getClases() == null || programa.getClases().isEmpty()) {
             agregarError(
@@ -255,18 +325,49 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
             );
             return;
         }
+
+        // Validar nombre del archivo y clase
+        if (contextoArchivo != null) {
+            validarNombreArchivo(programa.getClases().get(0));
+        }
+
+        // Validar paquete raíz cuando no existe declaración package
+        if (contextoArchivo != null) {
+            validarPaqueteRaiz(programa);
+        }
+
+        // Lista de todas las clases que participarán en el análisis
+        List<ClaseZ> todasLasClases = new ArrayList<>();
+
+        // Agregar clases importadas
+        for (ProgramaZ programaImportado : programasImportados) {
+
+            if (programaImportado != null
+                    && programaImportado.getClases() != null) {
+
+                todasLasClases.addAll(programaImportado.getClases());
+            }
+        }
+
+        // Agregar clases del archivo principal
+        todasLasClases.addAll(programa.getClases());
+
         // Lista de clases registradas correctamente
         List<ClaseZ> clasesRegistradas = new ArrayList<>();
+
         // PRIMERA FASE: Registrar todas las clases
-        for (ClaseZ clase : programa.getClases()) {
+        for (ClaseZ clase : todasLasClases) {
+
             if (clase != null && registrarClase(clase)) {
                 clasesRegistradas.add(clase);
             }
         }
+
         // SEGUNDA FASE: Registrar los miembros de todas las clases
         for (ClaseZ clase : clasesRegistradas) {
             registrarMiembrosClase(clase);
         }
+
         // TERCERA FASE: Analizar los cuerpos de todas las clases
         for (ClaseZ clase : clasesRegistradas) {
             analizarCuerposClase(clase);
@@ -276,13 +377,227 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     @Override
     public void visitarPaquete(PaqueteZ paquete) {
 
-        // Pendiente de realizar.
+        validarRutaPaquete(paquete);
+    }
+
+    private void validarRutaPaquete(PaqueteZ paquete) {
+
+        if (contextoArchivo == null || paquete == null) {
+            return;
+        }
+
+        Path rutaArchivo = contextoArchivo.getRutaArchivo();
+        Path raizProyecto = contextoArchivo.getRaizProyecto();
+
+        // Obtener la ruta relativa del archivo respecto a la raíz
+        Path rutaRelativa = raizProyecto.relativize(rutaArchivo);
+
+        // Obtener el directorio donde se encuentra el archivo
+        Path directorioRelativo = rutaRelativa.getParent();
+
+        // Convertir la ruta de carpetas a formato de paquete
+        String paqueteEsperado = "";
+
+        if (directorioRelativo != null) {
+            paqueteEsperado = directorioRelativo.toString()
+                    .replace("/", ".")
+                    .replace("\\", ".");
+        }
+
+        // Comparar con el paquete declarado
+        if (!paquete.getRuta().equals(paqueteEsperado)) {
+
+            agregarError(
+                    paquete.getLinea(),
+                    paquete.getColumna(),
+                    "La ruta del paquete declarado '" + paquete.getRuta()
+                    + "' no coincide con la ruta de carpetas esperada '"
+                    + paqueteEsperado + "'."
+            );
+        }
+    }
+
+    private void validarPaqueteRaiz(ProgramaZ programa) {
+
+        if (contextoArchivo == null || programa == null) {
+            return;
+        }
+
+        // Si existe una declaración de paquete, no aplica esta validación.
+        if (programa.getPaquetes() != null
+                && !programa.getPaquetes().isEmpty()) {
+            return;
+        }
+
+        Path rutaArchivo = contextoArchivo.getRutaArchivo();
+        Path raizProyecto = contextoArchivo.getRaizProyecto();
+
+        Path rutaRelativa = raizProyecto.relativize(rutaArchivo);
+
+        Path directorioRelativo = rutaRelativa.getParent();
+
+        if (directorioRelativo != null && directorioRelativo.getNameCount() > 0) {
+
+            agregarError(
+                    programa.getLinea(),
+                    programa.getColumna(),
+                    "El archivo pertenece a un paquete, pero no declara una instrucción 'package'."
+            );
+        }
     }
 
     @Override
     public void visitarImportacion(ImportacionZ importacion) {
 
-        // PEndiente
+        if (importacion == null || contextoArchivo == null) {
+            return;
+        }
+
+        String rutaImportada = importacion.getRuta();
+
+        // Por ahora, solamente procesar importaciones individuales.
+        if (rutaImportada.endsWith(".*")) {
+            return;
+        }
+
+        // Separar el paquete del nombre de la clase.
+        int indiceSeparador = rutaImportada.lastIndexOf('.');
+
+        String paqueteImportado = "";
+        String nombreClase = rutaImportada;
+
+        if (indiceSeparador >= 0) {
+            paqueteImportado = rutaImportada.substring(0, indiceSeparador);
+            nombreClase = rutaImportada.substring(indiceSeparador + 1);
+        }
+
+        // Construir la ruta física del archivo.
+        Path rutaDirectorio = contextoArchivo.getRaizProyecto();
+
+        if (!paqueteImportado.isEmpty()) {
+            rutaDirectorio = rutaDirectorio.resolve(
+                    paqueteImportado.replace(".", File.separator)
+            );
+        }
+
+        Path rutaArchivoImportado = rutaDirectorio.resolve(
+                nombreClase + ".z"
+        );
+
+        // Comprobar que el archivo exista.
+        if (!Files.exists(rutaArchivoImportado)) {
+            agregarError(
+                    importacion.getLinea(),
+                    importacion.getColumna(),
+                    "No se encontró el archivo de la clase importada '"
+                    + rutaImportada + "'."
+            );
+            return;
+        }
+
+        try {
+            // Cargar el archivo y construir su AST.
+            CargadorArchivosZ cargador = new CargadorArchivosZ();
+
+            ProgramaZ programaImportado = cargador.cargarArchivo(
+                    rutaArchivoImportado
+            );
+
+            if (programaImportado == null) {
+                agregarError(
+                        importacion.getLinea(),
+                        importacion.getColumna(),
+                        "No se pudo construir el AST de la clase importada '"
+                        + rutaImportada + "'."
+                );
+                return;
+            }
+
+            // Validar el contenido del archivo importado.
+            if (!validarArchivoImportado(
+                    programaImportado,
+                    paqueteImportado,
+                    nombreClase,
+                    importacion)) {
+
+                return;
+            }
+
+// Guardar el AST cargado.
+            programasImportados.add(programaImportado);
+
+        } catch (IOException e) {
+            agregarError(
+                    importacion.getLinea(),
+                    importacion.getColumna(),
+                    "Error al leer la clase importada '"
+                    + rutaImportada + "': " + e.getMessage()
+            );
+        }
+    }
+
+    private boolean validarArchivoImportado(
+            ProgramaZ programaImportado,
+            String paqueteEsperado,
+            String nombreClaseEsperado,
+            ImportacionZ importacion) {
+
+        if (programaImportado.getClases() == null
+                || programaImportado.getClases().isEmpty()) {
+
+            agregarError(
+                    importacion.getLinea(),
+                    importacion.getColumna(),
+                    "El archivo importado no contiene ninguna clase."
+            );
+
+            return false;
+        }
+
+        // Validar nombre de clase.
+        ClaseZ claseImportada = programaImportado.getClases().get(0);
+
+        if (!claseImportada.getNombre().equals(nombreClaseEsperado)) {
+
+            agregarError(
+                    importacion.getLinea(),
+                    importacion.getColumna(),
+                    "La clase declarada en el archivo importado no coincide "
+                    + "con el nombre de la importación '"
+                    + nombreClaseEsperado + "'."
+            );
+
+            return false;
+        }
+
+        // Obtener el paquete declarado.
+        String paqueteDeclarado = "";
+
+        if (programaImportado.getPaquetes() != null
+                && !programaImportado.getPaquetes().isEmpty()) {
+
+            paqueteDeclarado = programaImportado
+                    .getPaquetes()
+                    .get(0)
+                    .getRuta();
+        }
+
+        // Validar paquete.
+        if (!paqueteDeclarado.equals(paqueteEsperado)) {
+
+            agregarError(
+                    importacion.getLinea(),
+                    importacion.getColumna(),
+                    "El paquete declarado en el archivo importado '"
+                    + paqueteDeclarado
+                    + "' no coincide con el paquete esperado '"
+                    + paqueteEsperado + "'."
+            );
+
+            return false;
+        }
+
+        return true;
     }
 
     @Override
@@ -1364,19 +1679,15 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     }
 
     private boolean registrarClase(ClaseZ clase) {
-
         // Validar que el tipo no exista
         if (tablaTipos.existeTipo(clase.getNombre())) {
-
             agregarError(
                     clase.getLinea(),
                     clase.getColumna(),
                     "El tipo '" + clase.getNombre() + "' ya existe."
             );
-
             return false;
         }
-
         // Crear el símbolo de la clase
         SimboloZ simboloClase = new SimboloZ(
                 clase.getNombre(),
@@ -1385,34 +1696,26 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                 entornoGlobal.getIdentificador(),
                 "PUBLIC"
         );
-
         simboloClase.setClasePadre(clase.getClasePadre());
-
         // Registrar el símbolo
         if (!entornoGlobal.registrarSimbolo(simboloClase)) {
-
             agregarError(
                     clase.getLinea(),
                     clase.getColumna(),
                     "La clase '" + clase.getNombre()
                     + "' ya está declarada."
             );
-
             return false;
         }
-
         // Registrar el tipo
         if (!tablaTipos.registrarTipo(clase.getNombre(), false)) {
-
             agregarError(
                     clase.getLinea(),
                     clase.getColumna(),
                     "El tipo '" + clase.getNombre() + "' ya existe."
             );
-
             return false;
         }
-
         return true;
     }
 
@@ -1630,46 +1933,32 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
     }
 
     private void registrarMiembrosClase(ClaseZ clase) {
-
         // Guardar el contexto anterior
         String claseAnterior = claseActual;
-
         claseActual = clase.getNombre();
-
         // Entrar al ámbito de la clase
         entrarAmbito(clase.getNombre());
-
         try {
-
             // Recorrer los miembros de la clase
             if (clase.getMiembros() != null) {
-
                 for (MiembroClaseZ miembro : clase.getMiembros()) {
-
                     if (miembro == null) {
                         continue;
                     }
-
                     // Registrar atributos
                     if (miembro instanceof AtributoClaseZ atributo) {
-
                         atributo.accept(this);
-
                         // Registrar firmas de métodos
                     } else if (miembro instanceof FuncionZ funcion) {
-
                         registrarFirmaMetodo(funcion);
-
                         // Registrar firmas de constructores
                     } else if (miembro instanceof ConstructorZ constructor) {
-
                         registrarFirmaConstructor(constructor);
                     }
                 }
             }
 
         } finally {
-
             // Restaurar el ámbito y la clase anterior
             salirAmbito();
             claseActual = claseAnterior;

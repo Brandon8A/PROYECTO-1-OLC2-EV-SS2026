@@ -4,6 +4,8 @@
 package com.mycompany.proyecto_1_olc2_ev_2026;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.ASTBuilderZetariano;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.CargadorArchivosZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.ContextoArchivoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ProgramaZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.AnalizadorSemanticoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.simbolos.SimboloZ;
@@ -13,6 +15,9 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.tipos.TipoSeman
 import com.mycompany.proyecto_1_olc2_ev_2026.frontend.CompiladorIDE;
 import com.mycompany.zetariano.ZetarianoLexer;
 import com.mycompany.zetariano.ZetarianoParser;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
@@ -37,68 +42,104 @@ public class Proyecto_1_OLC2_EV_2026 {
 
     public static void pruebas() {
 
-        String codigo = """
-                    public class Estudiante {
-                    
-                        public void obtenerEdad() {
-                    
-                            int opcion = 1;
-                    
-                            while (opcion > 0) {
-                    
-                                switch (opcion) {
-                                    case 1:
-                                        continue;
-                                        break;
-                                }
-                    
-                                break;
-                            }
-                        }
-                    }
-                    """;
+        try {
 
-        CharStream entrada = CharStreams.fromString(codigo);
+            String codigo = """
+                package estudiantes;
 
-        ZetarianoLexer lexer = new ZetarianoLexer(entrada);
-        CommonTokenStream tokens = new CommonTokenStream(lexer);
+                import modelos.Persona;
 
-        ZetarianoParser parser = new ZetarianoParser(tokens);
+                public class Estudiante {
+                }
+                """;
 
-        ParseTree arbol = parser.programa();
+            CharStream entrada = CharStreams.fromString(codigo);
+            ZetarianoLexer lexer = new ZetarianoLexer(entrada);
+            CommonTokenStream tokens = new CommonTokenStream(lexer);
+            ZetarianoParser parser = new ZetarianoParser(tokens);
 
-        // Construir AST
-        ASTBuilderZetariano astBuilder = new ASTBuilderZetariano();
+            ParseTree arbol = parser.programa();
 
-        ProgramaZ programa = (ProgramaZ) astBuilder.visit(arbol);
+            // Construir AST del archivo principal
+            ASTBuilderZetariano astBuilder = new ASTBuilderZetariano();
+            ProgramaZ programa = (ProgramaZ) astBuilder.visit(arbol);
 
-        // Iniciar análisis semántico
-        AnalizadorSemanticoZ analizador = new AnalizadorSemanticoZ();
+            // Preparar directorio del proyecto de prueba
+            Path raizProyecto = Path.of("target/pruebas-z");
 
-        analizador.iniciarAnalisis(programa);
+            Path directorioModelos = raizProyecto.resolve("modelos");
+            Path directorioEstudiantes = raizProyecto.resolve("estudiantes");
 
-        // Mostrar resultados
-        System.out.println("========== TABLA DE TIPOS ==========");
+            Files.createDirectories(directorioModelos);
+            Files.createDirectories(directorioEstudiantes);
 
-        analizador.getTablaTipos().getTipos().forEach(
-                (nombre, tipo) -> System.out.println(tipo)
-        );
+            // Crear archivo Persona.z
+            Path rutaPersona = directorioModelos.resolve("Persona.z");
 
-        System.out.println("\n========== TABLA DE SÍMBOLOS ==========");
+            String codigoPersona = """
+                package modelos;
 
-        analizador.getTablaSimbolos().getSimbolos().forEach(
-                simbolo -> System.out.println(simbolo)
-        );
+                public class Persona {
+                }
+                """;
 
-        System.out.println("\n========== ERRORES SEMÁNTICOS ==========");
+            if (!Files.exists(rutaPersona)) {
+                Files.writeString(rutaPersona, codigoPersona);
+            }
 
-        if (analizador.hayErrores()) {
+            // Crear archivo Estudiante.z
+            Path rutaEstudiante = directorioEstudiantes.resolve("Estudiante.z");
 
-            analizador.getGestorErrores().imprimirErrores();
+            if (!Files.exists(rutaEstudiante)) {
+                Files.writeString(rutaEstudiante, codigo);
+            }
 
-        } else {
+            // Probar carga del archivo Persona.z
+            CargadorArchivosZ cargador = new CargadorArchivosZ();
 
-            System.out.println("No se encontraron errores semánticos.");
+            ProgramaZ programaImportado = cargador.cargarArchivo(rutaPersona);
+
+            System.out.println("\n========== ARCHIVO IMPORTADO ==========");
+            System.out.println("Clase encontrada: "
+                    + programaImportado.getClases().get(0).getNombre());
+
+            System.out.println("Paquete encontrado: "
+                    + programaImportado.getPaquetes().get(0).getRuta());
+
+            // Iniciar análisis semántico
+            AnalizadorSemanticoZ analizador = new AnalizadorSemanticoZ();
+
+            ContextoArchivoZ contexto = new ContextoArchivoZ(
+                    rutaEstudiante,
+                    raizProyecto
+            );
+
+            analizador.iniciarAnalisis(programa, contexto);
+
+            // Mostrar resultados
+            System.out.println("\n========== TABLA DE TIPOS ==========");
+
+            analizador.getTablaTipos().getTipos().forEach(
+                    (nombre, tipo) -> System.out.println(tipo)
+            );
+
+            System.out.println("\n========== TABLA DE SÍMBOLOS ==========");
+
+            analizador.getTablaSimbolos().getSimbolos().forEach(
+                    simbolo -> System.out.println(simbolo)
+            );
+
+            System.out.println("\n========== ERRORES SEMÁNTICOS ==========");
+
+            if (analizador.hayErrores()) {
+                analizador.getGestorErrores().imprimirErrores();
+            } else {
+                System.out.println("No se encontraron errores semánticos.");
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error durante la prueba: " + e.getMessage());
         }
     }
+
 }
