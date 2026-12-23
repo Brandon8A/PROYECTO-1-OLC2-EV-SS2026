@@ -48,6 +48,7 @@ com/mycompany/proyecto_1_olc2_ev_2026/frontend/ide/PanelTablas$2.class
 com/mycompany/zetariano/ZetarianoParser$HerenciaContext.class
 com/mycompany/pig_latin/PigLatinParser$DeclAsignObjetoContext.class
 com/mycompany/zetariano/ZetarianoParser$FuncionSinRetornoContext.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/GDAConstructor.class
 com/mycompany/proyecto_1_olc2_ev_2026/frontend/ide/PanelArbolCarpetas$ArbolRenderer.class
 com/mycompany/pig_latin/PigLatinParser$AsignarVariableContext.class
 com/mycompany/y/yParser$DeclVariableContext.class
@@ -175,6 +176,7 @@ com/mycompany/pig_latin/PigLatinParser$CicloFacereDumContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/y/instruccion/Elegir.class
 com/mycompany/proyecto_1_olc2_ev_2026/frontend/CompiladorIDE$2.class
 com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/estructura/EstructuraZ.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/VisitanteGeneradorCuartetasZ.class
 com/mycompany/y/yParser$TipoArregloContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/frontend/ide/editorCodigo/ResaltadorCodigo.class
 com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/y/Programa.class
@@ -217,6 +219,7 @@ com/mycompany/zetariano/ZetarianoLexer.class
 com/mycompany/y/yParser$ExpresionContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/y/instruccion/DeclararVariable.class
 com/mycompany/y/yParser$ContenidoInstruccionContext.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/AceptaVisitanteCuartetasZ.class
 com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/y/expresion/OperacionAritmetica.class
 com/mycompany/pig_latin/PigLatinParser$RutaCarpetasContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/InstruccionZ.class
@@ -281,6 +284,7 @@ com/mycompany/y/yParser$ValorEstructuraContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/configuracion/IndentationTokenSource.class
 com/mycompany/pig_latin/PigLatinParser$TipoEstructuraContext.class
 com/mycompany/y/yParser$InicializacionArregloContext.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/GDAGrafo.class
 com/mycompany/y/yParser$DefinirDatoPrimitivoContext.class
 com/mycompany/y/yParser$IndiceArregloContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/frontend/ide/PanelTablas$Lenguaje.class
@@ -327,6 +331,7 @@ com/mycompany/y/yParser$CadenaContext.class
 com/mycompany/pig_latin/PigLatinParser$InstanciaObjetoContext.class
 com/mycompany/y/yParser$ParametroEstructuraContext.class
 com/mycompany/zetariano/ZetarianoParser$CondicionalForContext.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/GDANodo.class
 com/mycompany/pig_latin/PigLatinParser$FuncionImprimirTextoContext.class
 com/mycompany/y/yParser$SentenciaContext.class
 com/mycompany/zetariano/ZetarianoParser$ImprimiSinSaltoLineaContext.class
@@ -336,6 +341,7 @@ com/mycompany/y/yParser$RomperContext.class
 com/mycompany/zetariano/ZetarianoParser$TamanioArregloContext.class
 com/mycompany/zetariano/ZetarianoParser$SentenciaSwitchContext.class
 com/mycompany/zetariano/ZetarianoParser$ExprRelacionalContext.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/Cuarteta.class
 com/mycompany/pig_latin/PigLatinParser$ImportacionesContext.class
 com/mycompany/pig_latin/PigLatinParser$LeerGuardarContext.class
 com/mycompany/zetariano/ZetarianoParser$ConstructorContext.class
@@ -353,9 +359,11 @@ com/mycompany/zetariano/ZetarianoParser$MiembroClaseContext.class
 com/mycompany/zetariano/ZetarianoParser$DefPackageContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/frontend/ide/PanelTablas$TipoVista.class
 com/mycompany/proyecto_1_olc2_ev_2026/backend/ast/z/instruccion/sentencia/do_while/DoWhileZ.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/VisitanteCuartetasZ.class
 com/mycompany/pig_latin/PigLatinParser$ValorContext.class
 com/mycompany/zetariano/ZetarianoParser$SentenciaInstruccionContext.class
 com/mycompany/zetariano/ZetarianoParser$ModificadorSobrescrituraContext.class
+com/mycompany/proyecto_1_olc2_ev_2026/backend/cuartetas/z/GeneradorCuartetasZ.class
 com/mycompany/pig_latin/PigLatinParser$CondicionalAliterSiContext.class
 com/mycompany/pig_latin/PigLatinParser$ValorVariableContext.class
 com/mycompany/y/yParser$CondicionalContext.class

@@ -6,6 +6,8 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
@@ -13,7 +15,7 @@ import java.util.List;
  *
  * @author brandon
  */
-public class BloqueZ extends ASTNodo {
+public class BloqueZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
 
     private List<InstruccionZ> instrucciones;
 
@@ -28,6 +30,11 @@ public class BloqueZ extends ASTNodo {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarBloque(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarBloque(this);
     }
 }

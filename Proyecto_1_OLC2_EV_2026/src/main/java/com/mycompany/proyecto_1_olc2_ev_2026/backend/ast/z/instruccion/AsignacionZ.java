@@ -1,9 +1,11 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
-public class AsignacionZ extends InstruccionZ {
+public class AsignacionZ extends InstruccionZ implements AceptaVisitanteCuartetasZ {
 
     private ExpresionZ destino;
     private String operador;
@@ -36,6 +38,11 @@ public class AsignacionZ extends InstruccionZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarAsignacion(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarAsignacion(this);
     }
 }

@@ -5,13 +5,15 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.switchz;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class RomperZ extends InstruccionZ {
+public class RomperZ extends InstruccionZ implements AceptaVisitanteCuartetasZ {
 
     public RomperZ(int linea, int columna) {
         super(linea, columna);
@@ -19,6 +21,11 @@ public class RomperZ extends InstruccionZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarRomper(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarRomper(this);
     }
 }

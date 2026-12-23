@@ -8,13 +8,15 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaControlZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class ForZ extends SentenciaControlZ {
+public class ForZ extends SentenciaControlZ implements AceptaVisitanteCuartetasZ {
 
     private InstruccionZ inicializacion;
     private ExpresionZ condicion;
@@ -54,6 +56,11 @@ public class ForZ extends SentenciaControlZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarFor(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarFor(this);
     }
 }

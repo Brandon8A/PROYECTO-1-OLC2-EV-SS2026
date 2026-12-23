@@ -7,13 +7,15 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentenci
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class CasoZ extends ASTNodo {
+public class CasoZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
 
     private ExpresionZ valor;
     private BloqueZ bloque;
@@ -46,6 +48,11 @@ public class CasoZ extends ASTNodo {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarCaso(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarCaso(this);
     }
 }

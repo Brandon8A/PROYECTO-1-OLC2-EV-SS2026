@@ -1,8 +1,10 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
-public class TernarioZ extends ExpresionZ {
+public class TernarioZ extends ExpresionZ implements AceptaVisitanteCuartetasZ {
 
     private ExpresionZ condicion;
     private ExpresionZ verdadero;
@@ -35,6 +37,11 @@ public class TernarioZ extends ExpresionZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarTernario(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarTernario(this);
     }
 }

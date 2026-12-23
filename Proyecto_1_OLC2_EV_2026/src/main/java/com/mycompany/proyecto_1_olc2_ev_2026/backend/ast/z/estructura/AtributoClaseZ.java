@@ -5,13 +5,15 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class AtributoClaseZ extends MiembroClaseZ {
+public class AtributoClaseZ extends MiembroClaseZ implements AceptaVisitanteCuartetasZ {
 
     private String modificadorAcceso;
     private ASTNodo declaracion;
@@ -35,4 +37,8 @@ public class AtributoClaseZ extends MiembroClaseZ {
         visitante.visitarAtributoClase(this);
     }
 
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
+        visitante.visitarAtributoClase(this);
+    }
 }

@@ -6,13 +6,15 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declarac
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class DeclaracionVariableZ extends DeclaracionZ {
+public class DeclaracionVariableZ extends DeclaracionZ implements AceptaVisitanteCuartetasZ {
 
     private TipoDatoZ tipo;
     private String nombre;
@@ -45,6 +47,11 @@ public class DeclaracionVariableZ extends DeclaracionZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarDeclaracionVariable(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarDeclaracionVariable(this);
     }
 

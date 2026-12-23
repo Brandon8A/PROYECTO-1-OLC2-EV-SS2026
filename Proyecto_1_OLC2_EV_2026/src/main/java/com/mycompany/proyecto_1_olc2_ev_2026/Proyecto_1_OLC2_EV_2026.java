@@ -7,6 +7,9 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.ASTBuilderZetariano;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.CargadorArchivosZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.ContextoArchivoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.ProgramaZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.LiteralZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.OperacionBinariaZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.AnalizadorSemanticoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.simbolos.SimboloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.z.simbolos.TablaSimbolosZ;
@@ -98,6 +101,14 @@ public class Proyecto_1_OLC2_EV_2026 {
             CargadorArchivosZ cargador = new CargadorArchivosZ();
 
             ProgramaZ programaImportado = cargador.cargarArchivo(rutaPersona);
+            //*******************Pruebas de GDA*********************
+            // Construir expresión: edad + 10
+            IdentificadorZ edad = new IdentificadorZ(1, 1, "edad");
+
+            LiteralZ diez = new LiteralZ(1, 8, 10,"int");
+
+            OperacionBinariaZ suma = new OperacionBinariaZ(1, 1, edad, "+",diez);
+            //**********************FIN**************************
 
             System.out.println("\n========== ARCHIVO IMPORTADO ==========");
             System.out.println("Clase encontrada: "

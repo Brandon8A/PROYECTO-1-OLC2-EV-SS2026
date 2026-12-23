@@ -6,13 +6,15 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentenci
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class DefaultZ extends ASTNodo {
+public class DefaultZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
 
     private BloqueZ bloque;
     private RomperZ romper;
@@ -38,6 +40,11 @@ public class DefaultZ extends ASTNodo {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarDefault(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarDefault(this);
     }
 }

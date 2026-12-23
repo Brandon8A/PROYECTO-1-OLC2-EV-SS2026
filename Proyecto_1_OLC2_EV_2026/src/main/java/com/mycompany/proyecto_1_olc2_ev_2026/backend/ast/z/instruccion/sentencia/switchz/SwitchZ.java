@@ -7,6 +7,8 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentenci
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.IdentificadorZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia.SentenciaControlZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
@@ -14,7 +16,7 @@ import java.util.List;
  *
  * @author brandon
  */
-public class SwitchZ extends SentenciaControlZ {
+public class SwitchZ extends SentenciaControlZ implements AceptaVisitanteCuartetasZ {
 
     private ExpresionZ expresion;
     private List<CasoZ> casos;
@@ -50,4 +52,8 @@ public class SwitchZ extends SentenciaControlZ {
         visitante.visitarSwitch(this);
     }
 
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
+        visitante.visitarSwitch(this);
+    }
 }

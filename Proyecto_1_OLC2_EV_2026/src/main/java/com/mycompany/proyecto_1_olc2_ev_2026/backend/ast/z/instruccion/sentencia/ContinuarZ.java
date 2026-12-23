@@ -5,13 +5,15 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentencia;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class ContinuarZ extends InstruccionZ {
+public class ContinuarZ extends InstruccionZ implements AceptaVisitanteCuartetasZ {
 
     public ContinuarZ(int linea, int columna) {
         super(linea, columna);
@@ -22,4 +24,8 @@ public class ContinuarZ extends InstruccionZ {
         visitante.visitarContinuar(this);
     }
 
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
+        visitante.visitarContinuar(this);
+    }
 }

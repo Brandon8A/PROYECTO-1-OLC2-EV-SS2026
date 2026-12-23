@@ -2,10 +2,12 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.MiembroClaseZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
-public class ConstructorZ extends MiembroClaseZ {
+public class ConstructorZ extends MiembroClaseZ implements AceptaVisitanteCuartetasZ {
 
     private String modificadorAcceso;
     private String nombre;
@@ -46,6 +48,11 @@ public class ConstructorZ extends MiembroClaseZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarConstructor(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarConstructor(this);
     }
 }

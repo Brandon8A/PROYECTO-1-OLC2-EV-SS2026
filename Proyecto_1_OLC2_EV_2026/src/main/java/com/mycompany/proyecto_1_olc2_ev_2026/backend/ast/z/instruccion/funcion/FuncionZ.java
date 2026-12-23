@@ -3,10 +3,12 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.BloqueZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.MiembroClaseZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
-public class FuncionZ extends MiembroClaseZ {
+public class FuncionZ extends MiembroClaseZ implements AceptaVisitanteCuartetasZ {
 
     private String modificadorAcceso;
     private boolean sobrescribe;
@@ -68,6 +70,11 @@ public class FuncionZ extends MiembroClaseZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarFuncion(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarFuncion(this);
     }
 }

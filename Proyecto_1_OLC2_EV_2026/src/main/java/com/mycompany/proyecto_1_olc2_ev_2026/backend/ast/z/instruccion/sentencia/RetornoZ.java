@@ -6,13 +6,15 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.sentenci
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.expresion.ExpresionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.InstruccionZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class RetornoZ extends InstruccionZ {
+public class RetornoZ extends InstruccionZ implements AceptaVisitanteCuartetasZ {
 
     private ExpresionZ expresion;
 
@@ -31,6 +33,11 @@ public class RetornoZ extends InstruccionZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarRetorno(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarRetorno(this);
     }
 }

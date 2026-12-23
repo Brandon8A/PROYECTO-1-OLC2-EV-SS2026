@@ -6,13 +6,15 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura.TipoDatoZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 
 /**
  *
  * @author brandon
  */
-public class ParametroZ extends ASTNodo {
+public class ParametroZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
 
     private TipoDatoZ tipo;
     private String nombre;
@@ -33,6 +35,11 @@ public class ParametroZ extends ASTNodo {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarParametro(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarParametro(this);
     }
 }

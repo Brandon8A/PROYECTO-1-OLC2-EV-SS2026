@@ -4,6 +4,8 @@
  */
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura;
 
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
 import java.util.List;
 
@@ -11,7 +13,7 @@ import java.util.List;
  *
  * @author brandon
  */
-public class ProgramaZ extends EstructuraZ {
+public class ProgramaZ extends EstructuraZ implements AceptaVisitanteCuartetasZ {
 
     private List<PaqueteZ> paquetes;
     private List<ImportacionZ> importaciones;
@@ -45,6 +47,11 @@ public class ProgramaZ extends EstructuraZ {
 
     @Override
     public void accept(VisitanteSemanticoZ visitante) {
+        visitante.visitarPrograma(this);
+    }
+
+    @Override
+    public void accept(VisitanteCuartetasZ visitante) {
         visitante.visitarPrograma(this);
     }
 }
