@@ -42,8 +42,6 @@ arreglo:    SERIES ID tamanioArreglo ':' tipoDato;
 
 objeto:     ESTO ID ':' tipoObjeto;
 
-//dimensionArreglo:   '['']' ('['']')*;
-
 tipoDato:   tipoPrimitivo
         |   tipoObjeto
         |   tipoEstructura
@@ -88,7 +86,6 @@ argumento:          (expresion | instanciaObjetoArg) (',' (expresion | instancia
 
 instanciaObjetoArg:     NOVUS tipoObjeto'(' argumento? ')';
 
-//asignarAtributoObjeto:      accesoDatoVariable ASIGNACION expresion;
 asignarAtributoObjeto:      accesoDatosVariables ASIGNACION expresion;
 
 asignarVariableEstructura:      ESTO ID ':' tipoEstructura valoresLlaves;
@@ -122,7 +119,6 @@ exprRelacional:     exprRelacional IGUALDAD exprAritmetica
               |     exprRelacional MENOR_QUE exprAritmetica
               |     exprRelacional MAYOR_IGUAL_QUE exprAritmetica
               |     exprRelacional MENOR_IGUAL_QUE exprAritmetica
-              //|     exprRelacional ASIGNACION exprAritmetica
               |     exprAritmetica
               ;
 
@@ -178,12 +174,6 @@ tipoIncremento:     ID SUMA_ABREVIADA
               |     ID RESTA_ABREVIADA
               ;
 
-
-
-
-
-
-
 defPrincipal:   MAIOR MAYOR_QUE instruccion;
 
 instruccion:    sentencia*;
@@ -191,14 +181,6 @@ instruccion:    sentencia*;
 sentencia:      sentenciaFuncionEspecial
          |      sentenciaInstruccion
          ;
-
-//**********************************IMPLEMENTAR PERGE E INTERRUMPE****************************
-
-
-
-
-
-//***********************************************************************************
 
 sentenciaFuncionEspecial:    funcionLeerTextoConsola ';'
                         |    funcionImprimirTexto ';'
@@ -218,6 +200,7 @@ sentenciaInstruccion:   sentenciaSi
                     |   sentenciaVariable
                     |   sentenciaCiclo
                     |   sentenciaLlamarFuncion
+                    |   sentenciaInterrupcion
                     ;
 
 sentenciaSi:    condicionalSi condicionalAliterSi* condicionalAliter?;
@@ -252,7 +235,12 @@ condicionalPer:     '(' (asignarVariablePrimitiva | declAsignPrimitivo) ';' expr
 sentenciaLlamarFuncion:     funcion';';
 
 funcion:    accesoDatosVariables
-       |    ID '('argumento')';
+       |    ID '('argumento')'
+       ;
+
+sentenciaInterrupcion:   PERGE ';'
+                     |   INTERRUMPE ';'
+                     ;
 
 
 //Lexer
