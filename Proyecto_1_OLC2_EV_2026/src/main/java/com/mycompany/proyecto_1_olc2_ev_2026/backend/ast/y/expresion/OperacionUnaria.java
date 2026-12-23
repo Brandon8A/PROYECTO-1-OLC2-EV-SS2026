@@ -28,11 +28,5 @@ public class OperacionUnaria extends Expresion{
     public Expresion getOperando() {
         return operando;
     }
-
-    @Override
-    public void accept(VisitanteSemanticoZ visitante) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-    
     
 }

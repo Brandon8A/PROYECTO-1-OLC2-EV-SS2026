@@ -246,7 +246,6 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     // CONSULTAR UN SIMBOLO DESDE EL AMBITO ACTUAL
     public SimboloZ buscarSimbolo(String nombre) {
-
         return entornoActual.buscar(nombre);
     }
 
@@ -376,7 +375,6 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarPaquete(PaqueteZ paquete) {
-
         validarRutaPaquete(paquete);
     }
 
@@ -536,29 +534,18 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
         }
     }
 
-    private boolean validarArchivoImportado(
-            ProgramaZ programaImportado,
-            String paqueteEsperado,
-            String nombreClaseEsperado,
-            ImportacionZ importacion) {
-
-        if (programaImportado.getClases() == null
-                || programaImportado.getClases().isEmpty()) {
-
+    private boolean validarArchivoImportado(ProgramaZ programaImportado, String paqueteEsperado, String nombreClaseEsperado, ImportacionZ importacion) {
+        if (programaImportado.getClases() == null || programaImportado.getClases().isEmpty()) {
             agregarError(
                     importacion.getLinea(),
                     importacion.getColumna(),
                     "El archivo importado no contiene ninguna clase."
             );
-
             return false;
         }
-
         // Validar nombre de clase.
         ClaseZ claseImportada = programaImportado.getClases().get(0);
-
         if (!claseImportada.getNombre().equals(nombreClaseEsperado)) {
-
             agregarError(
                     importacion.getLinea(),
                     importacion.getColumna(),
@@ -566,13 +553,11 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
                     + "con el nombre de la importación '"
                     + nombreClaseEsperado + "'."
             );
-
             return false;
         }
 
         // Obtener el paquete declarado.
         String paqueteDeclarado = "";
-
         if (programaImportado.getPaquetes() != null
                 && !programaImportado.getPaquetes().isEmpty()) {
 
@@ -602,11 +587,9 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
 
     @Override
     public void visitarClase(ClaseZ clase) {
-
         if (clase == null) {
             return;
         }
-
         analizarMiembrosClase(clase);
     }
 
@@ -1048,15 +1031,11 @@ public class AnalizadorSemanticoZ implements VisitanteSemanticoZ {
      * @return
      */
     private TipoSemanticoZ analizarExpresion(ExpresionZ expresion) {
-
         if (expresion == null) {
             return null;
         }
-
         tipoExpresionActual = null;
-
         expresion.accept(this);
-
         return tipoExpresionActual;
     }
 

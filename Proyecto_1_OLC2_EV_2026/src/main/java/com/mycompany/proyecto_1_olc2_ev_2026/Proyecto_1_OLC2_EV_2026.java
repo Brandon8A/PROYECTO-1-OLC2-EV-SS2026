@@ -48,11 +48,44 @@ public class Proyecto_1_OLC2_EV_2026 {
         try {
 
             String codigo = """
-                package estudiantes;
-
-                import modelos.Persona;
-
                 public class Estudiante {
+                    // Atributos públicos (el encapsulamiento se verá en la Parte 2)​
+                    String nombre;
+                    int edad;
+                
+                    // CONSTRUCTOR: Sirve para inicializar el objeto al crearlo​
+                    public Estudiante(String nombreParametro, int edadParametro) {
+                        nombre = nombreParametro;
+                        edad = edadParametro;
+                    }
+                
+                /* Sobrecarga de constructor, ​
+                tambien se pueden sobrecargar metodos. */
+                    public Estudiante() {
+                        nombre = "Sin nombre";
+                        edad = 0;
+                    }
+                
+                    // MÉTODOS: Acciones o comportamientos que puede realizar el objeto​
+                    public void saludar() {
+                        println("¡Hola! Me llamo " + nombre + " y tengo " + edad + "años.");
+                    }
+                    
+                    public int calcularAnioNacimiento(int anioActual) {
+                        return anioActual - edad;
+                    }
+                
+                    public int obtenerEdad() {
+                        return edad;
+                    }
+                
+                    public String getNombre() {
+                        return nombre;
+                    }
+                
+                    public void hablar(String mensaje) {
+                        println(nombre + " dice: " + mensaje);
+                    }
                 }
                 """;
 

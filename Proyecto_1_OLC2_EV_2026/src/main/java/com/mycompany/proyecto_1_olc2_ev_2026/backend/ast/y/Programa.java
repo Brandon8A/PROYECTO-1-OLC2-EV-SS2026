@@ -36,9 +36,4 @@ public class Programa extends ASTNodo {
     public List<Funcion> getFunciones() {
         return funciones;
     }
-
-    @Override
-    public void accept(VisitanteSemanticoZ visitante) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
 }

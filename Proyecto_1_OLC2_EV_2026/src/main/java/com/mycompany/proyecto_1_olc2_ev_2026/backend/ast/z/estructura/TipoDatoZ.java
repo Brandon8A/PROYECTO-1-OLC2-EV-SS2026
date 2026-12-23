@@ -32,7 +32,6 @@ public class TipoDatoZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
         return primitivo;
     }
 
-    @Override
     public void accept(VisitanteSemanticoZ visitante) {
         visitante.visitarTipoDato(this);
     }

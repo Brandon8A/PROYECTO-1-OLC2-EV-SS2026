@@ -39,7 +39,6 @@ public class ElseIfZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
         return bloque;
     }
 
-    @Override
     public void accept(VisitanteSemanticoZ visitante) {
         visitante.visitarElseIf(this);
     }

@@ -46,7 +46,6 @@ public class CasoZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
         return romper;
     }
 
-    @Override
     public void accept(VisitanteSemanticoZ visitante) {
         visitante.visitarCaso(this);
     }

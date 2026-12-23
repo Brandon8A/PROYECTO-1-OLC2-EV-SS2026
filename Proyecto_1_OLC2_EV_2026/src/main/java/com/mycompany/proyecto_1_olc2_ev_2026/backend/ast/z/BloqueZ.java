@@ -28,7 +28,6 @@ public class BloqueZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
         return instrucciones;
     }
 
-    @Override
     public void accept(VisitanteSemanticoZ visitante) {
         visitante.visitarBloque(this);
     }

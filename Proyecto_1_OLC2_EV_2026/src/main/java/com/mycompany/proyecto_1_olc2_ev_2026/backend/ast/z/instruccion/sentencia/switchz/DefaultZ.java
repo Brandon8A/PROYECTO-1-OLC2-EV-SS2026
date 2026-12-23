@@ -38,7 +38,6 @@ public class DefaultZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
         return romper;
     }
 
-    @Override
     public void accept(VisitanteSemanticoZ visitante) {
         visitante.visitarDefault(this);
     }

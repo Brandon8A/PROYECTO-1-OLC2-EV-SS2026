@@ -448,4 +448,10 @@ public interface PigLatinVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitFuncion(PigLatinParser.FuncionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PigLatinParser#sentenciaInterrupcion}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSentenciaInterrupcion(PigLatinParser.SentenciaInterrupcionContext ctx);
 }

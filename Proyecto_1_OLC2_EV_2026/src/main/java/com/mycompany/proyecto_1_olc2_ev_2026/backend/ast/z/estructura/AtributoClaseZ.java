@@ -5,6 +5,7 @@
 package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.estructura;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.AceptaVisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.cuartetas.z.VisitanteCuartetasZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoZ;
@@ -16,9 +17,9 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.Visitan
 public class AtributoClaseZ extends MiembroClaseZ implements AceptaVisitanteCuartetasZ {
 
     private String modificadorAcceso;
-    private ASTNodo declaracion;
+    private DeclaracionZ declaracion;
 
-    public AtributoClaseZ(int linea, int columna, String modificadorAcceso, ASTNodo declaracion) {
+    public AtributoClaseZ(int linea, int columna, String modificadorAcceso, DeclaracionZ declaracion) {
         super(linea, columna);
         this.modificadorAcceso = modificadorAcceso;
         this.declaracion = declaracion;
@@ -28,7 +29,7 @@ public class AtributoClaseZ extends MiembroClaseZ implements AceptaVisitanteCuar
         return modificadorAcceso;
     }
 
-    public ASTNodo getDeclaracion() {
+    public DeclaracionZ getDeclaracion() {
         return declaracion;
     }
 

@@ -33,6 +33,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.condicion
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionArregloZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionObjetoZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionVariableZ;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.declaracion.DeclaracionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ConstructorZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.FuncionZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.instruccion.funcion.ParametroZ;
@@ -176,6 +177,7 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
         );
     }
 
+    /*
     @Override
     public ASTNodo visitAtributoClase(ZetarianoParser.AtributoClaseContext ctx) {
 
@@ -190,15 +192,44 @@ public class ASTBuilderZetariano extends ZetarianoBaseVisitor<ASTNodo> {
 
         // DECLARACIÓN DEL ATRIBUTO
         ASTNodo declaracion = null;
-
+        
         if (ctx.declararVariable() != null) {
             declaracion = visit(ctx.declararVariable());
         }
 
-        /*
-     * La declaración con asignación inicial se integrará
-     * cuando implementemos los visitors de asignaciones.
-         */
+     //La declaración con asignación inicial se integrará
+     //cuando implementemos los visitors de asignaciones.
+        if (declaracion == null) {
+            return null;
+        }
+
+        return new AtributoClaseZ(
+                linea(token),
+                columna(token),
+                modificadorAcceso,
+                declaracion
+        );
+    }
+     */
+    @Override
+    public ASTNodo visitAtributoClase(ZetarianoParser.AtributoClaseContext ctx) {
+
+        Token token = ctx.getStart();
+
+        // MODIFICADOR DE ACCESO
+        String modificadorAcceso = null;
+
+        if (ctx.modificadorAcceso() != null) {
+            modificadorAcceso = ctx.modificadorAcceso().getText();
+        }
+
+        // DECLARACIÓN DEL ATRIBUTO
+        DeclaracionZ declaracion = null;
+
+        if (ctx.declararVariable() != null) {
+            declaracion = (DeclaracionZ) visit(ctx.declararVariable());
+        }
+
         if (declaracion == null) {
             return null;
         }

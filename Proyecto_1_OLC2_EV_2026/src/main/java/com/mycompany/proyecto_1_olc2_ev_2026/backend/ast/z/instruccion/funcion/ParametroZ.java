@@ -33,7 +33,6 @@ public class ParametroZ extends ASTNodo implements AceptaVisitanteCuartetasZ {
         return nombre;
     }
 
-    @Override
     public void accept(VisitanteSemanticoZ visitante) {
         visitante.visitarParametro(this);
     }

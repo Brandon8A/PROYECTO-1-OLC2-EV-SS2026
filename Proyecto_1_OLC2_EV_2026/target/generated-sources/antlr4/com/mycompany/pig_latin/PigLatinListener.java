@@ -737,4 +737,14 @@ public interface PigLatinListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitFuncion(PigLatinParser.FuncionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PigLatinParser#sentenciaInterrupcion}.
+	 * @param ctx the parse tree
+	 */
+	void enterSentenciaInterrupcion(PigLatinParser.SentenciaInterrupcionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PigLatinParser#sentenciaInterrupcion}.
+	 * @param ctx the parse tree
+	 */
+	void exitSentenciaInterrupcion(PigLatinParser.SentenciaInterrupcionContext ctx);
 }

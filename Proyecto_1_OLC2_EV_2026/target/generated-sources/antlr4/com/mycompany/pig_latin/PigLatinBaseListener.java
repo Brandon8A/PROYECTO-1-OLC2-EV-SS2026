@@ -888,6 +888,18 @@ public class PigLatinBaseListener implements PigLatinListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitFuncion(PigLatinParser.FuncionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSentenciaInterrupcion(PigLatinParser.SentenciaInterrupcionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSentenciaInterrupcion(PigLatinParser.SentenciaInterrupcionContext ctx) { }
 
 	/**
 	 * {@inheritDoc}

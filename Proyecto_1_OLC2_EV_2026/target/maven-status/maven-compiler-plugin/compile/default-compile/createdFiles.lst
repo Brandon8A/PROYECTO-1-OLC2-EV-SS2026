@@ -321,6 +321,7 @@ com/mycompany/zetariano/ZetarianoParser$InstanciarObjetoContext.class
 com/mycompany/pig_latin/PigLatinParser$TipoPrimitivoContext.class
 com/mycompany/zetariano/ZetarianoParser$CicloForContext.class
 com/mycompany/y/yParser$DefDatoEstructuraContext.class
+com/mycompany/pig_latin/PigLatinParser$SentenciaInterrupcionContext.class
 com/mycompany/proyecto_1_olc2_ev_2026/frontend/ide/PanelTablas$1.class
 com/mycompany/zetariano/ZetarianoParser$AsignarVaribaleObjetoContext.class
 com/mycompany/y/yParser$SentenciaParaContext.class
