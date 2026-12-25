@@ -305,18 +305,6 @@ public class PigLatinBaseListener implements PigLatinListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
 	@Override public void enterAsignarAtributoObjeto(PigLatinParser.AsignarAtributoObjetoContext ctx) { }
 	/**
 	 * {@inheritDoc}

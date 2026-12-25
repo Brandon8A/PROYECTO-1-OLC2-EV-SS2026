@@ -248,16 +248,6 @@ public interface PigLatinListener extends ParseTreeListener {
 	 */
 	void exitArgumento(PigLatinParser.ArgumentoContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PigLatinParser#instanciaObjetoArg}.
-	 * @param ctx the parse tree
-	 */
-	void enterInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PigLatinParser#instanciaObjetoArg}.
-	 * @param ctx the parse tree
-	 */
-	void exitInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link PigLatinParser#asignarAtributoObjeto}.
 	 * @param ctx the parse tree
 	 */

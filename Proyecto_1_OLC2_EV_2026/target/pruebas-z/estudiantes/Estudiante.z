@@ -1,7 +1,0 @@
-package estudiantes;
-
-import modelos.Persona;
-
-public class Estudiante {
-    private Persona persona;
-}

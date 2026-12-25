@@ -80,11 +80,9 @@ asignarVariableObjeto:      idAsignacion tipoObjeto
                      |      asignarAtributoObjeto
                      ;
 
-instanciaObjeto:    NOVUS tipoObjeto'(' argumento? ')' ':' tipoObjeto;
+instanciaObjeto:    NOVUS tipoObjeto'(' argumento? ')';
 
-argumento:          (expresion | instanciaObjetoArg) (',' (expresion | instanciaObjetoArg))*;
-
-instanciaObjetoArg:     NOVUS tipoObjeto'(' argumento? ')';
+argumento:          expresion (',' expresion)*;
 
 asignarAtributoObjeto:      accesoDatosVariables ASIGNACION expresion;
 
@@ -157,7 +155,7 @@ valorNoPrimitivo:       valorVariable
 
 valorVariable:  ID;
 
-valorPosicionArreglo:   ID'[' expresion ']';
+valorPosicionArreglo: ID tamanioArreglo;
 
 valorEstructura:    valoresLlaves;
 
@@ -235,7 +233,7 @@ condicionalPer:     '(' (asignarVariablePrimitiva | declAsignPrimitivo) ';' expr
 sentenciaLlamarFuncion:     funcion';';
 
 funcion:    accesoDatosVariables
-       |    ID '('argumento')'
+       |    ID '('argumento?')'
        ;
 
 sentenciaInterrupcion:   PERGE ';'

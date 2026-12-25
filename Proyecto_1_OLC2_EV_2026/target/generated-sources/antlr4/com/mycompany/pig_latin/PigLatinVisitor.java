@@ -155,12 +155,6 @@ public interface PigLatinVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitArgumento(PigLatinParser.ArgumentoContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link PigLatinParser#instanciaObjetoArg}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitInstanciaObjetoArg(PigLatinParser.InstanciaObjetoArgContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link PigLatinParser#asignarAtributoObjeto}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
