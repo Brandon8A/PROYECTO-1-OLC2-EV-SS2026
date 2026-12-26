@@ -8,6 +8,7 @@ import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.BloquePrincipalPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.DefVariablePigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.ImportacionPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.semantico.visitante.VisitanteSemanticoPigLatin;
 import java.util.List;
 
 /**
@@ -43,5 +44,9 @@ public class ProgramaPigLatin extends ASTNodo {
 
     public BloquePrincipalPigLatin getPrincipal() {
         return principal;
+    }
+
+    public void accept(VisitanteSemanticoPigLatin visitante) {
+        visitante.visitarPrograma(this);
     }
 }
