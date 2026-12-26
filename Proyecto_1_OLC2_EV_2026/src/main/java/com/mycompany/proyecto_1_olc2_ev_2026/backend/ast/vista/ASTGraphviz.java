@@ -6,14 +6,47 @@ package com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.vista;
 
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.ProgramaPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.asignacion.AsignacionArregloPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.asignacion.AsignacionEstructuraPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.asignacion.AsignacionObjetoPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.asignacion.AsignacionPrimitivaPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.declaracion.DeclaracionArregloInicializadoPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.declaracion.DeclaracionArregloPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.declaracion.DeclaracionObjetoPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.declaracion.DeclaracionPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.declaracion.DeclaracionPrimitivaPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.declaracion.DeclaracionVariablePigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.BloqueInstruccionesPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.BloquePrincipalPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.DefVariablePigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.ImportacionPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.estructura.TipoDatoPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.ExpresionPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.LiteralPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.LlamadaFuncionPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.OperacionBinariaPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.OperacionUnariaPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.PosicionArregloPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.ValoresEstructuraPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.VariablePigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.acceso.AccesoArregloPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.acceso.AccesoDatosPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.acceso.AccesoMetodoPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.acceso.AccesoPropiedadPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.acceso.CadenaAccesoPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.expresion.objeto.InstanciaObjetoPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.ImprimirTextoPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.InstruccionPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.InterrupcionPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.LeerTextoPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.SentenciaLlamadaPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.ciclo.CicloDumPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.ciclo.CicloFacereDumPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.ciclo.CicloPerPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.condicional.CondicionalAliterPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.condicional.CondicionalAliterSiPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.condicional.CondicionalPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.instruccion.condicional.SentenciaSiPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.Bloque;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.estructura.Estructura;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.y.funcion.Funcion;
@@ -165,6 +198,124 @@ public class ASTGraphviz {
                 agregarHijo(instruccion, id);
             }
 
+        }
+        // DECLARACIONES DE PIGLATIN
+        if (nodo instanceof DeclaracionVariablePigLatin declaracion) {
+
+            agregarHijo(declaracion.getTipoDato(), id);
+
+        } else if (nodo instanceof DeclaracionArregloPigLatin declaracion) {
+
+            agregarHijo(declaracion.getTipoDato(), id);
+
+            for (ExpresionPigLatin dimension : declaracion.getDimensiones()) {
+                agregarHijo(dimension, id);
+            }
+
+        } else if (nodo instanceof DeclaracionObjetoPigLatin declaracion) {
+
+            agregarHijo(declaracion.getTipoDato(), id);
+            agregarHijo(declaracion.getInstancia(), id);
+
+        } else if (nodo instanceof DeclaracionPrimitivaPigLatin declaracion) {
+
+            agregarHijo(declaracion.getTipoDato(), id);
+            agregarHijo(declaracion.getValor(), id);
+
+        } else if (nodo instanceof DeclaracionArregloInicializadoPigLatin declaracion) {
+
+            agregarHijo(declaracion.getTipoDato(), id);
+
+            for (ExpresionPigLatin dimension : declaracion.getDimensiones()) {
+                agregarHijo(dimension, id);
+            }
+
+            for (ExpresionPigLatin valor : declaracion.getValores()) {
+                agregarHijo(valor, id);
+            }
+
+// ASIGNACIONES DE PIGLATIN
+        } else if (nodo instanceof AsignacionPrimitivaPigLatin asignacion) {
+            agregarHijo(asignacion.getValor(), id);
+        } else if (nodo instanceof AsignacionArregloPigLatin asignacion) {
+            if (asignacion.getDimensiones() != null) {
+                for (ExpresionPigLatin dimension : asignacion.getDimensiones()) {
+                    agregarHijo(dimension, id);
+                }
+            }
+            if (asignacion.getValores() != null) {
+                for (ExpresionPigLatin valor : asignacion.getValores()) {
+                    agregarHijo(valor, id);
+                }
+            }
+
+            agregarHijo(asignacion.getValor(), id);
+
+        } else if (nodo instanceof AsignacionObjetoPigLatin asignacion) {
+
+            agregarHijo(asignacion.getDestino(), id);
+            agregarHijo(asignacion.getValor(), id);
+
+        } else if (nodo instanceof AsignacionEstructuraPigLatin asignacion) {
+
+            agregarHijo(asignacion.getTipoEstructura(), id);
+
+            for (ExpresionPigLatin valor : asignacion.getValores()) {
+                agregarHijo(valor, id);
+            }
+            // EXPRESIONES DE PIGLATIN
+        } else if (nodo instanceof OperacionBinariaPigLatin operacion) {
+
+            agregarHijo(operacion.getIzquierda(), id);
+            agregarHijo(operacion.getDerecha(), id);
+
+        } else if (nodo instanceof OperacionUnariaPigLatin operacion) {
+
+            agregarHijo(operacion.getExpresion(), id);
+
+        } else if (nodo instanceof ValoresEstructuraPigLatin valores) {
+
+            for (ExpresionPigLatin valor : valores.getValores()) {
+                agregarHijo(valor, id);
+            }
+
+        } else if (nodo instanceof LlamadaFuncionPigLatin llamada) {
+
+            for (ExpresionPigLatin argumento : llamada.getArgumentos()) {
+                agregarHijo(argumento, id);
+            }
+
+        } else if (nodo instanceof InstanciaObjetoPigLatin instancia) {
+
+            agregarHijo(instancia.getTipoObjeto(), id);
+
+            for (ExpresionPigLatin argumento : instancia.getArgumentos()) {
+                agregarHijo(argumento, id);
+            }
+
+        } else if (nodo instanceof PosicionArregloPigLatin posicion) {
+
+            for (ExpresionPigLatin indice : posicion.getIndices()) {
+                agregarHijo(indice, id);
+            }
+
+        } else if (nodo instanceof CadenaAccesoPigLatin acceso) {
+
+            for (AccesoDatosPigLatin elemento : acceso.getAccesos()) {
+                agregarHijo(elemento, id);
+            }
+
+        } else if (nodo instanceof AccesoMetodoPigLatin metodo) {
+
+            for (ExpresionPigLatin argumento : metodo.getArgumentos()) {
+                agregarHijo(argumento, id);
+            }
+
+        } else if (nodo instanceof AccesoArregloPigLatin arreglo) {
+
+            for (ExpresionPigLatin indice : arreglo.getIndices()) {
+                agregarHijo(indice, id);
+            }
         }
 
         // Programa -> Estructuras y funciones
@@ -394,6 +545,65 @@ public class ASTGraphviz {
             }
         } else if (nodo instanceof ContinuarZ) {
             // Nodo hoja: no tiene hijos.
+            // INSTRUCCIONES DE PIGLATIN
+        } else if (nodo instanceof LeerTextoPigLatin) {
+
+            // No tiene nodos hijos.
+        } else if (nodo instanceof ImprimirTextoPigLatin imprimir) {
+
+            for (ExpresionPigLatin elemento : imprimir.getElementos()) {
+                agregarHijo(elemento, id);
+            }
+
+        } else if (nodo instanceof InterrupcionPigLatin) {
+
+            // No tiene nodos hijos.
+        } else if (nodo instanceof SentenciaLlamadaPigLatin llamada) {
+
+            agregarHijo(llamada.getLlamada(), id);
+
+// CONDICIONALES DE PIGLATIN
+        } else if (nodo instanceof SentenciaSiPigLatin sentencia) {
+
+            agregarHijo(sentencia.getCondicional(), id);
+
+            for (CondicionalAliterSiPigLatin alternativa : sentencia.getAlternativas()) {
+                agregarHijo(alternativa, id);
+            }
+
+            agregarHijo(sentencia.getAlternativaFinal(), id);
+
+        } else if (nodo instanceof CondicionalPigLatin condicional) {
+
+            agregarHijo(condicional.getCondicion(), id);
+            agregarHijo(condicional.getBloque(), id);
+
+        } else if (nodo instanceof CondicionalAliterSiPigLatin condicional) {
+
+            agregarHijo(condicional.getCondicion(), id);
+            agregarHijo(condicional.getBloque(), id);
+
+        } else if (nodo instanceof CondicionalAliterPigLatin condicional) {
+
+            agregarHijo(condicional.getBloque(), id);
+
+// CICLOS DE PIGLATIN
+        } else if (nodo instanceof CicloDumPigLatin ciclo) {
+
+            agregarHijo(ciclo.getCondicion(), id);
+            agregarHijo(ciclo.getBloque(), id);
+
+        } else if (nodo instanceof CicloFacereDumPigLatin ciclo) {
+
+            agregarHijo(ciclo.getBloque(), id);
+            agregarHijo(ciclo.getCondicion(), id);
+
+        } else if (nodo instanceof CicloPerPigLatin ciclo) {
+
+            agregarHijo(ciclo.getInicializacion(), id);
+            agregarHijo(ciclo.getCondicion(), id);
+            agregarHijo(ciclo.getIncremento(), id);
+            agregarHijo(ciclo.getBloque(), id);
         }
         // Literal y Variable son nodos hoja.
         return id;
@@ -448,6 +658,222 @@ public class ASTGraphviz {
         if (nodo instanceof TipoDatoPigLatin tipo) {
             return "Tipo de Dato: " + tipo.getNombre()
                     + "\nPrimitivo: " + tipo.isPrimitivo();
+        }
+        // DECLARACIONES DE PIGLATIN
+        if (nodo instanceof DeclaracionVariablePigLatin declaracion) {
+            return "Declaracion de Variable\n"
+                    + declaracion.getNombre();
+        }
+
+        if (nodo instanceof DeclaracionArregloPigLatin declaracion) {
+            return "Declaracion de Arreglo\n"
+                    + declaracion.getNombre()
+                    + "\nDimensiones: " + declaracion.getDimensiones().size();
+        }
+
+        if (nodo instanceof DeclaracionObjetoPigLatin declaracion) {
+            return "Declaracion de Objeto\n"
+                    + declaracion.getNombre();
+        }
+
+        if (nodo instanceof DeclaracionPrimitivaPigLatin declaracion) {
+            return "Declaracion Primitiva\n"
+                    + declaracion.getNombre();
+        }
+
+        if (nodo instanceof DeclaracionArregloInicializadoPigLatin declaracion) {
+            return "Declaracion de Arreglo Inicializado\n"
+                    + declaracion.getNombre()
+                    + "\nDimensiones: " + declaracion.getDimensiones().size()
+                    + "\nValores: " + declaracion.getValores().size();
+        }
+        // ASIGNACIONES DE PIGLATIN
+        if (nodo instanceof AsignacionPrimitivaPigLatin asignacion) {
+            return "Asignacion Primitiva\n"
+                    + asignacion.getNombre()
+                    + "\nOperacion: " + asignacion.getTipoOperacion();
+        }
+
+        if (nodo instanceof AsignacionArregloPigLatin asignacion) {
+            return "Asignacion de Arreglo\n"
+                    + asignacion.getNombre()
+                    + "\nTipo: " + asignacion.getTipoAsignacion();
+        }
+
+        if (nodo instanceof AsignacionObjetoPigLatin) {
+            return "Asignacion de Objeto";
+        }
+
+        if (nodo instanceof AsignacionEstructuraPigLatin asignacion) {
+            return "Asignacion de Estructura\n"
+                    + asignacion.getNombre();
+        }
+        // DECLARACIONES DE PIGLATIN
+        if (nodo instanceof DeclaracionVariablePigLatin declaracion) {
+            return "Declaracion de Variable\n"
+                    + declaracion.getTipoDato().getNombre();
+        }
+
+        if (nodo instanceof DeclaracionArregloPigLatin declaracion) {
+            return "Declaracion de Arreglo\n"
+                    + declaracion.getNombre()
+                    + "\nDimensiones: " + declaracion.getDimensiones().size()
+                    + "\nTipo: " + declaracion.getTipoDato().getNombre();
+        }
+
+        if (nodo instanceof DeclaracionObjetoPigLatin declaracion) {
+            return "Declaracion de Objeto\n"
+                    + declaracion.getNombre()
+                    + "\nTipo: " + declaracion.getTipoDato().getNombre();
+        }
+
+        if (nodo instanceof DeclaracionPrimitivaPigLatin declaracion) {
+            return "Declaracion Primitiva\n"
+                    + declaracion.getNombre()
+                    + "\nTipo: " + declaracion.getTipoDato().getNombre();
+        }
+
+        if (nodo instanceof DeclaracionArregloInicializadoPigLatin declaracion) {
+            return "Declaracion de Arreglo Inicializado\n"
+                    + declaracion.getNombre()
+                    + "\nDimensiones: " + declaracion.getDimensiones().size()
+                    + "\nValores: " + declaracion.getValores().size();
+        }
+
+// ASIGNACIONES DE PIGLATIN
+        if (nodo instanceof AsignacionPrimitivaPigLatin asignacion) {
+            return "Asignacion Primitiva\n"
+                    + asignacion.getNombre()
+                    + "\nOperacion: " + asignacion.getTipoOperacion();
+        }
+
+        if (nodo instanceof AsignacionArregloPigLatin asignacion) {
+            return "Asignacion de Arreglo\n"
+                    + asignacion.getNombre()
+                    + "\nTipo: " + asignacion.getTipoAsignacion();
+        }
+
+        if (nodo instanceof AsignacionObjetoPigLatin) {
+            return "Asignacion de Objeto";
+        }
+
+        if (nodo instanceof AsignacionEstructuraPigLatin asignacion) {
+            return "Asignacion de Estructura\n"
+                    + asignacion.getNombre()
+                    + "\nTipo: " + asignacion.getTipoEstructura().getNombre();
+        }
+
+        // EXPRESIONES DE PIGLATIN
+        if (nodo instanceof LiteralPigLatin literal) {
+            return "Literal: " + literal.getValor()
+                    + "\nTipo: " + literal.getTipo();
+        }
+
+        if (nodo instanceof VariablePigLatin variable) {
+            return "Variable: " + variable.getNombre();
+        }
+
+        if (nodo instanceof OperacionBinariaPigLatin operacion) {
+            return "Operacion Binaria\n"
+                    + "Operador: " + operacion.getTipoOperacion();
+        }
+
+        if (nodo instanceof OperacionUnariaPigLatin operacion) {
+            return "Operacion Unaria\n"
+                    + "Operador: " + operacion.getTipoOperacion();
+        }
+
+        if (nodo instanceof ValoresEstructuraPigLatin valores) {
+            return "Valores de Estructura\n"
+                    + "Elementos: " + valores.getValores().size();
+        }
+
+        if (nodo instanceof LlamadaFuncionPigLatin llamada) {
+            return "Llamada a Funcion\n"
+                    + llamada.getNombre()
+                    + "\nArgumentos: " + llamada.getArgumentos().size();
+        }
+
+        if (nodo instanceof InstanciaObjetoPigLatin instancia) {
+            return "Instancia de Objeto\n"
+                    + "Tipo: " + instancia.getTipoObjeto().getNombre()
+                    + "\nArgumentos: " + instancia.getArgumentos().size();
+        }
+
+        if (nodo instanceof PosicionArregloPigLatin posicion) {
+            return "Posicion de Arreglo\n"
+                    + posicion.getNombre()
+                    + "\nIndices: " + posicion.getIndices().size();
+        }
+
+        if (nodo instanceof CadenaAccesoPigLatin acceso) {
+            return "Cadena de Acceso\n"
+                    + "Base: " + acceso.getNombreBase()
+                    + "\nAccesos: " + acceso.getAccesos().size();
+        }
+
+        if (nodo instanceof AccesoPropiedadPigLatin propiedad) {
+            return "Acceso a Propiedad\n"
+                    + propiedad.getNombre();
+        }
+
+        if (nodo instanceof AccesoMetodoPigLatin metodo) {
+            return "Acceso a Metodo\n"
+                    + metodo.getNombre()
+                    + "\nArgumentos: " + metodo.getArgumentos().size();
+        }
+
+        if (nodo instanceof AccesoArregloPigLatin arreglo) {
+            return "Acceso a Arreglo\n"
+                    + "Indices: " + arreglo.getIndices().size();
+        }
+
+        // INSTRUCCIONES DE PIGLATIN
+        if (nodo instanceof LeerTextoPigLatin) {
+            return "Leer Texto";
+        }
+
+        if (nodo instanceof ImprimirTextoPigLatin imprimir) {
+            return "Imprimir Texto\nElementos: " + imprimir.getElementos().size();
+        }
+
+        if (nodo instanceof InterrupcionPigLatin interrupcion) {
+            return "Interrupcion\nTipo: " + interrupcion.getTipo();
+        }
+
+        if (nodo instanceof SentenciaLlamadaPigLatin) {
+            return "Sentencia de Llamada";
+        }
+
+// CONDICIONALES DE PIGLATIN
+        if (nodo instanceof SentenciaSiPigLatin sentencia) {
+            return "Sentencia Si\nAlternativas: " + sentencia.getAlternativas().size()
+                    + "\nTiene Aliter: " + (sentencia.getAlternativaFinal() != null);
+        }
+
+        if (nodo instanceof CondicionalPigLatin) {
+            return "Si";
+        }
+
+        if (nodo instanceof CondicionalAliterSiPigLatin) {
+            return "Aliter Si";
+        }
+
+        if (nodo instanceof CondicionalAliterPigLatin) {
+            return "Aliter";
+        }
+
+// CICLOS DE PIGLATIN
+        if (nodo instanceof CicloDumPigLatin) {
+            return "Ciclo Dum";
+        }
+
+        if (nodo instanceof CicloFacereDumPigLatin) {
+            return "Ciclo Facere Dum";
+        }
+
+        if (nodo instanceof CicloPerPigLatin) {
+            return "Ciclo Per";
         }
 
         if (nodo instanceof Funcion funcion) {
@@ -779,7 +1205,61 @@ public class ASTGraphviz {
                 || nodo instanceof ImportacionPigLatin) {
             return "#e5e7eb";
         }
+
+        // COMPONENTES DE ACCESO DE PIGLATIN
+        if (nodo instanceof AccesoDatosPigLatin) {
+            return "#e5e7eb";
+        }
+
+        if (nodo instanceof SentenciaSiPigLatin
+                || nodo instanceof CondicionalPigLatin
+                || nodo instanceof CondicionalAliterSiPigLatin
+                || nodo instanceof CondicionalAliterPigLatin
+                || nodo instanceof CicloDumPigLatin
+                || nodo instanceof CicloFacereDumPigLatin
+                || nodo instanceof CicloPerPigLatin) {
+            return "#c4b5fd";
+        }
+
+        // ESTRUCTURAS PRINCIPALES
+        if (nodo instanceof ProgramaPigLatin
+                || nodo instanceof DefVariablePigLatin
+                || nodo instanceof BloquePrincipalPigLatin
+                || nodo instanceof BloqueInstruccionesPigLatin) {
+            return "#bfdbfe";
+        }
+
+// DECLARACIONES E INSTRUCCIONES
+        if (nodo instanceof DeclaracionPigLatin
+                || nodo instanceof InstruccionPigLatin) {
+            return "#bbf7d0";
+        }
+
+// ESTRUCTURAS DE CONTROL
+        if (nodo instanceof SentenciaSiPigLatin
+                || nodo instanceof CondicionalPigLatin
+                || nodo instanceof CondicionalAliterSiPigLatin
+                || nodo instanceof CondicionalAliterPigLatin
+                || nodo instanceof CicloDumPigLatin
+                || nodo instanceof CicloFacereDumPigLatin
+                || nodo instanceof CicloPerPigLatin) {
+            return "#c4b5fd";
+        }
+
+// EXPRESIONES
+        if (nodo instanceof ExpresionPigLatin) {
+            return "#fde68a";
+        }
+
+// ACCESOS, TIPOS E IMPORTACIONES
+        if (nodo instanceof AccesoDatosPigLatin
+                || nodo instanceof TipoDatoPigLatin
+                || nodo instanceof ImportacionPigLatin) {
+            return "#e5e7eb";
+        }
+
         return "#e5e7eb";
+
     }
 
     /**

@@ -19,9 +19,10 @@ import java.nio.file.Path;
 public class PanelAST extends JPanel {
 
     public enum TipoAST {
-        AST_GENERAL("AST General", "arbol_ast.dot", "arbol_ast.png"),
-        AST_ZETARIANO("AST Zetariano", "arbol_zetariano.dot", "arbol_zetariano.png");
-
+        AST_GENERAL("AST Y", "arbol_y.dot", "arbol_y.png"),
+        AST_ZETARIANO("AST Zetariano", "arbol_zetariano.dot", "arbol_zetariano.png"),
+        AST_PIGLATIN("AST PigLatin", "arbol_piglatin.dot", "arbol_piglatin.png");
+        
         private final String etiqueta;
         private final String nombreDot;
         private final String nombrePng;

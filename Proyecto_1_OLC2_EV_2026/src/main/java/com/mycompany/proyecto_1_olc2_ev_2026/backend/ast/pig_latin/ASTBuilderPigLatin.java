@@ -871,20 +871,16 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitValor(PigLatinParser.ValorContext ctx) {
-
         if (ctx.valorPrimitivo() != null) {
             return visit(ctx.valorPrimitivo());
         }
-
         return visit(ctx.valorNoPrimitivo());
     }
 
     @Override
     public ASTNodo visitValorPrimitivo(PigLatinParser.ValorPrimitivoContext ctx) {
-
         Token token = ctx.getStart();
         String texto = token.getText();
-
         Object valor;
         String tipo;
 
@@ -971,21 +967,14 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitValorEstructura(PigLatinParser.ValorEstructuraContext ctx) {
-
         Token token = ctx.getStart();
-
         List<ExpresionPigLatin> valores = new ArrayList<>();
-
-        for (PigLatinParser.ExpresionContext expresionCtx
-                : ctx.valoresLlaves().expresion()) {
-
+        for (PigLatinParser.ExpresionContext expresionCtx : ctx.valoresLlaves().expresion()) {
             ASTNodo nodo = visit(expresionCtx);
-
             if (nodo instanceof ExpresionPigLatin expresion) {
                 valores.add(expresion);
             }
         }
-
         return new ValoresEstructuraPigLatin(
                 linea(token),
                 columna(token),
@@ -1044,16 +1033,11 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitAccesoDatosVariables(PigLatinParser.AccesoDatosVariablesContext ctx) {
-
         Token token = ctx.ID().getSymbol();
-
         List<AccesoDatosPigLatin> accesos = new ArrayList<>();
 
-        for (PigLatinParser.AccesoMiembroContext accesoCtx
-                : ctx.accesoMiembro()) {
-
+        for (PigLatinParser.AccesoMiembroContext accesoCtx : ctx.accesoMiembro()) {
             ASTNodo nodo = visit(accesoCtx);
-
             if (nodo instanceof AccesoDatosPigLatin acceso) {
                 accesos.add(acceso);
             }
@@ -1076,15 +1060,10 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitInstruccion(PigLatinParser.InstruccionContext ctx) {
-
         Token token = ctx.getStart();
-
         List<InstruccionPigLatin> instrucciones = new ArrayList<>();
-
         for (PigLatinParser.SentenciaContext sentenciaCtx : ctx.sentencia()) {
-
             ASTNodo nodo = visit(sentenciaCtx);
-
             if (nodo instanceof InstruccionPigLatin instruccion) {
                 instrucciones.add(instruccion);
             }
@@ -1165,22 +1144,14 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitFuncion(PigLatinParser.FuncionContext ctx) {
-
         if (ctx.accesoDatosVariables() != null) {
             return visit(ctx.accesoDatosVariables());
         }
-
         Token token = ctx.ID().getSymbol();
-
         List<ExpresionPigLatin> argumentos = new ArrayList<>();
-
         if (ctx.argumento() != null) {
-
-            for (PigLatinParser.ExpresionContext expresionCtx
-                    : ctx.argumento().expresion()) {
-
+            for (PigLatinParser.ExpresionContext expresionCtx : ctx.argumento().expresion()) {
                 ASTNodo nodo = visit(expresionCtx);
-
                 if (nodo instanceof ExpresionPigLatin expresion) {
                     argumentos.add(expresion);
                 }
@@ -1197,41 +1168,28 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitFuncionImprimirTexto(PigLatinParser.FuncionImprimirTextoContext ctx) {
-
         Token token = ctx.getStart();
-
         List<ExpresionPigLatin> elementos = new ArrayList<>();
-
         for (org.antlr.v4.runtime.tree.ParseTree hijo : ctx.children) {
-
             if (hijo instanceof org.antlr.v4.runtime.tree.TerminalNode terminal) {
-
                 Token actual = terminal.getSymbol();
-
                 if (actual.getType() == PigLatinParser.CADENA) {
-
                     String texto = actual.getText();
-
                     elementos.add(new LiteralPigLatin(
                             linea(actual),
                             columna(actual),
                             texto.substring(1, texto.length() - 1),
                             "textum"
                     ));
-
                 } else if (actual.getType() == PigLatinParser.ID) {
-
                     elementos.add(new VariablePigLatin(
                             linea(actual),
                             columna(actual),
                             actual.getText()
                     ));
                 }
-
             } else if (hijo instanceof PigLatinParser.FuncionContext funcionCtx) {
-
                 ASTNodo nodo = visit(funcionCtx);
-
                 if (nodo instanceof ExpresionPigLatin expresion) {
                     elementos.add(expresion);
                 }
@@ -1247,27 +1205,15 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitSentenciaSi(PigLatinParser.SentenciaSiContext ctx) {
-
         Token token = ctx.getStart();
-
-        CondicionalPigLatin condicional
-                = (CondicionalPigLatin) visit(ctx.condicionalSi());
-
+        CondicionalPigLatin condicional = (CondicionalPigLatin) visit(ctx.condicionalSi());
         List<CondicionalAliterSiPigLatin> alternativas = new ArrayList<>();
-
-        for (PigLatinParser.CondicionalAliterSiContext alternativaCtx
-                : ctx.condicionalAliterSi()) {
-
-            alternativas.add(
-                    (CondicionalAliterSiPigLatin) visit(alternativaCtx)
-            );
+        for (PigLatinParser.CondicionalAliterSiContext alternativaCtx : ctx.condicionalAliterSi()) {
+            alternativas.add((CondicionalAliterSiPigLatin) visit(alternativaCtx));
         }
-
         CondicionalAliterPigLatin alternativaFinal = null;
-
         if (ctx.condicionalAliter() != null) {
-            alternativaFinal
-                    = (CondicionalAliterPigLatin) visit(ctx.condicionalAliter());
+            alternativaFinal = (CondicionalAliterPigLatin) visit(ctx.condicionalAliter());
         }
 
         return new SentenciaSiPigLatin(
@@ -1318,15 +1264,9 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitCondicionalAliterSi(PigLatinParser.CondicionalAliterSiContext ctx) {
-
         Token token = ctx.getStart();
-
-        ExpresionPigLatin condicion
-                = (ExpresionPigLatin) visit(ctx.condicional().expresion());
-
-        BloqueInstruccionesPigLatin bloque
-                = (BloqueInstruccionesPigLatin) visit(ctx.seccionInstruccion());
-
+        ExpresionPigLatin condicion = (ExpresionPigLatin) visit(ctx.condicional().expresion());
+        BloqueInstruccionesPigLatin bloque = (BloqueInstruccionesPigLatin) visit(ctx.seccionInstruccion());
         return new CondicionalAliterSiPigLatin(
                 linea(token),
                 columna(token),
@@ -1337,7 +1277,6 @@ public class ASTBuilderPigLatin extends PigLatinBaseVisitor<ASTNodo> {
 
     @Override
     public ASTNodo visitCondicionalAliter(PigLatinParser.CondicionalAliterContext ctx) {
-
         Token token = ctx.getStart();
 
         BloqueInstruccionesPigLatin bloque

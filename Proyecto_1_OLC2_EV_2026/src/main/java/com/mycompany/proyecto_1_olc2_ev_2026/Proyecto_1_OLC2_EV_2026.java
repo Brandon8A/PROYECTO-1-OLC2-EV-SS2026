@@ -3,6 +3,11 @@
  */
 package com.mycompany.proyecto_1_olc2_ev_2026;
 
+import com.mycompany.pig_latin.PigLatinLexer;
+import com.mycompany.pig_latin.PigLatinParser;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.ASTBuilderPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.ProgramaPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.vista.ASTGraphviz;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.ASTBuilderZetariano;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.CargadorArchivosZ;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.z.ContextoArchivoZ;
@@ -35,12 +40,38 @@ public class Proyecto_1_OLC2_EV_2026 {
 
     public static void main(String[] args) {
 
-        pruebas();
+        //pruebas();
+       // pruebasPigLatin();
 
-        /*
+        
         CompiladorIDE ide = new CompiladorIDE();
         ide.iniciarVisual();
-         */
+         
+    }
+
+    public static void pruebasPigLatin() {
+        String codigoPigLatin = """
+    MAIOR>
+    FINIS;
+    """;
+
+        try {
+            PigLatinLexer lexer = new PigLatinLexer(CharStreams.fromString(codigoPigLatin));
+            CommonTokenStream tokens = new CommonTokenStream(lexer);
+            PigLatinParser parser = new PigLatinParser(tokens);
+            PigLatinParser.ProgramaContext arbol = parser.programa();
+            if (parser.getNumberOfSyntaxErrors() == 0) {
+                ASTBuilderPigLatin builder = new ASTBuilderPigLatin();
+                ProgramaPigLatin programa = (ProgramaPigLatin) builder.visit(arbol);
+                ASTGraphviz graphviz = new ASTGraphviz();
+                graphviz.guardarDot(
+                        programa,
+                        Path.of("arbol_ast_piglatin.dot")
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public static void pruebas() {
@@ -138,9 +169,9 @@ public class Proyecto_1_OLC2_EV_2026 {
             // Construir expresión: edad + 10
             IdentificadorZ edad = new IdentificadorZ(1, 1, "edad");
 
-            LiteralZ diez = new LiteralZ(1, 8, 10,"int");
+            LiteralZ diez = new LiteralZ(1, 8, 10, "int");
 
-            OperacionBinariaZ suma = new OperacionBinariaZ(1, 1, edad, "+",diez);
+            OperacionBinariaZ suma = new OperacionBinariaZ(1, 1, edad, "+", diez);
             //**********************FIN**************************
 
             System.out.println("\n========== ARCHIVO IMPORTADO ==========");

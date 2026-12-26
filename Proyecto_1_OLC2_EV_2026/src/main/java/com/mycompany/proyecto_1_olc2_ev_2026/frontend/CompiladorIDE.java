@@ -8,6 +8,8 @@ import com.mycompany.pig_latin.PigLatinLexer;
 import com.mycompany.pig_latin.PigLatinParser;
 import com.mycompany.proyecto_1_olc2_ev_2026.frontend.ide.editorCodigo.PanelOtrasVistas;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.ASTNodo;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.ASTBuilderPigLatin;
+import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.pig_latin.ProgramaPigLatin;
 import com.mycompany.proyecto_1_olc2_ev_2026.backend.ast.vista.ASTGraphviz;
 import com.mycompany.proyecto_1_olc2_ev_2026.frontend.ide.*;
 import com.mycompany.proyecto_1_olc2_ev_2026.frontend.ide.editorCodigo.ResaltadorCodigo;
@@ -132,23 +134,6 @@ public class CompiladorIDE extends JFrame {
         );
     }
 
-    /*
-    private void cargarArchivoEnEditor(java.io.File archivo) {
-        try {
-            String contenido = java.nio.file.Files.readString(archivo.toPath(), java.nio.charset.StandardCharsets.UTF_8);
-            panelOtrasVistas.setCodigo(contenido);
-            panelOtrasVistas.escribirConsola("Archivo cargado: " + archivo.getName());
-        } catch (java.io.IOException ex) {
-            panelOtrasVistas.escribirConsola("Error al leer '" + archivo.getName() + "': " + ex.getMessage());
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No se pudo leer el archivo:\n" + ex.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
-    }
-     */
     private void cargarArchivoEnEditor(java.io.File archivo) {
         try {
             String contenido = java.nio.file.Files.readString(archivo.toPath(), java.nio.charset.StandardCharsets.UTF_8);
@@ -257,6 +242,40 @@ public class CompiladorIDE extends JFrame {
             panelOtrasVistas.escribirConsola("Errores sintácticos: " + parser.getNumberOfSyntaxErrors());
             return;
         }
+
+        // CONSTRUCCION DEL AST PROPIO DE PIGLATIN
+        panelOtrasVistas.escribirConsola("Construyendo AST...");
+
+        ASTBuilderPigLatin builder = new ASTBuilderPigLatin();
+
+        ProgramaPigLatin programa = (ProgramaPigLatin) builder.visit(arbol);
+
+        if (programa == null) {
+            panelOtrasVistas.escribirConsola("No fue posible construir el AST.");
+            return;
+        }
+
+        // GENERACION DEL ARCHIVO DOT
+        ASTGraphviz graphviz = new ASTGraphviz();
+
+        Path rutaAST = guardarArbol(
+                graphviz,
+                programa,
+                "arbol_piglatin.dot"
+        );
+
+        if (rutaAST == null) {
+            panelOtrasVistas.escribirConsola("No se pudo generar el AST.");
+            return;
+        }
+
+        // MOSTRAR EL AST EN LA INTERFAZ
+        panelAST.seleccionarTipoAST(PanelAST.TipoAST.AST_PIGLATIN);
+
+        // Seleccionar automáticamente la pestaña AST
+        pestanasDerecha.setSelectedComponent(panelAST);
+
+        panelOtrasVistas.escribirConsola("AST de PigLatin generado y mostrado correctamente.");
 
         //  Representación en texto del árbol sintáctico
         String arbolTexto = arbol.toStringTree(parser);
